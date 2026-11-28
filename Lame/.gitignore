@@ -1,0 +1,12 @@
+# Material privado local
+/loot/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.ovpn
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,11 @@
+# Nmap 7.98 scan initiated Fri Nov 27 16:32:39 2026 as: nmap --top-ports=1000 -Pn -n --min-rate=10000 -sU -oN Reconnaissance/UDP_TargetedPorts.nmap 10.129.227.180
+Nmap scan report for 10.129.227.180
+Host is up (0.075s latency).
+Not shown: 996 open|filtered udp ports (no-response)
+PORT      STATE  SERVICE
+53/udp    open   domain
+500/udp   closed isakmp
+6050/udp  closed x11
+30263/udp closed unknown
+
+# Nmap done at Fri Nov 27 16:32:39 2026 -- 1 IP address (1 host up) scanned in 0.59 seconds

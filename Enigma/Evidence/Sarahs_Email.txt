@@ -1,0 +1,13 @@
+Hi Sarah,
+
+Apologies for the delay. I have provisioned your access. Please find the details below:
+
+URL: http://support_001.enigma.htb
+Username: admin
+Password: Ne3s4rtars78s
+
+Note: I will create a dedicated account for you shortly, for now you can use the admin account to get started.
+
+Regards,
+IT Support
+Enigma Corp

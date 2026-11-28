@@ -1,0 +1,4 @@
+# Nmap 7.98 scan initiated Thu Nov 26 11:46:28 2026 as: nmap -p22,80 -sCV -Pn -n --min-rate=10000 -oA nmapAllPorts 10.129.228.217
+Host: 10.129.228.217 ()	Status: Up
+Host: 10.129.228.217 ()	Ports: 22/open/tcp//ssh//OpenSSH 8.9p1 Ubuntu 3ubuntu0.1 (Ubuntu Linux; protocol 2.0)/, 80/open/tcp//http//Apache httpd 2.4.52/
+# Nmap done at Thu Nov 26 11:46:41 2026 -- 1 IP address (1 host up) scanned in 13.17 seconds

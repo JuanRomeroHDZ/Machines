@@ -1,0 +1,2 @@
+|	HOST		|	USERNAME	|	PASSWORD		|	NAME			|
+|	localhost	|	brillin		|	Fri3nds@9099	|	openstamanager	|

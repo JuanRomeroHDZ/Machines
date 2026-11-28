@@ -1,0 +1,72 @@
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-11-26 22:09 -0800
+NSE: Loaded 3 scripts for scanning.
+NSE: Script Pre-scanning.
+NSE: Starting runlevel 1 (of 1) scan.
+Initiating NSE at 22:09
+Completed NSE at 22:09, 0.00s elapsed
+Initiating SYN Stealth Scan at 22:09
+Scanning 10.129.239.191 [2 ports]
+Discovered open port 110/tcp on 10.129.239.191
+Discovered open port 995/tcp on 10.129.239.191
+Completed SYN Stealth Scan at 22:09, 0.10s elapsed (2 total ports)
+NSE: Script scanning 10.129.239.191.
+NSE: Starting runlevel 1 (of 1) scan.
+Initiating NSE at 22:09
+NSE Timing: About 54.35% done; ETC: 22:10 (0:00:26 remaining)
+NSE Timing: About 54.35% done; ETC: 22:11 (0:00:51 remaining)
+NSE Timing: About 54.35% done; ETC: 22:11 (0:01:16 remaining)
+NSE Timing: About 54.35% done; ETC: 22:12 (0:01:42 remaining)
+NSE Timing: About 54.35% done; ETC: 22:13 (0:02:07 remaining)
+NSE Timing: About 54.35% done; ETC: 22:14 (0:02:32 remaining)
+NSE Timing: About 54.35% done; ETC: 22:15 (0:02:57 remaining)
+NSE Timing: About 54.35% done; ETC: 22:16 (0:03:22 remaining)
+NSE Timing: About 54.35% done; ETC: 22:17 (0:03:48 remaining)
+NSE Timing: About 54.35% done; ETC: 22:18 (0:04:13 remaining)
+NSE Timing: About 54.35% done; ETC: 22:19 (0:04:38 remaining)
+NSE Timing: About 54.35% done; ETC: 22:20 (0:05:03 remaining)
+NSE Timing: About 54.35% done; ETC: 22:21 (0:05:28 remaining)
+NSE Timing: About 54.35% done; ETC: 22:22 (0:05:54 remaining)
+NSE Timing: About 54.35% done; ETC: 22:23 (0:06:19 remaining)
+NSE Timing: About 54.35% done; ETC: 22:23 (0:06:44 remaining)
+NSE Timing: About 54.35% done; ETC: 22:24 (0:07:09 remaining)
+NSE Timing: About 54.35% done; ETC: 22:25 (0:07:34 remaining)
+NSE Timing: About 54.35% done; ETC: 22:26 (0:08:00 remaining)
+Stats: 0:09:58 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE: Active NSE Script Threads: 21 (21 waiting)
+NSE Timing: About 54.35% done; ETC: 22:27 (0:08:22 remaining)
+Stats: 0:09:58 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE: Active NSE Script Threads: 21 (21 waiting)
+NSE Timing: About 54.35% done; ETC: 22:27 (0:08:23 remaining)
+Stats: 0:09:58 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE: Active NSE Script Threads: 21 (21 waiting)
+NSE Timing: About 54.35% done; ETC: 22:27 (0:08:23 remaining)
+Stats: 0:09:58 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE: Active NSE Script Threads: 21 (21 waiting)
+NSE Timing: About 54.35% done; ETC: 22:27 (0:08:23 remaining)
+NSE: [pop3-brute 10.129.239.191:995] usernames: Time limit 10m00s exceeded.
+NSE: [pop3-brute 10.129.239.191:995] usernames: Time limit 10m00s exceeded.
+NSE: [pop3-brute 10.129.239.191:995] passwords: Time limit 10m00s exceeded.
+Completed NSE at 22:19, 610.35s elapsed
+Nmap scan report for 10.129.239.191
+Host is up, received user-set (0.084s latency).
+Scanned at 2026-11-26 22:09:12 PST for 611s
+
+PORT    STATE SERVICE REASON
+110/tcp open  pop3    syn-ack ttl 63
+| pop3-brute: 
+|   Accounts: No valid accounts found
+|_  Statistics: Performed 17 guesses in 2 seconds, average tps: 8.5
+|_pop3-capabilities: UIDL PIPELINING SASL STLS AUTH-RESP-CODE TOP CAPA RESP-CODES
+995/tcp open  pop3s   syn-ack ttl 63
+| pop3-brute: 
+|   Accounts: No valid accounts found
+|_  Statistics: Performed 645 guesses in 611 seconds, average tps: 1.0
+|_pop3-capabilities: UIDL PIPELINING USER SASL(PLAIN) AUTH-RESP-CODE TOP CAPA RESP-CODES
+
+NSE: Script Post-scanning.
+NSE: Starting runlevel 1 (of 1) scan.
+Initiating NSE at 22:19
+Completed NSE at 22:19, 0.00s elapsed
+Read data files from: /usr/bin/../share/nmap
+Nmap done: 1 IP address (1 host up) scanned in 610.55 seconds
+           Raw packets sent: 2 (88B) | Rcvd: 2 (88B)

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.98 scan initiated Thu Nov 26 11:46:28 2026 as: nmap -p22,80 -sCV -Pn -n -&#45;min-rate=10000 -oA nmapAllPorts 10.129.228.217 -->
+<nmaprun scanner="nmap" args="nmap -p22,80 -sCV -Pn -n -&#45;min-rate=10000 -oA nmapAllPorts 10.129.228.217" start="1795722388" startstr="Thu Nov 26 11:46:28 2026" version="7.98" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="2" services="22,80"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1795722388" endtime="1795722401"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="10.129.228.217" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="63"/><service name="ssh" product="OpenSSH" version="8.9p1 Ubuntu 3ubuntu0.1" extrainfo="Ubuntu Linux; protocol 2.0" ostype="Linux" method="probed" conf="10"><cpe>cpe:/a:openbsd:openssh:8.9p1</cpe><cpe>cpe:/o:linux:linux_kernel</cpe></service><script id="ssh-hostkey" output="&#xa;  256 4f:e3:a6:67:a2:27:f9:11:8d:c3:0e:d7:73:a0:2c:28 (ECDSA)&#xa;  256 81:6e:78:76:6b:8a:ea:7d:1b:ab:d4:36:b7:f8:ec:c4 (ED25519)"><table>
+<elem key="bits">256</elem>
+<elem key="key">AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIzAFurw3qLK4OEzrjFarOhWslRrQ3K/MDVL2opfXQLI+zYXSwqofxsf8v2MEZuIGj6540YrzldnPf8CTFSW2rk=</elem>
+<elem key="fingerprint">4fe3a667a227f9118dc30ed773a02c28</elem>
+<elem key="type">ecdsa-sha2-nistp256</elem>
+</table>
+<table>
+<elem key="bits">256</elem>
+<elem key="key">AAAAC3NzaC1lZDI1NTE5AAAAIPTtbUicaITwpKjAQWp8Dkq1glFodwroxhLwJo6hRBUK</elem>
+<elem key="fingerprint">816e78766b8aea7d1babd436b7f8ecc4</elem>
+<elem key="type">ssh-ed25519</elem>
+</table>
+</script></port>
+<port protocol="tcp" portid="80"><state state="open" reason="syn-ack" reason_ttl="63"/><service name="http" product="Apache httpd" version="2.4.52" hostname="searcher.htb" method="probed" conf="10"><cpe>cpe:/a:apache:http_server:2.4.52</cpe></service><script id="http-title" output="Did not follow redirect to http://searcher.htb/"><elem key="redirect_url">http://searcher.htb/</elem>
+</script><script id="http-server-header" output="Apache/2.4.52 (Ubuntu)"><elem>Apache/2.4.52 (Ubuntu)</elem>
+</script></port>
+</ports>
+<times srtt="84693" rttvar="75156" to="385317"/>
+</host>
+<runstats><finished time="1795722401" timestr="Thu Nov 26 11:46:41 2026" summary="Nmap done at Thu Nov 26 11:46:41 2026; 1 IP address (1 host up) scanned in 13.17 seconds" elapsed="13.17" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

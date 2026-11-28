@@ -1,0 +1,79 @@
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-11-26 22:10 -0800
+NSE: Loaded 3 scripts for scanning.
+NSE: Script Pre-scanning.
+NSE: Starting runlevel 1 (of 1) scan.
+Initiating NSE at 22:10
+Completed NSE at 22:10, 0.00s elapsed
+Initiating SYN Stealth Scan at 22:10
+Scanning 10.129.239.191 [2 ports]
+Discovered open port 993/tcp on 10.129.239.191
+Discovered open port 143/tcp on 10.129.239.191
+Completed SYN Stealth Scan at 22:10, 0.10s elapsed (2 total ports)
+NSE: Script scanning 10.129.239.191.
+NSE: Starting runlevel 1 (of 1) scan.
+Initiating NSE at 22:10
+Stats: 0:00:00 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE: Active NSE Script Threads: 6 (0 waiting)
+NSE Timing: About 0.00% done
+Stats: 0:00:01 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE: Active NSE Script Threads: 26 (7 waiting)
+NSE Timing: About 44.68% done; ETC: 22:10 (0:00:01 remaining)
+NSE Timing: About 56.36% done; ETC: 22:10 (0:00:24 remaining)
+NSE Timing: About 56.36% done; ETC: 22:11 (0:00:47 remaining)
+NSE Timing: About 56.36% done; ETC: 22:12 (0:01:10 remaining)
+NSE Timing: About 55.17% done; ETC: 22:13 (0:01:38 remaining)
+Stats: 0:02:04 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE: Active NSE Script Threads: 26 (9 waiting)
+NSE Timing: About 55.17% done; ETC: 22:13 (0:01:41 remaining)
+NSE Timing: About 55.17% done; ETC: 22:14 (0:02:05 remaining)
+NSE Timing: About 55.17% done; ETC: 22:15 (0:02:30 remaining)
+NSE Timing: About 55.17% done; ETC: 22:16 (0:02:54 remaining)
+NSE Timing: About 55.17% done; ETC: 22:17 (0:03:18 remaining)
+NSE Timing: About 55.17% done; ETC: 22:18 (0:03:43 remaining)
+NSE Timing: About 55.17% done; ETC: 22:19 (0:04:07 remaining)
+NSE Timing: About 87.93% done; ETC: 22:16 (0:00:46 remaining)
+NSE Timing: About 82.54% done; ETC: 22:17 (0:01:17 remaining)
+NSE Timing: About 71.23% done; ETC: 22:19 (0:02:39 remaining)
+NSE Timing: About 71.23% done; ETC: 22:19 (0:02:51 remaining)
+NSE Timing: About 71.23% done; ETC: 22:20 (0:03:03 remaining)
+NSE Timing: About 71.23% done; ETC: 22:21 (0:03:15 remaining)
+NSE Timing: About 71.23% done; ETC: 22:22 (0:03:28 remaining)
+NSE Timing: About 71.23% done; ETC: 22:22 (0:03:40 remaining)
+Stats: 0:09:06 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE: Active NSE Script Threads: 21 (21 waiting)
+NSE Timing: About 71.23% done; ETC: 22:22 (0:03:41 remaining)
+Stats: 0:09:06 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE: Active NSE Script Threads: 21 (21 waiting)
+NSE Timing: About 71.23% done; ETC: 22:22 (0:03:41 remaining)
+Stats: 0:09:06 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE: Active NSE Script Threads: 21 (21 waiting)
+NSE Timing: About 71.23% done; ETC: 22:22 (0:03:41 remaining)
+NSE Timing: About 71.23% done; ETC: 22:23 (0:03:53 remaining)
+NSE: [imap-brute 10.129.239.191:993] usernames: Time limit 10m00s exceeded.
+NSE: [imap-brute 10.129.239.191:993] usernames: Time limit 10m00s exceeded.
+NSE: [imap-brute 10.129.239.191:993] passwords: Time limit 10m00s exceeded.
+NSE Timing: About 89.47% done; ETC: 22:21 (0:01:11 remaining)
+Completed NSE at 22:20, 633.31s elapsed
+Nmap scan report for 10.129.239.191
+Host is up, received user-set (0.083s latency).
+Scanned at 2026-11-26 22:10:03 PST for 633s
+
+PORT    STATE SERVICE REASON
+143/tcp open  imap    syn-ack ttl 63
+|_imap-capabilities: ID LOGINDISABLEDA0001 more Pre-login post-login STARTTLS IDLE LITERAL+ SASL-IR have listed IMAP4rev1 capabilities OK ENABLE LOGIN-REFERRALS
+| imap-brute: 
+|   Accounts: No valid accounts found
+|_  Statistics: Performed 50009 guesses in 325 seconds, average tps: 147.6
+993/tcp open  imaps   syn-ack ttl 63
+|_imap-capabilities: LOGIN-REFERRALS more Pre-login post-login OK IDLE LITERAL+ SASL-IR have listed IMAP4rev1 capabilities ENABLE ID AUTH=PLAINA0001
+| imap-brute: 
+|   Accounts: No valid accounts found
+|_  Statistics: Performed 192 guesses in 633 seconds, average tps: 0.2
+
+NSE: Script Post-scanning.
+NSE: Starting runlevel 1 (of 1) scan.
+Initiating NSE at 22:20
+Completed NSE at 22:20, 0.00s elapsed
+Read data files from: /usr/bin/../share/nmap
+Nmap done: 1 IP address (1 host up) scanned in 633.52 seconds
+           Raw packets sent: 2 (88B) | Rcvd: 2 (88B)

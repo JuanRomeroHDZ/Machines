@@ -1,0 +1,29 @@
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-11-27 22:02 -0800
+NSE: [ftp-bounce] PORT response: 500 Illegal PORT command.
+Stats: 0:03:27 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 25.00% done; ETC: 22:16 (0:10:21 remaining)
+Stats: 0:03:40 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 25.00% done; ETC: 22:17 (0:11:00 remaining)
+Stats: 0:03:47 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 25.00% done; ETC: 22:17 (0:11:21 remaining)
+Stats: 0:03:47 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 25.00% done; ETC: 22:17 (0:11:21 remaining)
+Stats: 0:03:47 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 25.00% done; ETC: 22:17 (0:11:24 remaining)
+Stats: 0:04:01 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 25.00% done; ETC: 22:18 (0:12:03 remaining)
+Stats: 0:04:01 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 25.00% done; ETC: 22:18 (0:12:06 remaining)
+Stats: 0:04:01 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 25.00% done; ETC: 22:18 (0:12:06 remaining)
+Stats: 0:04:02 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 25.00% done; ETC: 22:18 (0:12:06 remaining)
+Stats: 0:04:20 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 25.00% done; ETC: 22:20 (0:13:00 remaining)
+Stats: 0:04:20 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 25.00% done; ETC: 22:20 (0:13:00 remaining)
+Stats: 0:09:58 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 25.00% done; ETC: 22:42 (0:29:54 remaining)
+NSE: [ftp-brute] usernames: Time limit 10m00s exceeded.
+NSE: [ftp-brute] usernames: Time limit 10m00s exceeded.
+NSE: [ftp-brute] passwords: Time limit 10m00s exceeded.
