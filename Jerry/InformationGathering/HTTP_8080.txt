@@ -1,0 +1,33 @@
+===============================================================
+Gobuster v3.8.2
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://10.129.136.9:8080/
+[+] Method:                  GET
+[+] Threads:                 100
+[+] Wordlist:                /usr/share/seclists/Discovery/Web-Content/common.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.8.2
+[+] Expanded:                true
+[+] Timeout:                 10s
+===============================================================
+Starting gobuster in directory enumeration mode
+===============================================================
+http://10.129.136.9:8080/aux (Status: 200) [Size: 0]
+http://10.129.136.9:8080/com1 (Status: 200) [Size: 0]
+http://10.129.136.9:8080/com2 (Status: 200) [Size: 0]
+http://10.129.136.9:8080/com3 (Status: 200) [Size: 0]
+http://10.129.136.9:8080/com4 (Status: 200) [Size: 0]
+http://10.129.136.9:8080/con (Status: 200) [Size: 0]
+http://10.129.136.9:8080/docs (Status: 302) [Size: 0] [--> /docs/]
+http://10.129.136.9:8080/examples (Status: 302) [Size: 0] [--> /examples/]
+http://10.129.136.9:8080/favicon.ico (Status: 200) [Size: 21630]
+http://10.129.136.9:8080/host-manager (Status: 302) [Size: 0] [--> /host-manager/]
+http://10.129.136.9:8080/lpt1 (Status: 200) [Size: 0]
+http://10.129.136.9:8080/lpt2 (Status: 200) [Size: 0]
+http://10.129.136.9:8080/manager (Status: 302) [Size: 0] [--> /manager/]
+http://10.129.136.9:8080/nul (Status: 200) [Size: 0]
+http://10.129.136.9:8080/prn (Status: 200) [Size: 0]
+===============================================================
+Finished
+===============================================================

@@ -1,322 +1,45 @@
-<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="Tu ruta personal al CPTS. Calendario de Academy y Labs, fichas de máquinas, notas y repasos hasta enero de 2028."><title>Cuaderno CPTS</title><style>
-:root {
-  color-scheme: light;
-  --paper: #ffffff;
-  --ink: #25252b;
-  --violet: #624a8a;
-  --page: var(--paper);
-  --text: var(--ink);
-  --accent: var(--violet);
-  --on-accent: var(--paper);
-  --side: color-mix(in srgb, var(--page) 96%, var(--text));
-  --hover: color-mix(in srgb, var(--page) 94%, var(--text));
-  --line: color-mix(in srgb, var(--page) 86%, var(--text));
-  --field-line: color-mix(in srgb, var(--page) 46%, var(--text));
-  --muted: color-mix(in srgb, var(--text) 73%, var(--page));
-  --tint: color-mix(in srgb, var(--accent) 14%, var(--page));
-  --overlay: color-mix(in srgb, var(--ink) 48%, transparent);
-  --sans: system-ui, "Segoe UI", sans-serif;
-}
-:root[data-theme=dark] {
-  color-scheme: dark;
-  --page: var(--ink);
-  --text: var(--paper);
-  --accent: color-mix(in srgb, var(--violet) 43%, var(--paper));
-  --on-accent: var(--ink);
-}
-*{box-sizing:border-box}
-html{scroll-padding-top:64px}
-body{margin:0;background:var(--page);color:var(--text);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
-button,input,select,textarea{font:inherit;color:inherit}
-button,a,input,select,textarea,summary{-webkit-tap-highlight-color:transparent}
-button{cursor:pointer}
-a{color:var(--accent);text-underline-offset:3px}
-a:hover{text-decoration-thickness:2px}
-button{background:none;border:0;padding:0}
-button:disabled{cursor:default;opacity:.55}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-::selection{background:var(--tint);color:var(--text)}
-input,textarea{caret-color:var(--accent)}
-h1,h2,h3,h4,p{margin:0}
-h1,h2,h3,h4{line-height:1.25;letter-spacing:-.025em}
-h1{font-size:36px;font-weight:720}
-h2{font-size:23px}
-h3{font-size:19px}
-h4{font-size:16px}
-p{max-width:72ch}
-p+p{margin-top:10px}
-.ico{height:18px;width:18px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
-.defs{position:absolute;width:0;height:0;overflow:hidden}
-.sr-only{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
-.skip{position:fixed;top:-100px;left:10px;z-index:30;background:var(--page);padding:10px 14px}
-.skip:focus{top:10px}
-[hidden]{display:none!important}
-.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100dvh}
-.sidebar{height:100dvh;position:sticky;top:0;display:flex;flex-direction:column;min-height:0;padding:18px 12px 0;background:var(--side);border-right:1px solid var(--line);z-index:20}
-.brand{display:flex;align-items:center;gap:9px;padding:0 8px 16px;font-size:16px}
-.brand-mark{width:24px;height:30px;color:var(--accent);display:grid;place-items:center}
-.navlink{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:14px;min-height:42px;padding:8px 11px;border-radius:6px;text-decoration:none}
-.navlink:hover{background:var(--hover);text-decoration:none;color:var(--text)}
-.navlink[aria-current]{color:var(--accent);background:var(--hover);font-weight:650;box-shadow:inset 2px 0 var(--accent)}
-.count{font-size:12px;margin-left:auto}
-.periods{flex:1;overflow-y:auto;min-height:120px;margin-top:12px;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:var(--field-line) transparent}
-.year-label{font-size:12px;color:var(--muted);font-weight:600;padding:15px 11px 5px}
-.period-link{min-height:37px;padding:6px 11px;gap:8px}
-.period-kind{font-size:12px;font-weight:400;margin-left:auto}
-.period-link[aria-current] .period-kind{color:var(--accent)}
-.side-footer{flex:none;border-top:1px solid var(--line);padding:14px 8px 7px}
-.meter-label{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:6px}
-.meter-label b{font-weight:500}
-.track{height:3px;background:var(--line);margin:8px 0 14px;overflow:hidden}
-.track span{display:block;height:100%;background:var(--accent);width:0}
-
-
-
-.icon-btn{width:44px;height:44px;flex:0 0 auto;display:grid;place-items:center;border-radius:6px}
-.icon-btn:hover{background:var(--hover)}
-.workspace{min-width:0}
-.bar{height:56px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:0 34px;position:sticky;top:0;background:var(--page);z-index:5}
-.crumbs{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);min-width:0}
-.crumbs a{color:inherit;text-decoration:none}
-.crumbs a:hover{text-decoration:underline}
-.crumbs span:last-child{color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.save-state{font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap}
-.content{max-width:1132px;margin:0 auto;padding:40px clamp(24px,5vw,76px) 56px}
-.page-heading{margin-bottom:24px}
-.page-description{font-size:16px;color:var(--muted);max-width:70ch;margin-top:8px}
-.metadata:empty{display:none}
-.metadata{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:14px;margin-top:10px}
-.phase{font-size:13px;color:var(--muted);font-weight:550}
-.tabs{display:flex;gap:23px;border-bottom:1px solid var(--line);margin-bottom:26px}
-.tabs a{display:inline-flex;align-items:center;gap:7px;padding:10px 1px;font-size:14px;color:var(--muted);border-bottom:2px solid transparent;text-decoration:none;min-height:44px}
-.tabs a[aria-current]{border-color:var(--accent);color:var(--accent);font-weight:650}
-.tabs a:hover{color:var(--text)}
-.section{min-width:0;--row-columns:24px minmax(0,1fr) 82px 90px;--row-gap:10px;--check-width:78px}
-.heading{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:18px}
-.heading p{margin-top:6px;color:var(--muted);font-size:15px}
-.next-session{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 0 20px;border-bottom:1px solid var(--line);margin:0 0 24px}
-.next-session h2,.next-session h3{font-size:18px}
-.next-session p{font-size:14px;color:var(--muted);margin-top:4px;max-width:58ch}
-.smallbtn,.launch{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:8px 13px;border:1px solid var(--field-line);border-radius:5px;background:var(--page);color:var(--text);font-size:14px;font-weight:550;text-decoration:none;white-space:nowrap}
-.smallbtn:hover,.launch:hover{background:var(--hover);text-decoration:none}
-.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.primary:hover{background:color-mix(in srgb,var(--accent) 88%,var(--page));border-color:var(--accent)}
-.flatlink{font-weight:550;text-decoration:none}
-.flatlink:hover{text-decoration:underline}
-.fine,.compact,.storage{font-size:14px;color:var(--muted)}
-.compact{margin-top:5px}
-.below{margin-top:30px}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.filters{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center}
-.filter{padding:7px 2px;min-height:42px;border-bottom:2px solid transparent;color:var(--muted);font-size:14px}
-.filter[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:650}
-.filter:hover{color:var(--text)}
-.group-section{margin-bottom:24px}
-.phasehead{font-size:19px;margin:25px 0 6px}
-.group-section>.phasehead{margin-top:0}
-.tablehead{display:grid;grid-template-columns:minmax(0,1fr) var(--check-width);align-items:center;color:var(--muted);font-size:12px;border-bottom:1px solid var(--line);margin-top:10px}
-.tablehead>span{text-align:center}
-.column-labels{display:grid;grid-template-columns:var(--row-columns);gap:var(--row-gap);padding:8px 4px 8px 8px}
-.machine{display:grid;grid-template-columns:minmax(0,1fr) var(--check-width);align-items:start;border-bottom:1px solid var(--line);scroll-margin-top:12px}
-.machine[hidden]{display:none}
-
-.boxrow{display:grid;grid-template-columns:var(--row-columns);gap:var(--row-gap);align-items:center;padding:10px 4px 10px 8px;min-height:70px;color:var(--text);text-decoration:none;min-width:0;border-radius:4px}
-
-.boxrow:hover{background:var(--hover);text-decoration:none}
-.order{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.name{min-width:0}
-.name strong{font-size:16px;font-weight:650;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.name small{display:block;font-size:13px;color:var(--muted);line-height:1.4;margin-top:3px}
-.os-tag{font-size:13px;color:var(--muted)}
-.score{font-size:13px;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
-
-
-.machine.done .name strong{color:var(--muted)}
-.tickbox{height:70px;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.tickbox input,.checkrow input{width:17px;height:17px;flex:none;margin:0;accent-color:var(--accent);cursor:pointer}
-.detail{max-width:72ch}
-.detail h4{margin:22px 0 6px}
-.detail p{font-size:15px;color:var(--muted)}
-.detail .detail-foot{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-top:18px}
-.detail .detail-foot a{font-size:14px}
-.detail .metadata{margin:0}
-.labelnote{display:block;font-size:14px;font-weight:600;margin:18px 0 6px}
-textarea{display:block;width:100%;min-height:120px;resize:vertical;background:var(--page);border:1px solid var(--field-line);border-radius:6px;padding:10px 12px;font-size:16px;line-height:1.6}
-textarea::placeholder{color:var(--muted)}
-.disclosure{margin:20px 0;border-top:1px solid var(--line);padding-top:0;scroll-margin-top:12px}
-.disclosure>summary{padding:10px 0}
-.disclosure>p{margin:4px 0 12px}
-.disclosure .tablehead{margin-top:0}
-.inline-form{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin-top:15px}
-.inline-form label,.controls label{display:grid;gap:5px;font-size:14px;color:var(--muted)}
-.inline-form input,.inline-form select,.controls select{border:1px solid var(--field-line);border-radius:5px;min-height:42px;padding:8px 10px;background:var(--page);max-width:100%;font-size:16px;min-width:0}
-.inline-form input{width:210px}
-.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.controls label{display:flex;align-items:center;gap:8px}
-.controls select{font-size:14px}
-.plan-list{margin-top:24px}
-.plan-list h2{font-size:14px;letter-spacing:0;color:var(--muted);margin:26px 0 8px;font-weight:600}
-.monthrow{display:grid;grid-template-columns:130px 105px minmax(0,1fr) 160px;align-items:center;gap:12px;padding:14px 8px;text-decoration:none;color:var(--text);border-bottom:1px solid var(--line)}
-.monthrow:hover{background:var(--hover);text-decoration:none}
-.monthrow strong{font-size:15px}
-.mgoal{font-size:14px;color:var(--muted)}
-.load{font-size:13px;color:var(--muted);text-align:right}
-.monthrow.current{border-inline-start:2px solid var(--line)}
-.rationale{padding:18px 0;border-top:1px solid var(--line);margin-top:30px}
-.rationale summary{padding:0}
-.rationale p{font-size:14px;color:var(--muted);margin-top:12px}
-.rationale a{font-size:14px}
-.checkrow{display:flex;align-items:center;gap:12px;min-height:58px;padding:12px 8px;border-bottom:1px solid var(--line);cursor:pointer}
-.checkrow:hover{background:var(--hover)}
-.checkrow span{overflow-wrap:anywhere}
-.checkrow.done span{color:var(--muted)}
-.step{display:grid;grid-template-columns:100px minmax(0,1fr) 66px;gap:14px;padding:17px 0;border-bottom:1px solid var(--line)}
-.step p{color:var(--muted);font-size:14px;margin-top:4px}
-.step small{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
-.pill{font-size:13px;color:var(--muted);white-space:nowrap}
-.panel{padding:20px 0;margin:14px 0}
-.panel p{color:var(--muted);font-size:15px;margin-top:8px}
-.actions-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);margin-top:38px;padding-top:20px;font-size:14px}
-.review-item{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:15px 0}
-.review-item>div{flex:1;min-width:0;overflow-wrap:anywhere}
-.review-item p{font-size:13px;color:var(--muted);margin-top:3px}
-.textbtn{font-size:14px;color:var(--muted);padding:8px;text-decoration:underline;min-height:40px}
-.notes-grid{display:grid;gap:24px}
-.note-entry label{font-weight:600;display:block;margin-bottom:8px}
-.note-entry{scroll-margin-top:12px}
-.guide-list{max-width:70ch}
-.guide-list h3{margin:26px 0 8px}
-.guide-list p,.guide-list li{color:var(--muted)}
-.guide-list li{padding:4px 0}
-.warning{margin-top:20px;border-top:1px solid var(--line);padding-top:12px;font-weight:600}
-.mask,.menubtn,.closemenu{display:none}
-@media(min-width:1500px){.content{padding-top:48px}}
-@media(max-width:1200px){.monthrow{grid-template-columns:110px 94px minmax(0,1fr) 115px;gap:8px}
-.content{padding-left:32px;padding-right:32px}
-.section{--row-columns:22px minmax(0,1fr) 65px 68px;--row-gap:7px}}
-@media(max-width:900px){.shell{grid-template-columns:210px minmax(0,1fr)}
-.sidebar{padding-left:8px;padding-right:8px}
-.content{padding:30px 24px 42px}
-.bar{padding:0 24px}
-.save-state{display:none}
-
-.monthrow{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px 6px}
-.monthrow .mgoal{grid-column:1;grid-row:2}
-.monthrow .load{grid-column:2;grid-row:2}
-
-.badgecell{justify-self:end}
-.section{--row-columns:20px minmax(0,1fr) 61px 66px;--check-width:60px}
-.score,.os-tag{font-size:12px}
-
-.next-session{align-items:start}
-.next-session>.smallbtn{align-self:center}
-.next-session p{max-width:42ch}}
-@media(max-width:740px){.shell{display:block}
-.sidebar{position:fixed;top:0;bottom:0;left:0;width:min(288px,86vw);height:100dvh;transform:translateX(-100%);visibility:hidden;transition:transform .18s}
-.shell.menu-open .sidebar{transform:translateX(0);visibility:visible}
-.shell.menu-open .mask{display:block;position:fixed;inset:0;width:100%;height:100%;background:var(--overlay);z-index:10}
-.closemenu{display:grid;margin-left:auto}
-.menubtn{display:grid}
-.bar{height:56px;padding:0 16px}
-.content{padding:28px 22px 40px}
-.icon-btn{min-height:40px;min-width:40px}
-.brand{padding-top:2px}
-.period-link{min-height:42px}
-
-.next-session{padding-bottom:16px}
-.save-state{display:none}
-h1{font-size:30px}}
-@media(max-width:520px){.content{padding-left:16px;padding-right:16px}
-.page-heading{margin-bottom:20px}
-.page-description{font-size:15px}
-.metadata{font-size:12px}
-.tabs{margin-bottom:22px;gap:22px}
-.next-session{display:block}
-.next-session .smallbtn{margin-top:14px;min-height:44px}
-.next-session h2,.next-session h3{font-size:18px}
-.section{--check-width:46px}
-.tablehead{display:none}
-.boxrow{grid-template-columns:20px minmax(0,1fr);gap:8px;padding:14px 2px;min-height:83px}
-.boxrow .name{grid-column:2}
-.boxrow .order{grid-column:1}
-.boxrow .os-tag,.boxrow .score{display:none}
-
-.name small{font-size:13px}
-.mobile-meta{display:block!important;color:var(--muted);font-size:12px;margin-top:4px}
-.tickbox{height:83px;width:46px}
-.tickbox input{width:18px;height:18px}
-
-.detail h4{font-size:16px}
-.detail p{font-size:15px}
-.toolbar{gap:8px}
-.filters{gap:12px;max-width:100%}
-.filter{min-height:44px;font-size:14px;padding:7px 2px}
-.monthrow .load{font-size:12px;max-width:110px;white-space:normal}
-.monthrow .mgoal{font-size:13px;max-width:24ch}
-.monthrow strong{font-size:15px}
-.review-item{flex-wrap:wrap;gap:8px}
-.review-item>div{flex:1 0 100%}
-.step{grid-template-columns:64px minmax(0,1fr) 36px;gap:8px}
-.step small{font-size:12px}
-.step .pill{font-size:12px}
-.inline-form label{max-width:100%;min-width:0;flex:1 1 10rem}
-.inline-form input{width:100%}
-.actions-foot{gap:16px}
-.actions-foot a{min-height:40px;display:inline-flex;align-items:center}
-.checkrow{min-height:64px;font-size:15px;align-items:flex-start}
-.checkrow input{margin-top:4px}}
-.mobile-meta{display:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
-*{transition:none!important}}
-
-#theme { flex: none; margin-inline-start: auto; }
-.save-state:not([hidden]) + #theme { margin-inline-start: 0; }
-.crumbs { flex: 1; }
-.crumbs a { flex: none; }
-.crumbs span { min-width: 0; }
-.boxrow .name strong { text-decoration: underline; text-decoration-color: var(--field-line); text-underline-offset: 3px; }
-.boxrow:hover .name strong, .boxrow:focus-visible .name strong {
-  color: var(--accent); text-decoration: underline;
-}
-.summary-line {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 12px; min-height: 44px; cursor: pointer; list-style: none;
-}
-.summary-line::-webkit-details-marker { display: none; }
-.summary-line::marker { content: ""; }
-.summary-label { font-size: 16px; font-weight: 600; }
-.summary-action {
-  color: var(--accent); font-size: 14px; font-weight: 550;
-  text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;
-}
-.summary-action-close, details[open] > summary .summary-action-open { display: none; }
-details[open] > summary .summary-action-close { display: inline; }
-.machine-title { max-width: 100%; overflow-x: auto; overflow-wrap: normal; word-break: normal; }
-.machine-status {
-  display: inline-flex; align-items: center; gap: 9px; min-height: 44px;
-  font-size: 14px; cursor: pointer;
-}
-.machine-status input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
-.machine-back { display: inline-block; margin-bottom: 10px; font-size: 14px; }
-
-@media (max-width: 520px) {
-  .crumbs a { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .machine-title { font-size: clamp(23px, 7vw, 30px); }
-}
-</style></head><body>
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fdfcfb">
+  <meta name="description" content="Tu ruta personal al CPTS. Calendario de Academy y Labs, fichas de máquinas, notas y repasos hasta enero de 2028.">
+  <title>Cuaderno CPTS</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs"><defs><symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4.5c3-1 6-.5 9 1.5 3-2 6-2.5 9-1.5V19c-3-.7-6 0-9 1.6-3-1.6-6-2.3-9-1.6Z"/><path d="M12 6v14"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18h7a3 3 0 0 0 0-6h-5a3 3 0 1 1 0-6h7"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h3m3 0h3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18m3-12h5m-5 4h4M3 7h4m-4 5h4m-4 5h4"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8Zm0 10L3 8m9 5 9-5m-9 5v9"/></symbol><symbol id="i-grad" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5Zm4 2v5c3 3 9 3 12 0v-5m4-2v7"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9m-1-8H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 9 9 0 1 0 20.5 14.2Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></symbol><symbol id="i-device" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 21h10m-5-4v4"/></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-9 9 9 5 9-5m-18 4 9 5 9-5"/></symbol><symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 13h3l2-5 3 10 3-14 3 13 2-6 2 2h2"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h13v5a6 6 0 0 1-6 6H9a5 5 0 0 1-5-5Zm13 1h2a2.5 2.5 0 1 1 0 5h-2M7 6V3m4 3V2m3 4V4"/></symbol><symbol id="i-pulse" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M4 11h3l2-4 3 7 2-5 2 2h4m-8 6v4m-5 0h10"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6Zm8 1v5h5M9 13h7m-7 4h5"/></symbol><symbol id="i-boxes" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="6" rx="1"/><rect x="2" y="16" width="7" height="5" rx="1"/><rect x="15" y="16" width="7" height="5" rx="1"/><path d="M12 8v4m-7 4v-4h14v4"/></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.1m.1 11h.1M12 6.5h5m-5 11h5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol></defs></svg>
-<a class="skip" href="#main">Saltar al contenido</a><div class="shell" id="shell">
-<button class="mask" id="mask" aria-label="Cerrar navegación" tabindex="-1" hidden></button>
-<aside id="sidebar" class="sidebar" aria-label="Navegación del cuaderno">
-<div class="brand"><span class="brand-mark"><svg class="ico" aria-hidden="true"><use href="#i-book"></use></svg></span><strong>Cuaderno CPTS</strong><button id="closemenu" class="icon-btn closemenu" aria-label="Cerrar menú"><svg class="ico" aria-hidden="true"><use href="#i-x"></use></svg></button></div>
-<nav aria-label="Vistas generales" class="global-nav"><a class="navlink" href="#plan" data-nav="plan"><svg class="ico" aria-hidden="true"><use href="#i-layers"></use></svg>Plan anual</a><a class="navlink" href="#repasos" data-nav="repasos"><svg class="ico" aria-hidden="true"><use href="#i-clock"></use></svg>Mis repasos<span id="review-count" class="count"></span></a><a class="navlink" href="#sesion" data-nav="sesion"><svg class="ico" aria-hidden="true"><use href="#i-file"></use></svg>Guía de sesión</a></nav>
-<nav id="periods" class="periods" aria-label="Meses de preparación"></nav>
-<footer class="side-footer"><div class="meter-label"><span id="progress-label"></span><b id="progress-pct"></b></div><div class="track" role="progressbar" aria-label="Avance del mes seleccionado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="fill"></span></div></footer>
-</aside>
-<div id="workspace" class="workspace">
-<header class="bar"><button class="icon-btn menubtn" id="menubtn" aria-label="Abrir navegación" aria-controls="sidebar" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-menu"></use></svg></button><nav class="crumbs" aria-label="Ubicación"><a href="#plan">Cuaderno CPTS</a><span aria-hidden="true">/</span><span id="crumb">Plan anual</span></nav><span id="save-state" class="save-state">Guardado en este navegador</span><button id="theme" class="icon-btn" aria-label="Cambiar tema"><svg class="ico" aria-hidden="true"><use href="#i-moon"></use></svg></button></header>
-<main class="content" id="main" tabindex="-1"><div class="page-heading"><h1 id="hero-title">Plan anual</h1><div id="metadata" class="metadata"></div><p id="hero-copy" class="page-description"></p></div><nav id="tabs" class="tabs" aria-label="Vistas del mes" hidden></nav><div class="section" id="view"></div><p id="storagewarn" class="warning" role="status" hidden>El navegador bloqueó el guardado. Exporta tus notas antes de cerrar.</p><div class="sr-only" id="announcement" role="status" aria-live="polite"></div><noscript><p>Activa JavaScript para usar las fichas y el seguimiento.</p><ol><li>Diciembre 2026 · Enumeración y servicios<br>Blocky, Jerry, Bashed, Netmon, Devel, Paper, OpenAdmin, Optimum, Bounty, Nibbles, Bastion, Shocker, Arctic, Beep, Blue, Bank</li><li>Enero 2027 · Metodología y redes<br>Legacy</li><li>Febrero 2027 · Aplicaciones web<br>Headless, Editorial, Precious, Inject, Nunchucks, Soccer, Magic, OpenSource, UpDown</li><li>Marzo 2027 · Tráfico web y bases de datos<br>Codify</li><li>Abril 2027 · Permisos y servicios<br>Pandora, Grandpa, MonitorsTwo, Jeeves, BoardLight, SolidState, Tenet, Lightweight</li><li>Mayo 2027 · Sistemas y privilegios<br>Sau</li><li>Junio 2027 · Primeros dominios de Windows<br>Sauna, Forest, Querier, Monteverde, Resolute, Cascade, Scrambled</li><li>Julio 2027 · Directorios y redes internas<br>Escape</li><li>Agosto 2027 · Infraestructura e identidades<br>Manager, Administrator, Vault, StreamIO, Builder, Monitored</li><li>Septiembre 2027 · Aplicaciones y evaluaciones pendientes<br>Laboratory</li><li>Octubre 2027 · Evaluaciones a ciegas<br>Cronos, Authority, Hospital, Sniper, Blackfield</li><li>Noviembre 2027 · Evaluación empresarial e informe<br>Granny</li><li>Diciembre 2027 · Simulacro y margen<br>Clicker, Puppy</li><li>Enero 2028 · CPTS · enero de 2028<br>Examen</li></ol></noscript></main>
-</div></div><script>const PLAN={"months":[{"id":"2026-12","name":"Diciembre 2026","kind":"Labs","title":"Enumeración y servicios","goal":"Empieza con servicios Linux y Windows. Anota la primera evidencia que te permitió tomar una decisión en cada equipo.","base":["Blocky","Jerry","Bashed","Netmon","Devel","Paper","OpenAdmin","Optimum"],"extra":["Bounty","Nibbles","Bastion","Shocker","Arctic","Beep","Blue","Bank"],"archive":["Cap","ServMon","Lame","Traverxec","Remote"],"modules":[],"dates":[[1,3],[4,6],[8,10],[11,13],[15,17],[18,21],[22,25],[26,29]],"work":["Revisa las notas de las dos primeras máquinas.","Compara los permisos de los servicios Linux y Windows.","Cierra el informe y elige dos dudas para enero."],"days":31},{"id":"2027-01","name":"Enero 2027","kind":"Academy","title":"Metodología y redes","goal":"Relaciona tu base de CCNA con el método de evaluación. Empieza desde el primer módulo pendiente de tu cuenta.","base":[],"extra":["Legacy"],"archive":[],"modules":["Penetration Testing Process","Getting Started","Network Enumeration with Nmap","Footprinting","Information Gathering - Web Edition","Vulnerability Assessment"],"dates":[],"work":["Define alcance, objetivos y formato de evidencia.","Construye un inventario de red y servicios.","Contrasta información web, supuestos y hallazgos.","Cierra los skills assessments pendientes y elige dos prioridades."],"days":31},{"id":"2027-02","name":"Febrero 2027","kind":"Labs","title":"Aplicaciones web","goal":"Practica reconocer actores, componentes y flujos de datos en aplicaciones distintas.","base":["Headless","Editorial","Precious","Inject","Nunchucks","Soccer","Magic"],"extra":["OpenSource","UpDown"],"archive":[],"modules":[],"dates":[[1,3],[4,6],[8,10],[11,13],[15,17],[18,21],[22,25]],"work":["Compara dos mapas de aplicaciones.","Repite el punto en el que más dependiste de una pista.","Consolida el informe de Magic y registra qué falta practicar en Academy."],"days":28},{"id":"2027-03","name":"Marzo 2027","kind":"Academy","title":"Tráfico web y bases de datos","goal":"Documenta interacciones web y diferencia el comportamiento observado de tus hipótesis.","base":[],"extra":["Codify"],"archive":[],"modules":["Using Web Proxies","Attacking Web Applications with Ffuf","SQL Injection Fundamentals","SQLMap Essentials","Cross-Site Scripting (XSS)"],"dates":[],"work":["Interpreta tráfico HTTP y organiza las evidencias.","Identifica recursos de una aplicación y sus funciones.","Trabaja los ejercicios de datos y contexto del navegador.","Cierra las evaluaciones y redacta dos hallazgos reproducibles."],"days":31},{"id":"2027-04","name":"Abril 2027","kind":"Labs","title":"Permisos y servicios","goal":"Compara cuentas de servicio, datos y permisos entre Linux y Windows.","base":["Pandora","Grandpa","MonitorsTwo","Jeeves","BoardLight","SolidState"],"extra":["Tenet","Lightweight"],"archive":[],"modules":[],"dates":[[1,4],[5,8],[10,13],[14,17],[19,22],[23,26]],"work":["Revisa el inventario de servicios.","Compara una identidad de Windows con una de Linux.","Entrega una cronología y repite el tramo más difícil."],"days":30},{"id":"2027-05","name":"Mayo 2027","kind":"Academy","title":"Sistemas y privilegios","goal":"Dedica más tiempo al sistema operativo en el que más pistas necesitaste durante abril.","base":[],"extra":["Sau"],"archive":[],"modules":["File Transfers","Shells & Payloads","Using the Metasploit Framework","Password Attacks","Linux Privilege Escalation","Windows Privilege Escalation"],"dates":[],"work":["Estudia transferencias y contextos de sesión.","Compara herramientas y registra sus límites.","Completa los ejercicios de permisos en ambos sistemas.","Cierra los assessments y crea una matriz de permisos."],"days":31},{"id":"2027-06","name":"Junio 2027","kind":"Labs","title":"Primeros dominios de Windows","goal":"Aprende a explicar cómo se relacionan usuarios, equipos y grupos y qué datos respaldan cada relación.","base":["Sauna","Forest","Querier","Monteverde","Resolute"],"extra":["Cascade","Scrambled"],"archive":[],"modules":[],"dates":[[1,4],[5,9],[11,15],[17,21],[23,27]],"work":["Contrasta el inventario de dos dominios.","Repite una decisión con la guía cerrada.","Revisa evidencias de identidades y prepara julio."],"days":30},{"id":"2027-07","name":"Julio 2027","kind":"Academy","title":"Directorios y redes internas","goal":"Reserva bloques largos para el laboratorio de red segmentada y para el assessment de Active Directory.","base":[],"extra":["Escape"],"archive":[],"modules":["Attacking Common Services","Pivoting, Tunneling, and Port Forwarding","Active Directory Enumeration & Attacks"],"dates":[],"work":["Organiza los servicios compartidos y sus usuarios.","Documenta segmentos, rutas y alcance del laboratorio.","Construye un mapa de identidades del dominio.","Completa las evaluaciones y explica dos relaciones sin consultar la guía."],"days":31},{"id":"2027-08","name":"Agosto 2027","kind":"Labs","title":"Infraestructura e identidades","goal":"Integra topología, roles y servicios en evaluaciones que ocupan varias sesiones.","base":["Manager","Administrator","Vault","StreamIO"],"extra":["Builder","Monitored"],"archive":[],"modules":[],"dates":[[1,6],[8,13],[15,20],[22,27]],"work":["Revisa cómo cambia el alcance entre servicios.","Retoma una sesión exclusivamente desde tus apuntes.","Integra topología, identidades y medidas correctivas."],"days":31},{"id":"2027-09","name":"Septiembre 2027","kind":"Academy","title":"Aplicaciones y evaluaciones pendientes","goal":"Revisa las clases de riesgo web que faltan en el path y vuelve a los assessments donde dependiste de pistas.","base":[],"extra":["Laboratory"],"archive":[],"modules":["Login Brute Forcing","File Inclusion","File Upload Attacks","Command Injections","Web Attacks","Attacking Common Applications"],"dates":[],"work":["Completa los ejercicios de autenticación y acceso a archivos.","Trabaja la gestión de archivos y las entradas de la aplicación.","Evalúa aplicaciones completas y escribe recomendaciones específicas.","Cierra los skills assessments y registra qué falta para el 100 %."],"days":30},{"id":"2027-10","name":"Octubre 2027","kind":"Labs","title":"Evaluaciones a ciegas","goal":"Abre las fichas de HTB sin consultar su sinopsis. Trabaja las tres máquinas base como casos de un mismo cliente.","base":["Cronos","Authority","Hospital"],"extra":["Sniper","Blackfield"],"archive":[],"modules":[],"dates":[[1,8],[10,17],[19,26]],"work":["Audita la calidad de la evidencia que estás guardando.","Revisa la trazabilidad entre hallazgos y activos.","Entrega un informe conjunto con resumen ejecutivo."],"days":31},{"id":"2027-11","name":"Noviembre 2027","kind":"Academy","title":"Evaluación empresarial e informe","goal":"Cierra el path al 100 % y practica una evaluación de varios equipos de principio a fin.","base":[],"extra":["Granny"],"archive":[],"modules":["Documentation & Reporting","Attacking Enterprise Networks"],"dates":[],"work":["Prepara la plantilla de informe y los criterios de evidencia.","Inicia la evaluación empresarial y mantén un diario de decisiones.","Completa la evaluación y redacta el informe.","Revisa los módulos pendientes en Academy y verifica el 100 %."],"days":30},{"id":"2027-12","name":"Diciembre 2027","kind":"Consolidación","title":"Simulacro y margen","goal":"Reserva diciembre para tu simulacro, cerrar brechas y entregar un informe dentro del tiempo previsto.","base":[],"extra":["Clicker","Puppy"],"archive":[],"modules":[],"dates":[],"work":["Prepara el alcance y realiza una evaluación sin pistas.","Revisa las evidencias y termina tu informe cronometrado.","Vuelve a dos decisiones donde necesitaste ayuda.","Revisa el informe final, el acceso y tu fecha de examen."],"days":31},{"id":"2028-01","name":"Enero 2028","kind":"Examen","title":"CPTS · enero de 2028","goal":"Confirma en tu cuenta la fecha, los requisitos y las instrucciones vigentes antes de iniciar el examen.","base":[],"extra":[],"archive":[],"modules":[],"dates":[],"work":["Verifica el 100 % del path Penetration Tester en Academy.","Confirma tu acceso al examen y revisa las instrucciones del candidato.","Ten a mano tu plantilla de informe y notas de consulta permitidas."],"days":31}],"data":{"Blocky":{"os":"Linux","level":"Easy","rating":4.7,"source":"https://www.hackthebox.com/machines/Blocky","topic":"Servicios web y componentes","why":"Distingue lo que publica un sitio de la información que corresponde a su administración.","close":"Haz un inventario con dos componentes, sus responsables y la evidencia que los identifica.","icon":"terminal"},"Jerry":{"os":"Windows","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/jerry","topic":"Administración web","why":"Explicar el riesgo de una interfaz administrativa y el alcance de los permisos asociados.","close":"Entrega una ficha breve con el activo, el rol afectado, el impacto y una mejora de configuración que pueda verificar un administrador.","icon":"cup","context":"Un caso corto en Windows te permite reutilizar el método de Cap con un servicio distinto. Es un buen momento para practicar cómo comunicar quién administra una aplicación."},"Bashed":{"os":"Linux","level":"Easy","rating":4.7,"source":"https://www.hackthebox.com/machines/bashed","topic":"Archivos web y permisos","why":"Diferenciar exposición web y permisos locales al redactar un hallazgo.","close":"Redacta dos observaciones separadas. Identifica a qué componente corresponde cada una y qué evidencia respalda su impacto.","icon":"terminal","context":"Después de dos casos introductorios, vuelve a Linux para separar lo que publica un sitio de lo que debería quedar en desarrollo. Esa distinción también te sirve en tus proyectos web."},"Netmon":{"os":"Windows","level":"Easy","rating":4.6,"source":"https://www.hackthebox.com/machines/netmon","topic":"Servicios de monitoreo","why":"Describir cómo se relacionan un servicio de monitoreo, sus datos y los usuarios que los administran.","close":"Dibuja un esquema pequeño del servicio y sus datos. Acompáñalo con una recomendación de acceso y una forma de comprobarla.","icon":"pulse","context":"Tu experiencia con monitoreo te da contexto para evaluar qué información maneja una consola y por qué importa quién puede leerla."},"Devel":{"os":"Windows","level":"Easy","rating":4.8,"source":"https://www.hackthebox.com/machines/devel","topic":"Configuración de servicios","why":"Explicar el riesgo de una configuración compartida y distinguirlo del riesgo de usar software antiguo.","close":"Crea una tabla con servicio, recurso y permiso esperado. Indica qué cambio aplicarías primero y por qué.","icon":"layers","context":"Tras Netmon, un segundo caso de Windows permite comparar configuraciones y distinguir qué cambia cuando dos servicios comparten recursos."},"Paper":{"os":"Linux","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/paper","topic":"Aplicaciones y usuarios","why":"Mantener una cronología de evidencias que otra persona pueda seguir.","close":"Resume en una página qué observaste en cada aplicación y qué hipótesis cambió. Marca la evidencia que justificó ese cambio.","icon":"file","context":"El primer bloque de cuatro días da margen para seguir el contexto entre aplicaciones y usuarios. Practica cómo retomar un caso largo sin volver a empezar."},"OpenAdmin":{"os":"Linux","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/openadmin","topic":"Identidades y privilegios","why":"Distinguir el impacto de un componente desactualizado del alcance de los permisos de cada identidad.","close":"Entrega una matriz de componente, cuenta y permiso observado. Propón dos correcciones y explica el orden de prioridad.","icon":"boxes","context":"Retoma el seguimiento de identidades de Paper y añade una pregunta de administración: qué acceso necesita realmente cada cuenta."},"Optimum":{"os":"Windows","level":"Easy","rating":4.8,"source":"https://www.hackthebox.com/machines/optimum","topic":"Servicios Windows","why":"Completa tu primer informe breve en Windows y compara los permisos observados con los esperados.","close":"Entrega un hallazgo con impacto, evidencia y una comprobación posterior a la corrección.","icon":"boxes"},"Bounty":{"os":"Windows","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/bounty","topic":"Carga de archivos en IIS","why":"Distinguir entre validación de la aplicación, permisos del servidor y estado de actualización.","close":"Documenta un control en la aplicación y otro en el servidor. Para cada uno, escribe una prueba de aceptación.","icon":"file","context":"Continúa lo que trabajaste en Devel. Ahora evalúa cómo una aplicación Windows maneja archivos suministrados por usuarios."},"Nibbles":{"os":"Linux","level":"Easy","rating":4.6,"source":"https://www.hackthebox.com/machines/Nibbles","topic":"Administración de un CMS","why":"Explicar cómo se reparten las responsabilidades entre el sitio, su administración y el sistema.","close":"Redacta un hallazgo que un cliente web pueda entender y una acción concreta para su administrador.","icon":"note","context":"Retoma Paper con un CMS más pequeño. Si la recuerdas de Academy, úsala como repaso a ciegas y pasa a Bastion para ver un caso nuevo."},"Bastion":{"os":"Windows","level":"Easy","rating":4.9,"source":"https://www.hackthebox.com/machines/bastion","topic":"Respaldos y datos sensibles","why":"Evaluar quién puede leer un respaldo y qué riesgo representa para otros activos.","close":"Registra el alcance de la exposición sin incluir secretos. Explica cómo comprobarías el acceso después de corregirlo.","icon":"layers","context":"Amplía la revisión de archivos de Netmon a un respaldo. Relaciónalo con las copias que administras en Mixtli."},"Shocker":{"os":"Linux","level":"Easy","rating":4.8,"source":"https://www.hackthebox.com/machines/shocker","topic":"Exposición de software antiguo","why":"Relacionar la función del componente con el impacto observable y la prioridad de corrección.","close":"Escribe tres apartados breves: componente, impacto y verificación posterior a la actualización.","icon":"terminal","context":"Después de trabajar permisos y archivos, practica explicar por qué importa la exposición de un componente antiguo."},"Arctic":{"os":"Windows","level":"Easy","rating":4.1,"source":"https://www.hackthebox.com/machines/arctic","topic":"Inventario de aplicaciones","why":"Mantener un inventario fiable y registrar el nivel de certeza de cada observación.","close":"Prepara una tabla de componente, evidencia, certeza y siguiente pregunta. Añade una recomendación priorizada.","icon":"clock","context":"Vuelve a un servidor de aplicaciones Windows y contrasta tus notas con Jerry. Separa los síntomas observados de las causas que todavía quedan por confirmar."},"Beep":{"os":"Linux","level":"Easy","rating":4.7,"source":"https://www.hackthebox.com/machines/beep","topic":"Inventario y prioridades","why":"Practica a decidir cuál investigar primero cuando un host presenta muchos servicios.","close":"Ordena tres observaciones por prioridad y justifica el orden con evidencias.","icon":"terminal"},"Blue":{"os":"Windows","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/blue","topic":"Mantenimiento de SMB","why":"Relaciona tu conocimiento de SMB con el riesgo operativo de un sistema antiguo.","close":"Describe qué activo se expone, qué control faltó y cómo verificarías el mantenimiento.","icon":"boxes"},"Bank":{"os":"Linux","level":"Easy","rating":4.6,"source":"https://www.hackthebox.com/machines/bank","topic":"Enumeración de sitios web","why":"Contrasta lo que una aplicación muestra al visitante con los recursos que necesita para funcionar.","close":"Dibuja un mapa del sitio y sustenta una conclusión sobre sus límites de acceso.","icon":"terminal"},"Cap":{"os":"Linux","level":"Easy","rating":null,"source":"https://app.hackthebox.com/machines/Cap","topic":"Lectura de tráfico","why":"Relacionar una observación de red con la confidencialidad de la información.","close":"Guarda una captura con los datos sensibles ocultos. Escribe qué información quedó expuesta y qué control la protegería.","icon":"wave","context":"Empieza con algo familiar de tu CCNA: interpretar tráfico. Aquí practicarás cómo distinguir lo que una captura demuestra de lo que todavía es una suposición."},"ServMon":{"os":"Windows","level":"Easy","rating":2.2,"source":"https://www.hackthebox.com/machines/servmon","topic":"Evaluación e informe","why":"Completar el caso y comunicar los resultados a un responsable técnico y a uno de negocio.","close":"Escribe un resumen ejecutivo de cinco líneas y documenta un hallazgo con evidencia, impacto y corrección. Registra si necesitaste una pista.","icon":"server","context":"Cierra con otro entorno de monitoreo. Compararlo con Netmon permite medir cuánto mejoraron tu autonomía y la calidad de tus evidencias desde la segunda semana."},"Lame":{"os":"Linux","level":"Easy","rating":null,"source":"https://app.hackthebox.com/machines/Lame","topic":"SMB y servicios de archivos","why":"Reconocer un servicio SMB y explicar qué información permite confirmar sobre el sistema.","close":"Haz una ficha de SMB con el nombre del servicio, la evidencia que lo identifica y una medida de mantenimiento.","icon":"boxes","context":"Después de Cap, aplica tu base de redes a un servidor de archivos. Es una oportunidad para aclarar qué papel cumple Samba en Linux."},"Traverxec":{"os":"Linux","level":"Easy","rating":null,"source":"https://app.hackthebox.com/machines/Traverxec","topic":"Servicio web y permisos locales","why":"Diferenciar el alcance de una aplicación del alcance de sus cuentas locales.","close":"Dibuja un mapa de servicio, cuenta y recurso. Señala qué relación pudiste verificar y cómo la corregirías.","icon":"server","context":"Reúne dos temas del bloque, el mantenimiento de un servicio web y los permisos que tiene su cuenta en Linux."},"Remote":{"os":"Windows","level":"Easy","rating":null,"source":"https://app.hackthebox.com/machines/Remote","topic":"NFS y aplicaciones internas","why":"Integrar evidencias de un recurso compartido y una aplicación en un mismo informe.","close":"Entrega un resumen para el cliente y dos correcciones ordenadas por prioridad. Justifica cuál harías primero.","icon":"route","context":"Cierra la ampliación retomando NFS en un entorno Windows. Compara su función con el servicio de archivos que documentaste en Lame."},"Legacy":{"os":"Windows","level":"Easy","rating":4.6,"source":"https://www.hackthebox.com/machines/Legacy","topic":"Servicios de archivos en Windows","why":"Comprueba si puedes reconocer y describir un servicio de archivos dentro del tiempo disponible.","close":"Anota qué demuestra la evidencia, qué sigue siendo una hipótesis y qué protección priorizarías.","icon":"boxes"},"Headless":{"os":"Linux","level":"Easy","rating":4.6,"source":"https://www.hackthebox.com/machines/headless","topic":"Aplicación y administración","why":"Distingue las funciones públicas de las reservadas al personal que administra un sitio.","close":"Entrega un mapa breve de actores, vistas y responsabilidades.","icon":"terminal"},"Editorial":{"os":"Linux","level":"Easy","rating":4.3,"source":"https://www.hackthebox.com/machines/Editorial","topic":"Aplicación y servicios internos","why":"Analiza las dependencias de una web editorial y dónde cambian las expectativas de acceso.","close":"Documenta una dependencia y el efecto que tendría exponerla a otro usuario.","icon":"terminal"},"Precious":{"os":"Linux","level":"Easy","rating":4.6,"source":"https://www.hackthebox.com/machines/precious","topic":"Procesamiento de documentos","why":"Sigue el ciclo de un documento desde la aplicación hasta el componente que lo procesa.","close":"Dibuja el flujo y precisa dónde debería aplicarse un control.","icon":"terminal"},"Inject":{"os":"Linux","level":"Easy","rating":4.3,"source":"https://www.hackthebox.com/machines/inject","topic":"Archivos y dependencias","why":"Distingue qué riesgo corresponde al manejo de archivos y cuál al software que utiliza el servicio.","close":"Entrega dos observaciones diferenciadas con la evidencia de cada una.","icon":"terminal"},"Nunchucks":{"os":"Linux","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/nunchucks","topic":"Plantillas web","why":"Examina el límite entre los datos de un formulario y el contenido que genera la aplicación.","close":"Explica el riesgo en palabras de un desarrollador y define un criterio de corrección.","icon":"terminal"},"Soccer":{"os":"Linux","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/Soccer","topic":"Aplicaciones interactivas","why":"Amplía tu registro de evidencias a una aplicación con mensajes dinámicos.","close":"Traza una interacción y documenta cómo reconociste el activo que la atendió.","icon":"terminal"},"Magic":{"os":"Linux","level":"Medium","rating":4.7,"source":"https://www.hackthebox.com/machines/magic","topic":"Datos y archivos de una aplicación","why":"Integra tus observaciones de una aplicación con los permisos que dependen del sistema.","close":"Escribe un informe técnico de una página y un párrafo ejecutivo.","icon":"terminal"},"OpenSource":{"os":"Linux","level":"Easy","rating":4.6,"source":"https://www.hackthebox.com/machines/opensource","topic":"Código y despliegue","why":"Compara lo que indica el código con la forma en que se ejecuta un servicio.","close":"Lista dos diferencias de contexto y aporta evidencia de la más importante.","icon":"terminal"},"UpDown":{"os":"Linux","level":"Medium","rating":4.4,"source":"https://www.hackthebox.com/machines/updown","topic":"Superficie web y contexto local","why":"Prioriza observaciones cuando conviven una aplicación visible y componentes auxiliares.","close":"Explica qué hipótesis descartaste, qué dato motivó el descarte y qué investigarías después.","icon":"terminal"},"Codify":{"os":"Linux","level":"Easy","rating":4.4,"source":"https://www.hackthebox.com/machines/codify","topic":"Aislamiento de aplicaciones","why":"Evalúa qué espera proteger un entorno de ejecución y cómo describir sus límites.","close":"Escribe un requisito de aislamiento y una prueba de aceptación para el equipo web.","icon":"terminal"},"Pandora":{"os":"Linux","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/pandora","topic":"Monitoreo y SNMP","why":"Conecta tu base de redes con la información que expone una plataforma de monitoreo.","close":"Entrega un esquema de equipos, servicio y datos accesibles.","icon":"terminal"},"Grandpa":{"os":"Windows","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/grandpa","topic":"Servicios heredados de Windows","why":"Estudia el efecto que tiene una plataforma sin soporte sobre el mantenimiento de un servidor web.","close":"Distingue una mitigación temporal de una corrección permanente.","icon":"boxes"},"MonitorsTwo":{"os":"Linux","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/monitorstwo","topic":"Contenedores y monitoreo","why":"Ubica dónde termina el servicio de monitoreo y dónde empieza la responsabilidad del host.","close":"Dibuja los límites de confianza entre aplicación, contenedor y servidor.","icon":"terminal"},"Jeeves":{"os":"Windows","level":"Medium","rating":4.8,"source":"https://www.hackthebox.com/machines/jeeves","topic":"Servicios e identidades Windows","why":"Investiga cómo cambia el riesgo cuando varios servicios de un equipo usan identidades distintas.","close":"Registra servicio, identidad y evidencia para los activos que pudiste confirmar.","icon":"boxes"},"BoardLight":{"os":"Linux","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/boardlight","topic":"Aplicación empresarial en Linux","why":"Relaciona los permisos de una aplicación empresarial con los de las cuentas del host.","close":"Documenta un control que pertenezca a la aplicación y otro que deba aplicar sistemas.","icon":"terminal"},"SolidState":{"os":"Linux","level":"Medium","rating":4.8,"source":"https://www.hackthebox.com/machines/solidstate","topic":"Correo y servicios del host","why":"Integra en un solo relato varias observaciones sobre un servidor de correo.","close":"Prepara una cronología legible para alguien que desconoce la máquina.","icon":"terminal"},"Tenet":{"os":"Linux","level":"Medium","rating":4.6,"source":"https://www.hackthebox.com/machines/tenet","topic":"Datos de aplicación y tareas locales","why":"Distingue entre el origen de unos datos y el contexto en que el sistema los usa.","close":"Describe dos actores con permisos distintos y una comprobación para cada uno.","icon":"terminal"},"Lightweight":{"os":"Linux","level":"Medium","rating":4.8,"source":"https://www.hackthebox.com/machines/lightweight","topic":"Identidades en Linux y LDAP","why":"Practica cómo explicar permisos cuando interviene un servicio de directorio.","close":"Representa quién consulta el directorio, con qué propósito y con qué alcance.","icon":"terminal"},"Sau":{"os":"Linux","level":"Easy","rating":4.6,"source":"https://www.hackthebox.com/machines/sau","topic":"Servicios HTTP internos","why":"Revisa qué identidad usa una aplicación cuando actúa en nombre de una persona.","close":"Redacta una pregunta de auditoría que permita detectar la misma clase de riesgo en otro sistema.","icon":"terminal"},"Sauna":{"os":"Windows","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/sauna","topic":"Primer dominio Windows","why":"Construye un inventario de dominio que distinga personas, equipos y cuentas de servicio.","close":"Entrega un diagrama mínimo de identidades y una evidencia por relación.","icon":"boxes"},"Forest":{"os":"Windows","level":"Easy","rating":4.6,"source":"https://www.hackthebox.com/machines/forest","topic":"Directorio y delegación","why":"Observa cómo se distribuyen las responsabilidades de administración en un dominio.","close":"Documenta una relación de confianza y traduce su impacto a una frase para dirección.","icon":"boxes"},"Querier":{"os":"Windows","level":"Medium","rating":4.9,"source":"https://www.hackthebox.com/machines/querier","topic":"Datos corporativos y permisos","why":"Relaciona la protección de documentos internos con los permisos de un servicio de datos.","close":"Describe el dueño del documento, el sistema afectado y la revisión de acceso propuesta.","icon":"boxes"},"Monteverde":{"os":"Windows","level":"Medium","rating":4.4,"source":"https://www.hackthebox.com/machines/monteverde","topic":"Sincronización de identidades","why":"Estudia cómo una identidad local puede afectar a un componente de sincronización.","close":"Dibuja el límite entre sistemas y explica qué equipo debería revisar los permisos.","icon":"boxes"},"Resolute":{"os":"Windows","level":"Medium","rating":4.7,"source":"https://www.hackthebox.com/machines/Resolute","topic":"Grupos y cuentas de servicio","why":"Relaciona grupos, funciones y cuentas con la forma de administrar un dominio.","close":"Entrega una matriz breve de pertenencias y dos recomendaciones priorizadas.","icon":"boxes"},"Cascade":{"os":"Windows","level":"Medium","rating":4.6,"source":"https://www.hackthebox.com/machines/cascade","topic":"Historial de identidades","why":"Examina cómo la información de cuentas y aplicaciones permanece en un entorno de dominio.","close":"Construye una cronología y marca cuáles de sus hechos pudiste verificar.","icon":"boxes"},"Scrambled":{"os":"Windows","level":"Medium","rating":4.7,"source":"https://www.hackthebox.com/machines/scrambled","topic":"Autenticación en un dominio","why":"Compara la identidad que presenta una aplicación con la que utiliza el servicio de directorio.","close":"Resume qué se autentica, ante quién y qué evidencia respalda esa descripción.","icon":"boxes"},"Escape":{"os":"Windows","level":"Medium","rating":4.8,"source":"https://www.hackthebox.com/machines/escape","topic":"Bases de datos en un dominio","why":"Ubica el servicio de datos y sus dependencias dentro de una red Windows.","close":"En cuatro horas, deja un diagrama y la pregunta que retomarías en la siguiente sesión.","icon":"boxes"},"Manager":{"os":"Windows","level":"Medium","rating":4.6,"source":"https://www.hackthebox.com/machines/manager","topic":"Servicios de certificados","why":"Incorpora los servicios de certificados al inventario de un dominio.","close":"Explica una relación de confianza y qué revisión de configuración pedirías.","icon":"boxes"},"Administrator":{"os":"Windows","level":"Medium","rating":4.7,"source":"https://www.hackthebox.com/machines/administrator","topic":"Administración de identidades","why":"Mantén un registro preciso de identidades y permisos durante una evaluación de dominio.","close":"Entrega una matriz de cuentas y un resumen ejecutivo de las relaciones de mayor impacto.","icon":"boxes"},"Vault":{"os":"Linux","level":"Medium","rating":4.8,"source":"https://www.hackthebox.com/machines/vault","topic":"Segmentación y alcance","why":"Practica la lectura de una topología donde distintos componentes tienen visibilidad diferente.","close":"Dibuja la topología observada y marca qué conexiones comprobaste.","icon":"terminal"},"StreamIO":{"os":"Windows","level":"Medium","rating":4.5,"source":"https://www.hackthebox.com/machines/streamio","topic":"Aplicación, datos y dominio","why":"Integra en un mismo informe evidencias de una aplicación y de servicios Windows.","close":"Prioriza dos hallazgos por impacto empresarial y asigna un responsable de corrección.","icon":"boxes"},"Builder":{"os":"Linux","level":"Medium","rating":4.5,"source":"https://www.hackthebox.com/machines/builder","topic":"Plataformas de integración","why":"Relaciona las identidades de un sistema de integración continua con los proyectos que administra.","close":"Entrega un inventario de datos sensibles y controles de acceso por rol.","icon":"terminal"},"Monitored":{"os":"Linux","level":"Medium","rating":4.3,"source":"https://www.hackthebox.com/machines/monitored","topic":"Operación de monitoreo","why":"Evalúa la información que necesita una plataforma para supervisar otros activos.","close":"Distingue acceso operativo de acceso administrativo y documenta un control para cada uno.","icon":"terminal"},"Laboratory":{"os":"Linux","level":"Easy","rating":4.2,"source":"https://www.hackthebox.com/machines/Laboratory","topic":"Repositorio y despliegue","why":"Conecta los permisos del repositorio con los límites del entorno donde corre la aplicación.","close":"Usa dos sesiones para documentar una relación entre código, servicio e identidad.","icon":"terminal"},"Cronos":{"os":"Linux","level":"Medium","rating":4.9,"source":"https://www.hackthebox.com/machines/cronos","topic":"Evaluación Linux a ciegas","why":"Trabaja sin sinopsis y reconstruye tus decisiones desde el registro de evidencias al día siguiente.","close":"Entrega un informe con alcance, impacto, evidencia y medidas de corrección.","icon":"terminal"},"Authority":{"os":"Windows","level":"Medium","rating":4.7,"source":"https://www.hackthebox.com/machines/authority","topic":"Evaluación de dominio a ciegas","why":"Examina un entorno Windows y justifica qué riesgos de identidad priorizarías para un cliente.","close":"Entrega un mapa de confianza y defiende el orden de tus tres recomendaciones.","icon":"boxes"},"Hospital":{"os":"Windows","level":"Medium","rating":4.6,"source":"https://www.hackthebox.com/machines/hospital","topic":"Evaluación de servicios mixtos","why":"Integra observaciones de varios servicios en un informe que pueda leer una persona de negocio.","close":"Separa los hechos observados de tus hipótesis y explica las consecuencias para el cliente.","icon":"boxes"},"Sniper":{"os":"Windows","level":"Medium","rating":4.3,"source":"https://www.hackthebox.com/machines/sniper","topic":"Aplicación web en Windows","why":"Practica cómo atribuir la causa de un problema a la aplicación o al sistema que la hospeda.","close":"Redacta una corrección para desarrollo y otra para infraestructura.","icon":"boxes"},"Blackfield":{"os":"Windows","level":"Hard","rating":4.9,"source":"https://www.hackthebox.com/machines/blackfield","topic":"Caso avanzado de directorio","why":"Sostén una investigación más larga y mide si tus notas permiten retomarla varios días después.","close":"Entrega un diagrama y un informe. Guárdala como ampliación si consume el tiempo de las bases.","icon":"boxes"},"Granny":{"os":"Windows","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/granny","topic":"Redacción de hallazgos Windows","why":"Practica redactar un hallazgo breve sobre un servicio heredado con un límite estricto de tiempo.","close":"Entrega una página con evidencia, riesgo y verificación de la corrección.","icon":"boxes"},"Clicker":{"os":"Linux","level":"Medium","rating":4.5,"source":"https://www.hackthebox.com/machines/clicker","topic":"Simulacro Linux","why":"Trabaja por sesiones sin leer la sinopsis. Evalúa si tus notas permiten a otra persona seguir tu razonamiento.","close":"Entrega un informe cronometrado y anota en qué fase se te fue más tiempo.","icon":"terminal"},"Puppy":{"os":"Windows","level":"Medium","rating":4.8,"source":"https://www.hackthebox.com/machines/puppy","topic":"Simulacro Windows","why":"Trabaja el caso sin pistas iniciales y documenta el alcance de cada evidencia de identidad.","close":"Cierra con un resumen ejecutivo y una lista de correcciones ordenada por impacto.","icon":"boxes"}}};
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="workspace">
+  <header class="bar">
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a class="home-link" href="#registro"><svg class="ico" aria-hidden="true"><use href="#i-book"></use></svg>Registro</a>
+      <a class="plan-link" href="#plan">Plan anual</a>
+    </nav>
+      <span id="save-state" class="save-state" title="Guardado en este navegador">
+        <span class="save-long">Guardado en este navegador</span><span class="save-short">Guardado</span>
+      </span>
+      <button id="theme" class="icon-btn" aria-label="Cambiar tema">
+        <svg class="ico" aria-hidden="true"><use href="#i-moon"></use></svg>
+      </button>
+    </header>
+    <main class="content" id="main" tabindex="-1">
+      <div class="page-heading">
+        <div class="heading-copy">
+          <h1 id="hero-title">Registro de máquinas</h1>
+          <div id="metadata" class="metadata"></div>
+          <p id="hero-copy" class="page-description"></p>
+        </div>
+        <aside id="next-host" aria-label="Próxima sesión" hidden></aside>
+      </div>
+      <div class="section" id="view"></div>
+      <p id="storagewarn" class="warning" role="status" hidden>El navegador bloqueó el guardado. Exporta tus notas antes de cerrar.</p>
+      <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
+      <noscript><p>Activa JavaScript para usar las fichas y el seguimiento.</p><ol><li>Diciembre 2026 · Enumeración y servicios<br>Blocky, Jerry, Bashed, Netmon, Devel, Paper, OpenAdmin, Optimum, Bounty, Nibbles, Bastion, Shocker, Arctic, Beep, Blue, Bank</li><li>Enero 2027 · Metodología y redes<br>Legacy</li><li>Febrero 2027 · Aplicaciones web<br>Headless, Editorial, Precious, Inject, Nunchucks, Soccer, Magic, OpenSource, UpDown</li><li>Marzo 2027 · Tráfico web y bases de datos<br>Codify</li><li>Abril 2027 · Permisos y servicios<br>Pandora, Grandpa, MonitorsTwo, Jeeves, BoardLight, SolidState, Tenet, Lightweight</li><li>Mayo 2027 · Sistemas y privilegios<br>Sau</li><li>Junio 2027 · Primeros dominios de Windows<br>Sauna, Forest, Querier, Monteverde, Resolute, Cascade, Scrambled</li><li>Julio 2027 · Directorios y redes internas<br>Escape</li><li>Agosto 2027 · Infraestructura e identidades<br>Manager, Administrator, Vault, StreamIO, Builder, Monitored</li><li>Septiembre 2027 · Aplicaciones y evaluaciones pendientes<br>Laboratory</li><li>Octubre 2027 · Evaluaciones a ciegas<br>Cronos, Authority, Hospital, Sniper, Blackfield</li><li>Noviembre 2027 · Evaluación empresarial e informe<br>Granny</li><li>Diciembre 2027 · Simulacro y margen<br>Clicker, Puppy</li><li>Enero 2028 · CPTS · enero de 2028<br>Examen</li></ol></noscript>
+    </main>
+</div>
+<script>const PLAN={"months":[{"id":"2026-12","name":"Diciembre 2026","kind":"Labs","title":"Enumeración y servicios","goal":"Empieza con servicios Linux y Windows. Anota la primera evidencia que te permitió tomar una decisión en cada equipo.","base":["Blocky","Jerry","Bashed","Netmon","Devel","Paper","OpenAdmin","Optimum"],"extra":["Bounty","Nibbles","Bastion","Shocker","Arctic","Beep","Blue","Bank"],"archive":["Cap","ServMon","Lame","Traverxec","Remote"],"modules":[],"dates":[[1,3],[4,6],[8,10],[11,13],[15,17],[18,21],[22,25],[26,29]],"work":["Revisa las notas de las dos primeras máquinas.","Compara los permisos de los servicios Linux y Windows.","Cierra el informe y elige dos dudas para enero."],"days":31},{"id":"2027-01","name":"Enero 2027","kind":"Academy","title":"Metodología y redes","goal":"Relaciona tu base de CCNA con el método de evaluación. Empieza desde el primer módulo pendiente de tu cuenta.","base":[],"extra":["Legacy"],"archive":[],"modules":["Penetration Testing Process","Getting Started","Network Enumeration with Nmap","Footprinting","Information Gathering - Web Edition","Vulnerability Assessment"],"dates":[],"work":["Define alcance, objetivos y formato de evidencia.","Construye un inventario de red y servicios.","Contrasta información web, supuestos y hallazgos.","Cierra los skills assessments pendientes y elige dos prioridades."],"days":31},{"id":"2027-02","name":"Febrero 2027","kind":"Labs","title":"Aplicaciones web","goal":"Practica reconocer actores, componentes y flujos de datos en aplicaciones distintas.","base":["Headless","Editorial","Precious","Inject","Nunchucks","Soccer","Magic"],"extra":["OpenSource","UpDown"],"archive":[],"modules":[],"dates":[[1,3],[4,6],[8,10],[11,13],[15,17],[18,21],[22,25]],"work":["Compara dos mapas de aplicaciones.","Repite el punto en el que más dependiste de una pista.","Consolida el informe de Magic y registra qué falta practicar en Academy."],"days":28},{"id":"2027-03","name":"Marzo 2027","kind":"Academy","title":"Tráfico web y bases de datos","goal":"Documenta interacciones web y diferencia el comportamiento observado de tus hipótesis.","base":[],"extra":["Codify"],"archive":[],"modules":["Using Web Proxies","Attacking Web Applications with Ffuf","SQL Injection Fundamentals","SQLMap Essentials","Cross-Site Scripting (XSS)"],"dates":[],"work":["Interpreta tráfico HTTP y organiza las evidencias.","Identifica recursos de una aplicación y sus funciones.","Trabaja los ejercicios de datos y contexto del navegador.","Cierra las evaluaciones y redacta dos hallazgos reproducibles."],"days":31},{"id":"2027-04","name":"Abril 2027","kind":"Labs","title":"Permisos y servicios","goal":"Compara cuentas de servicio, datos y permisos entre Linux y Windows.","base":["Pandora","Grandpa","MonitorsTwo","Jeeves","BoardLight","SolidState"],"extra":["Tenet","Lightweight"],"archive":[],"modules":[],"dates":[[1,4],[5,8],[10,13],[14,17],[19,22],[23,26]],"work":["Revisa el inventario de servicios.","Compara una identidad de Windows con una de Linux.","Entrega una cronología y repite el tramo más difícil."],"days":30},{"id":"2027-05","name":"Mayo 2027","kind":"Academy","title":"Sistemas y privilegios","goal":"Dedica más tiempo al sistema operativo en el que más pistas necesitaste durante abril.","base":[],"extra":["Sau"],"archive":[],"modules":["File Transfers","Shells & Payloads","Using the Metasploit Framework","Password Attacks","Linux Privilege Escalation","Windows Privilege Escalation"],"dates":[],"work":["Estudia transferencias y contextos de sesión.","Compara herramientas y registra sus límites.","Completa los ejercicios de permisos en ambos sistemas.","Cierra los assessments y crea una matriz de permisos."],"days":31},{"id":"2027-06","name":"Junio 2027","kind":"Labs","title":"Primeros dominios de Windows","goal":"Aprende a explicar cómo se relacionan usuarios, equipos y grupos y qué datos respaldan cada relación.","base":["Sauna","Forest","Querier","Monteverde","Resolute"],"extra":["Cascade","Scrambled"],"archive":[],"modules":[],"dates":[[1,4],[5,9],[11,15],[17,21],[23,27]],"work":["Contrasta el inventario de dos dominios.","Repite una decisión con la guía cerrada.","Revisa evidencias de identidades y prepara julio."],"days":30},{"id":"2027-07","name":"Julio 2027","kind":"Academy","title":"Directorios y redes internas","goal":"Reserva bloques largos para el laboratorio de red segmentada y para el assessment de Active Directory.","base":[],"extra":["Escape"],"archive":[],"modules":["Attacking Common Services","Pivoting, Tunneling, and Port Forwarding","Active Directory Enumeration & Attacks"],"dates":[],"work":["Organiza los servicios compartidos y sus usuarios.","Documenta segmentos, rutas y alcance del laboratorio.","Construye un mapa de identidades del dominio.","Completa las evaluaciones y explica dos relaciones sin consultar la guía."],"days":31},{"id":"2027-08","name":"Agosto 2027","kind":"Labs","title":"Infraestructura e identidades","goal":"Integra topología, roles y servicios en evaluaciones que ocupan varias sesiones.","base":["Manager","Administrator","Vault","StreamIO"],"extra":["Builder","Monitored"],"archive":[],"modules":[],"dates":[[1,6],[8,13],[15,20],[22,27]],"work":["Revisa cómo cambia el alcance entre servicios.","Retoma una sesión exclusivamente desde tus apuntes.","Integra topología, identidades y medidas correctivas."],"days":31},{"id":"2027-09","name":"Septiembre 2027","kind":"Academy","title":"Aplicaciones y evaluaciones pendientes","goal":"Revisa las clases de riesgo web que faltan en el path y vuelve a los assessments donde dependiste de pistas.","base":[],"extra":["Laboratory"],"archive":[],"modules":["Login Brute Forcing","File Inclusion","File Upload Attacks","Command Injections","Web Attacks","Attacking Common Applications"],"dates":[],"work":["Completa los ejercicios de autenticación y acceso a archivos.","Trabaja la gestión de archivos y las entradas de la aplicación.","Evalúa aplicaciones completas y escribe recomendaciones específicas.","Cierra los skills assessments y registra qué falta para el 100 %."],"days":30},{"id":"2027-10","name":"Octubre 2027","kind":"Labs","title":"Evaluaciones a ciegas","goal":"Abre las fichas de HTB sin consultar su sinopsis. Trabaja las tres máquinas base como casos de un mismo cliente.","base":["Cronos","Authority","Hospital"],"extra":["Sniper","Blackfield"],"archive":[],"modules":[],"dates":[[1,8],[10,17],[19,26]],"work":["Audita la calidad de la evidencia que estás guardando.","Revisa la trazabilidad entre hallazgos y activos.","Entrega un informe conjunto con resumen ejecutivo."],"days":31},{"id":"2027-11","name":"Noviembre 2027","kind":"Academy","title":"Evaluación empresarial e informe","goal":"Cierra el path al 100 % y practica una evaluación de varios equipos de principio a fin.","base":[],"extra":["Granny"],"archive":[],"modules":["Documentation & Reporting","Attacking Enterprise Networks"],"dates":[],"work":["Prepara la plantilla de informe y los criterios de evidencia.","Inicia la evaluación empresarial y mantén un diario de decisiones.","Completa la evaluación y redacta el informe.","Revisa los módulos pendientes en Academy y verifica el 100 %."],"days":30},{"id":"2027-12","name":"Diciembre 2027","kind":"Consolidación","title":"Simulacro y margen","goal":"Reserva diciembre para tu simulacro, cerrar brechas y entregar un informe dentro del tiempo previsto.","base":[],"extra":["Clicker","Puppy"],"archive":[],"modules":[],"dates":[],"work":["Prepara el alcance y realiza una evaluación sin pistas.","Revisa las evidencias y termina tu informe cronometrado.","Vuelve a dos decisiones donde necesitaste ayuda.","Revisa el informe final, el acceso y tu fecha de examen."],"days":31},{"id":"2028-01","name":"Enero 2028","kind":"Examen","title":"CPTS · enero de 2028","goal":"Confirma en tu cuenta la fecha, los requisitos y las instrucciones vigentes antes de iniciar el examen.","base":[],"extra":[],"archive":[],"modules":[],"dates":[],"work":["Verifica el 100 % del path Penetration Tester en Academy.","Confirma tu acceso al examen y revisa las instrucciones del candidato.","Ten a mano tu plantilla de informe y notas de consulta permitidas."],"days":31}],"data":{"Blocky":{"os":"Linux","level":"Easy","rating":4.7,"source":"https://www.hackthebox.com/machines/Blocky","topic":"Servicios web y componentes","why":"Distingue lo que publica un sitio de la información que corresponde a su administración.","close":"Haz un inventario con dos componentes, sus responsables y la evidencia que los identifica.","icon":"terminal"},"Jerry":{"os":"Windows","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/jerry","topic":"Administración web","why":"Explicar el riesgo de una interfaz administrativa y el alcance de los permisos asociados.","close":"Entrega una ficha breve con el activo, el rol afectado, el impacto y una mejora de configuración que pueda verificar un administrador.","icon":"cup","context":"Un caso corto en Windows te permite reutilizar el método de Cap con un servicio distinto. Es un buen momento para practicar cómo comunicar quién administra una aplicación."},"Bashed":{"os":"Linux","level":"Easy","rating":4.7,"source":"https://www.hackthebox.com/machines/bashed","topic":"Archivos web y permisos","why":"Diferenciar exposición web y permisos locales al redactar un hallazgo.","close":"Redacta dos observaciones separadas. Identifica a qué componente corresponde cada una y qué evidencia respalda su impacto.","icon":"terminal","context":"Después de dos casos introductorios, vuelve a Linux para separar lo que publica un sitio de lo que debería quedar en desarrollo. Esa distinción también te sirve en tus proyectos web."},"Netmon":{"os":"Windows","level":"Easy","rating":4.6,"source":"https://www.hackthebox.com/machines/netmon","topic":"Servicios de monitoreo","why":"Describir cómo se relacionan un servicio de monitoreo, sus datos y los usuarios que los administran.","close":"Dibuja un esquema pequeño del servicio y sus datos. Acompáñalo con una recomendación de acceso y una forma de comprobarla.","icon":"pulse","context":"Tu experiencia con monitoreo te da contexto para evaluar qué información maneja una consola y por qué importa quién puede leerla."},"Devel":{"os":"Windows","level":"Easy","rating":4.8,"source":"https://www.hackthebox.com/machines/devel","topic":"Configuración de servicios","why":"Explicar el riesgo de una configuración compartida y distinguirlo del riesgo de usar software antiguo.","close":"Crea una tabla con servicio, recurso y permiso esperado. Indica qué cambio aplicarías primero y por qué.","icon":"layers","context":"Tras Netmon, un segundo caso de Windows permite comparar configuraciones y distinguir qué cambia cuando dos servicios comparten recursos."},"Paper":{"os":"Linux","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/paper","topic":"Aplicaciones y usuarios","why":"Mantener una cronología de evidencias que otra persona pueda seguir.","close":"Resume en una página qué observaste en cada aplicación y qué hipótesis cambió. Marca la evidencia que justificó ese cambio.","icon":"file","context":"El primer bloque de cuatro días da margen para seguir el contexto entre aplicaciones y usuarios. Practica cómo retomar un caso largo sin volver a empezar."},"OpenAdmin":{"os":"Linux","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/openadmin","topic":"Identidades y privilegios","why":"Distinguir el impacto de un componente desactualizado del alcance de los permisos de cada identidad.","close":"Entrega una matriz de componente, cuenta y permiso observado. Propón dos correcciones y explica el orden de prioridad.","icon":"boxes","context":"Retoma el seguimiento de identidades de Paper y añade una pregunta de administración: qué acceso necesita realmente cada cuenta."},"Optimum":{"os":"Windows","level":"Easy","rating":4.8,"source":"https://www.hackthebox.com/machines/optimum","topic":"Servicios Windows","why":"Completa tu primer informe breve en Windows y compara los permisos observados con los esperados.","close":"Entrega un hallazgo con impacto, evidencia y una comprobación posterior a la corrección.","icon":"boxes"},"Bounty":{"os":"Windows","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/bounty","topic":"Carga de archivos en IIS","why":"Distinguir entre validación de la aplicación, permisos del servidor y estado de actualización.","close":"Documenta un control en la aplicación y otro en el servidor. Para cada uno, escribe una prueba de aceptación.","icon":"file","context":"Continúa lo que trabajaste en Devel. Ahora evalúa cómo una aplicación Windows maneja archivos suministrados por usuarios."},"Nibbles":{"os":"Linux","level":"Easy","rating":4.6,"source":"https://www.hackthebox.com/machines/Nibbles","topic":"Administración de un CMS","why":"Explicar cómo se reparten las responsabilidades entre el sitio, su administración y el sistema.","close":"Redacta un hallazgo que un cliente web pueda entender y una acción concreta para su administrador.","icon":"note","context":"Retoma Paper con un CMS más pequeño. Si la recuerdas de Academy, úsala como repaso a ciegas y pasa a Bastion para ver un caso nuevo."},"Bastion":{"os":"Windows","level":"Easy","rating":4.9,"source":"https://www.hackthebox.com/machines/bastion","topic":"Respaldos y datos sensibles","why":"Evaluar quién puede leer un respaldo y qué riesgo representa para otros activos.","close":"Registra el alcance de la exposición sin incluir secretos. Explica cómo comprobarías el acceso después de corregirlo.","icon":"layers","context":"Amplía la revisión de archivos de Netmon a un respaldo. Relaciónalo con las copias que administras en Mixtli."},"Shocker":{"os":"Linux","level":"Easy","rating":4.8,"source":"https://www.hackthebox.com/machines/shocker","topic":"Exposición de software antiguo","why":"Relacionar la función del componente con el impacto observable y la prioridad de corrección.","close":"Escribe tres apartados breves: componente, impacto y verificación posterior a la actualización.","icon":"terminal","context":"Después de trabajar permisos y archivos, practica explicar por qué importa la exposición de un componente antiguo."},"Arctic":{"os":"Windows","level":"Easy","rating":4.1,"source":"https://www.hackthebox.com/machines/arctic","topic":"Inventario de aplicaciones","why":"Mantener un inventario fiable y registrar el nivel de certeza de cada observación.","close":"Prepara una tabla de componente, evidencia, certeza y siguiente pregunta. Añade una recomendación priorizada.","icon":"clock","context":"Vuelve a un servidor de aplicaciones Windows y contrasta tus notas con Jerry. Separa los síntomas observados de las causas que todavía quedan por confirmar."},"Beep":{"os":"Linux","level":"Easy","rating":4.7,"source":"https://www.hackthebox.com/machines/beep","topic":"Inventario y prioridades","why":"Practica a decidir cuál investigar primero cuando un host presenta muchos servicios.","close":"Ordena tres observaciones por prioridad y justifica el orden con evidencias.","icon":"terminal"},"Blue":{"os":"Windows","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/blue","topic":"Mantenimiento de SMB","why":"Relaciona tu conocimiento de SMB con el riesgo operativo de un sistema antiguo.","close":"Describe qué activo se expone, qué control faltó y cómo verificarías el mantenimiento.","icon":"boxes"},"Bank":{"os":"Linux","level":"Easy","rating":4.6,"source":"https://www.hackthebox.com/machines/bank","topic":"Enumeración de sitios web","why":"Contrasta lo que una aplicación muestra al visitante con los recursos que necesita para funcionar.","close":"Dibuja un mapa del sitio y sustenta una conclusión sobre sus límites de acceso.","icon":"terminal"},"Cap":{"os":"Linux","level":"Easy","rating":null,"source":"https://app.hackthebox.com/machines/Cap","topic":"Lectura de tráfico","why":"Relacionar una observación de red con la confidencialidad de la información.","close":"Guarda una captura con los datos sensibles ocultos. Escribe qué información quedó expuesta y qué control la protegería.","icon":"wave","context":"Empieza con algo familiar de tu CCNA: interpretar tráfico. Aquí practicarás cómo distinguir lo que una captura demuestra de lo que todavía es una suposición."},"ServMon":{"os":"Windows","level":"Easy","rating":2.2,"source":"https://www.hackthebox.com/machines/servmon","topic":"Evaluación e informe","why":"Completar el caso y comunicar los resultados a un responsable técnico y a uno de negocio.","close":"Escribe un resumen ejecutivo de cinco líneas y documenta un hallazgo con evidencia, impacto y corrección. Registra si necesitaste una pista.","icon":"server","context":"Cierra con otro entorno de monitoreo. Compararlo con Netmon permite medir cuánto mejoraron tu autonomía y la calidad de tus evidencias desde la segunda semana."},"Lame":{"os":"Linux","level":"Easy","rating":null,"source":"https://app.hackthebox.com/machines/Lame","topic":"SMB y servicios de archivos","why":"Reconocer un servicio SMB y explicar qué información permite confirmar sobre el sistema.","close":"Haz una ficha de SMB con el nombre del servicio, la evidencia que lo identifica y una medida de mantenimiento.","icon":"boxes","context":"Después de Cap, aplica tu base de redes a un servidor de archivos. Es una oportunidad para aclarar qué papel cumple Samba en Linux."},"Traverxec":{"os":"Linux","level":"Easy","rating":null,"source":"https://app.hackthebox.com/machines/Traverxec","topic":"Servicio web y permisos locales","why":"Diferenciar el alcance de una aplicación del alcance de sus cuentas locales.","close":"Dibuja un mapa de servicio, cuenta y recurso. Señala qué relación pudiste verificar y cómo la corregirías.","icon":"server","context":"Reúne dos temas del bloque, el mantenimiento de un servicio web y los permisos que tiene su cuenta en Linux."},"Remote":{"os":"Windows","level":"Easy","rating":null,"source":"https://app.hackthebox.com/machines/Remote","topic":"NFS y aplicaciones internas","why":"Integrar evidencias de un recurso compartido y una aplicación en un mismo informe.","close":"Entrega un resumen para el cliente y dos correcciones ordenadas por prioridad. Justifica cuál harías primero.","icon":"route","context":"Cierra la ampliación retomando NFS en un entorno Windows. Compara su función con el servicio de archivos que documentaste en Lame."},"Legacy":{"os":"Windows","level":"Easy","rating":4.6,"source":"https://www.hackthebox.com/machines/Legacy","topic":"Servicios de archivos en Windows","why":"Comprueba si puedes reconocer y describir un servicio de archivos dentro del tiempo disponible.","close":"Anota qué demuestra la evidencia, qué sigue siendo una hipótesis y qué protección priorizarías.","icon":"boxes"},"Headless":{"os":"Linux","level":"Easy","rating":4.6,"source":"https://www.hackthebox.com/machines/headless","topic":"Aplicación y administración","why":"Distingue las funciones públicas de las reservadas al personal que administra un sitio.","close":"Entrega un mapa breve de actores, vistas y responsabilidades.","icon":"terminal"},"Editorial":{"os":"Linux","level":"Easy","rating":4.3,"source":"https://www.hackthebox.com/machines/Editorial","topic":"Aplicación y servicios internos","why":"Analiza las dependencias de una web editorial y dónde cambian las expectativas de acceso.","close":"Documenta una dependencia y el efecto que tendría exponerla a otro usuario.","icon":"terminal"},"Precious":{"os":"Linux","level":"Easy","rating":4.6,"source":"https://www.hackthebox.com/machines/precious","topic":"Procesamiento de documentos","why":"Sigue el ciclo de un documento desde la aplicación hasta el componente que lo procesa.","close":"Dibuja el flujo y precisa dónde debería aplicarse un control.","icon":"terminal"},"Inject":{"os":"Linux","level":"Easy","rating":4.3,"source":"https://www.hackthebox.com/machines/inject","topic":"Archivos y dependencias","why":"Distingue qué riesgo corresponde al manejo de archivos y cuál al software que utiliza el servicio.","close":"Entrega dos observaciones diferenciadas con la evidencia de cada una.","icon":"terminal"},"Nunchucks":{"os":"Linux","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/nunchucks","topic":"Plantillas web","why":"Examina el límite entre los datos de un formulario y el contenido que genera la aplicación.","close":"Explica el riesgo en palabras de un desarrollador y define un criterio de corrección.","icon":"terminal"},"Soccer":{"os":"Linux","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/Soccer","topic":"Aplicaciones interactivas","why":"Amplía tu registro de evidencias a una aplicación con mensajes dinámicos.","close":"Traza una interacción y documenta cómo reconociste el activo que la atendió.","icon":"terminal"},"Magic":{"os":"Linux","level":"Medium","rating":4.7,"source":"https://www.hackthebox.com/machines/magic","topic":"Datos y archivos de una aplicación","why":"Integra tus observaciones de una aplicación con los permisos que dependen del sistema.","close":"Escribe un informe técnico de una página y un párrafo ejecutivo.","icon":"terminal"},"OpenSource":{"os":"Linux","level":"Easy","rating":4.6,"source":"https://www.hackthebox.com/machines/opensource","topic":"Código y despliegue","why":"Compara lo que indica el código con la forma en que se ejecuta un servicio.","close":"Lista dos diferencias de contexto y aporta evidencia de la más importante.","icon":"terminal"},"UpDown":{"os":"Linux","level":"Medium","rating":4.4,"source":"https://www.hackthebox.com/machines/updown","topic":"Superficie web y contexto local","why":"Prioriza observaciones cuando conviven una aplicación visible y componentes auxiliares.","close":"Explica qué hipótesis descartaste, qué dato motivó el descarte y qué investigarías después.","icon":"terminal"},"Codify":{"os":"Linux","level":"Easy","rating":4.4,"source":"https://www.hackthebox.com/machines/codify","topic":"Aislamiento de aplicaciones","why":"Evalúa qué espera proteger un entorno de ejecución y cómo describir sus límites.","close":"Escribe un requisito de aislamiento y una prueba de aceptación para el equipo web.","icon":"terminal"},"Pandora":{"os":"Linux","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/pandora","topic":"Monitoreo y SNMP","why":"Conecta tu base de redes con la información que expone una plataforma de monitoreo.","close":"Entrega un esquema de equipos, servicio y datos accesibles.","icon":"terminal"},"Grandpa":{"os":"Windows","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/grandpa","topic":"Servicios heredados de Windows","why":"Estudia el efecto que tiene una plataforma sin soporte sobre el mantenimiento de un servidor web.","close":"Distingue una mitigación temporal de una corrección permanente.","icon":"boxes"},"MonitorsTwo":{"os":"Linux","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/monitorstwo","topic":"Contenedores y monitoreo","why":"Ubica dónde termina el servicio de monitoreo y dónde empieza la responsabilidad del host.","close":"Dibuja los límites de confianza entre aplicación, contenedor y servidor.","icon":"terminal"},"Jeeves":{"os":"Windows","level":"Medium","rating":4.8,"source":"https://www.hackthebox.com/machines/jeeves","topic":"Servicios e identidades Windows","why":"Investiga cómo cambia el riesgo cuando varios servicios de un equipo usan identidades distintas.","close":"Registra servicio, identidad y evidencia para los activos que pudiste confirmar.","icon":"boxes"},"BoardLight":{"os":"Linux","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/boardlight","topic":"Aplicación empresarial en Linux","why":"Relaciona los permisos de una aplicación empresarial con los de las cuentas del host.","close":"Documenta un control que pertenezca a la aplicación y otro que deba aplicar sistemas.","icon":"terminal"},"SolidState":{"os":"Linux","level":"Medium","rating":4.8,"source":"https://www.hackthebox.com/machines/solidstate","topic":"Correo y servicios del host","why":"Integra en un solo relato varias observaciones sobre un servidor de correo.","close":"Prepara una cronología legible para alguien que desconoce la máquina.","icon":"terminal"},"Tenet":{"os":"Linux","level":"Medium","rating":4.6,"source":"https://www.hackthebox.com/machines/tenet","topic":"Datos de aplicación y tareas locales","why":"Distingue entre el origen de unos datos y el contexto en que el sistema los usa.","close":"Describe dos actores con permisos distintos y una comprobación para cada uno.","icon":"terminal"},"Lightweight":{"os":"Linux","level":"Medium","rating":4.8,"source":"https://www.hackthebox.com/machines/lightweight","topic":"Identidades en Linux y LDAP","why":"Practica cómo explicar permisos cuando interviene un servicio de directorio.","close":"Representa quién consulta el directorio, con qué propósito y con qué alcance.","icon":"terminal"},"Sau":{"os":"Linux","level":"Easy","rating":4.6,"source":"https://www.hackthebox.com/machines/sau","topic":"Servicios HTTP internos","why":"Revisa qué identidad usa una aplicación cuando actúa en nombre de una persona.","close":"Redacta una pregunta de auditoría que permita detectar la misma clase de riesgo en otro sistema.","icon":"terminal"},"Sauna":{"os":"Windows","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/sauna","topic":"Primer dominio Windows","why":"Construye un inventario de dominio que distinga personas, equipos y cuentas de servicio.","close":"Entrega un diagrama mínimo de identidades y una evidencia por relación.","icon":"boxes"},"Forest":{"os":"Windows","level":"Easy","rating":4.6,"source":"https://www.hackthebox.com/machines/forest","topic":"Directorio y delegación","why":"Observa cómo se distribuyen las responsabilidades de administración en un dominio.","close":"Documenta una relación de confianza y traduce su impacto a una frase para dirección.","icon":"boxes"},"Querier":{"os":"Windows","level":"Medium","rating":4.9,"source":"https://www.hackthebox.com/machines/querier","topic":"Datos corporativos y permisos","why":"Relaciona la protección de documentos internos con los permisos de un servicio de datos.","close":"Describe el dueño del documento, el sistema afectado y la revisión de acceso propuesta.","icon":"boxes"},"Monteverde":{"os":"Windows","level":"Medium","rating":4.4,"source":"https://www.hackthebox.com/machines/monteverde","topic":"Sincronización de identidades","why":"Estudia cómo una identidad local puede afectar a un componente de sincronización.","close":"Dibuja el límite entre sistemas y explica qué equipo debería revisar los permisos.","icon":"boxes"},"Resolute":{"os":"Windows","level":"Medium","rating":4.7,"source":"https://www.hackthebox.com/machines/Resolute","topic":"Grupos y cuentas de servicio","why":"Relaciona grupos, funciones y cuentas con la forma de administrar un dominio.","close":"Entrega una matriz breve de pertenencias y dos recomendaciones priorizadas.","icon":"boxes"},"Cascade":{"os":"Windows","level":"Medium","rating":4.6,"source":"https://www.hackthebox.com/machines/cascade","topic":"Historial de identidades","why":"Examina cómo la información de cuentas y aplicaciones permanece en un entorno de dominio.","close":"Construye una cronología y marca cuáles de sus hechos pudiste verificar.","icon":"boxes"},"Scrambled":{"os":"Windows","level":"Medium","rating":4.7,"source":"https://www.hackthebox.com/machines/scrambled","topic":"Autenticación en un dominio","why":"Compara la identidad que presenta una aplicación con la que utiliza el servicio de directorio.","close":"Resume qué se autentica, ante quién y qué evidencia respalda esa descripción.","icon":"boxes"},"Escape":{"os":"Windows","level":"Medium","rating":4.8,"source":"https://www.hackthebox.com/machines/escape","topic":"Bases de datos en un dominio","why":"Ubica el servicio de datos y sus dependencias dentro de una red Windows.","close":"En cuatro horas, deja un diagrama y la pregunta que retomarías en la siguiente sesión.","icon":"boxes"},"Manager":{"os":"Windows","level":"Medium","rating":4.6,"source":"https://www.hackthebox.com/machines/manager","topic":"Servicios de certificados","why":"Incorpora los servicios de certificados al inventario de un dominio.","close":"Explica una relación de confianza y qué revisión de configuración pedirías.","icon":"boxes"},"Administrator":{"os":"Windows","level":"Medium","rating":4.7,"source":"https://www.hackthebox.com/machines/administrator","topic":"Administración de identidades","why":"Mantén un registro preciso de identidades y permisos durante una evaluación de dominio.","close":"Entrega una matriz de cuentas y un resumen ejecutivo de las relaciones de mayor impacto.","icon":"boxes"},"Vault":{"os":"Linux","level":"Medium","rating":4.8,"source":"https://www.hackthebox.com/machines/vault","topic":"Segmentación y alcance","why":"Practica la lectura de una topología donde distintos componentes tienen visibilidad diferente.","close":"Dibuja la topología observada y marca qué conexiones comprobaste.","icon":"terminal"},"StreamIO":{"os":"Windows","level":"Medium","rating":4.5,"source":"https://www.hackthebox.com/machines/streamio","topic":"Aplicación, datos y dominio","why":"Integra en un mismo informe evidencias de una aplicación y de servicios Windows.","close":"Prioriza dos hallazgos por impacto empresarial y asigna un responsable de corrección.","icon":"boxes"},"Builder":{"os":"Linux","level":"Medium","rating":4.5,"source":"https://www.hackthebox.com/machines/builder","topic":"Plataformas de integración","why":"Relaciona las identidades de un sistema de integración continua con los proyectos que administra.","close":"Entrega un inventario de datos sensibles y controles de acceso por rol.","icon":"terminal"},"Monitored":{"os":"Linux","level":"Medium","rating":4.3,"source":"https://www.hackthebox.com/machines/monitored","topic":"Operación de monitoreo","why":"Evalúa la información que necesita una plataforma para supervisar otros activos.","close":"Distingue acceso operativo de acceso administrativo y documenta un control para cada uno.","icon":"terminal"},"Laboratory":{"os":"Linux","level":"Easy","rating":4.2,"source":"https://www.hackthebox.com/machines/Laboratory","topic":"Repositorio y despliegue","why":"Conecta los permisos del repositorio con los límites del entorno donde corre la aplicación.","close":"Usa dos sesiones para documentar una relación entre código, servicio e identidad.","icon":"terminal"},"Cronos":{"os":"Linux","level":"Medium","rating":4.9,"source":"https://www.hackthebox.com/machines/cronos","topic":"Evaluación Linux a ciegas","why":"Trabaja sin sinopsis y reconstruye tus decisiones desde el registro de evidencias al día siguiente.","close":"Entrega un informe con alcance, impacto, evidencia y medidas de corrección.","icon":"terminal"},"Authority":{"os":"Windows","level":"Medium","rating":4.7,"source":"https://www.hackthebox.com/machines/authority","topic":"Evaluación de dominio a ciegas","why":"Examina un entorno Windows y justifica qué riesgos de identidad priorizarías para un cliente.","close":"Entrega un mapa de confianza y defiende el orden de tus tres recomendaciones.","icon":"boxes"},"Hospital":{"os":"Windows","level":"Medium","rating":4.6,"source":"https://www.hackthebox.com/machines/hospital","topic":"Evaluación de servicios mixtos","why":"Integra observaciones de varios servicios en un informe que pueda leer una persona de negocio.","close":"Separa los hechos observados de tus hipótesis y explica las consecuencias para el cliente.","icon":"boxes"},"Sniper":{"os":"Windows","level":"Medium","rating":4.3,"source":"https://www.hackthebox.com/machines/sniper","topic":"Aplicación web en Windows","why":"Practica cómo atribuir la causa de un problema a la aplicación o al sistema que la hospeda.","close":"Redacta una corrección para desarrollo y otra para infraestructura.","icon":"boxes"},"Blackfield":{"os":"Windows","level":"Hard","rating":4.9,"source":"https://www.hackthebox.com/machines/blackfield","topic":"Caso avanzado de directorio","why":"Sostén una investigación más larga y mide si tus notas permiten retomarla varios días después.","close":"Entrega un diagrama y un informe. Guárdala como ampliación si consume el tiempo de las bases.","icon":"boxes"},"Granny":{"os":"Windows","level":"Easy","rating":4.5,"source":"https://www.hackthebox.com/machines/granny","topic":"Redacción de hallazgos Windows","why":"Practica redactar un hallazgo breve sobre un servicio heredado con un límite estricto de tiempo.","close":"Entrega una página con evidencia, riesgo y verificación de la corrección.","icon":"boxes"},"Clicker":{"os":"Linux","level":"Medium","rating":4.5,"source":"https://www.hackthebox.com/machines/clicker","topic":"Simulacro Linux","why":"Trabaja por sesiones sin leer la sinopsis. Evalúa si tus notas permiten a otra persona seguir tu razonamiento.","close":"Entrega un informe cronometrado y anota en qué fase se te fue más tiempo.","icon":"terminal"},"Puppy":{"os":"Windows","level":"Medium","rating":4.8,"source":"https://www.hackthebox.com/machines/puppy","topic":"Simulacro Windows","why":"Trabaja el caso sin pistas iniciales y documenta el alcance de cada evidencia de identidad.","close":"Cierra con un resumen ejecutivo y una lista de correcciones ordenada por impacto.","icon":"boxes"}}};
 const MONTHS=PLAN.months, DATA=PLAN.data, FIRST=MONTHS[0], LAST=MONTHS.at(-1);
 const key='cuaderno-cpts-diciembre-2026-v1';
 const HTB='https://app.hackthebox.com/machines', ACADEMY='https://academy.hackthebox.com/path/preview/penetration-tester', EXAM='https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist';
@@ -341,8 +64,13 @@ function addCustom(n,os,month){
 }
 if(Array.isArray(saved.custom))for(const c of saved.custom){if(c)addCustom(c.n,c.os,byKey.has(c.month)?c.month:FIRST.id);}
 function persist(){
- try{localStorage.setItem(key,JSON.stringify(state));$('#save-state').textContent='Guardado en este navegador';$('#storagewarn').hidden=true;}
- catch{$('#storagewarn').hidden=false;$('#save-state').textContent='Guardado no disponible';}
+ let stored=true;
+ try{localStorage.setItem(key,JSON.stringify(state));}catch{stored=false;}
+ const label=$('#save-state');
+ label.toggleAttribute('data-failed',!stored);
+ label.title=label.querySelector('.save-long').textContent=stored?'Guardado en este navegador':'Guardado no disponible';
+ label.querySelector('.save-short').textContent=stored?'Guardado':'Sin guardar';
+ $('#storagewarn').hidden=stored;
 }
 function data(n){return own(DATA,n)?DATA[n]:{os:state.custom.find(c=>c.n===n)?.os||'Otro',level:'Personal',rating:null,topic:'Práctica personal',icon:'cube',why:'Decide qué habilidad quieres practicar y cómo reconocerás que la dominas.',close:'Guarda una evidencia, explica qué decisión te permitió tomar y escribe la corrección que recomendarías.',source:HTB+'/'+encodeURIComponent(n)};}
 const mine=m=>state.custom.filter(c=>c.month===m.id).map(c=>c.n);
@@ -350,13 +78,16 @@ const names=m=>[...m.base,...m.extra,...m.archive,...mine(m)];
 function currentPeriod(date=new Date()){const id=date.getFullYear()+'-'+pad(date.getMonth()+1);return byKey.get(id)||(id<FIRST.id?FIRST:LAST);}
 const route=(m,view='ruta',n='')=>'#'+m.id+'/'+view+(n?'/'+encodeURIComponent(n):'');
 const boxLink=n=>route(owner.get(n).m,'maquina',n);
-let active=currentPeriod(),view='plan',opened='',filter='Todas';
+let active=currentPeriod(),view='registro',opened='',filter='Todas';
+let registerState='pending',registerMonth='all',machineOrigin='registro';
 function readRoute(hash){
  let parts;try{parts=hash.replace(/^#/,'').split('/').map(decodeURIComponent);}catch{return {m:currentPeriod(),v:'plan',n:''};}
  const [first,second,third]=parts;
  const previous=first.startsWith('maquina-')?first.slice(8):null;
  if(previous&&owner.has(previous))return {m:owner.get(previous).m,v:'maquina',n:previous};
- if(!first||first==='main')return {m:currentPeriod(),v:'ruta',n:''};
+ if(!first||first==='main'||first==='registro'){
+  return {m:currentPeriod(),v:'registro',n:'',focus:first==='registro'&&owner.has(second)?second:''};
+ }
  if(first==='plan')return {m:currentPeriod(),v:'plan',n:''};
  const m=byKey.get(first)||currentPeriod(), code=byKey.has(first)?second:first;
  if(code==='maquina'&&owner.has(third))return {m:owner.get(third).m,v:'maquina',n:third};
@@ -397,7 +128,7 @@ function next(m){
  return {title:'Bloque completado',desc:'Revisa las evidencias o consulta el siguiente mes en el calendario anual.',url:'#plan',label:'Volver al plan anual'};
 }
 function setTheme(){document.documentElement.dataset.theme=state.theme;const b=$('#theme');b.innerHTML=icon(state.theme==='dark'?'sun':'moon');b.title=b.ariaLabel=state.theme==='dark'?'Activar tema claro':'Activar tema oscuro';
- const meta=$('meta[name="theme-color"]');if(meta)meta.setAttribute('content',state.theme==='dark'?'#25252b':'#ffffff');}
+ const meta=$('meta[name="theme-color"]');if(meta)meta.content=getComputedStyle(document.documentElement).getPropertyValue('--page').trim();}
 function boxBudget(n){
  const {m,type}=owner.get(n);if(type==='base'){const [a,b]=m.dates[m.base.indexOf(n)];return 'Días '+a+'–'+b+' · '+(2*(b-a+1))+' h';}
  if(type==='archive')return 'Ficha anterior · Sin horas asignadas';
@@ -405,42 +136,42 @@ function boxBudget(n){
  return type==='custom'?'Selección personal · A tu ritmo':'Opcional · Usa horas libres del bloque';
 }
 function cover(){
- const m=active,annual=view==='plan',global=view==='repasos'||view==='sesion';
- const title=opened||(annual?'Tu ruta al CPTS':view==='repasos'?'Mis repasos':view==='sesion'?'Guía de sesión':m.name);
- $('#hero-title').textContent=title;
- $('#hero-title').classList.toggle('machine-title',Boolean(opened));
- $('#hero-copy').textContent=opened?data(opened).topic:annual?'De diciembre de 2026 al examen de enero de 2028. Elige un mes y sigue tu próxima sesión.':view==='repasos'?'Retoma las decisiones que necesitas practicar, con tus notas y la guía cerrada.':view==='sesion'?'Una rutina para avanzar y retomar el trabajo al día siguiente.':m.goal;
+ const m=active,annual=view==='plan',register=view==='registro';
+ const global=register||view==='repasos'||view==='sesion';
+ const title=opened||(register?'Registro de máquinas':annual?'Tu ruta al CPTS':view==='repasos'?'Mis repasos':view==='sesion'?'Guía de sesión':m.name);
+ const heading=$('#hero-title');
+ heading.textContent=title;
+ if(!opened&&!annual&&!global){
+  const year=document.createElement('span');
+  year.className='title-year';
+  year.textContent=m.id.slice(0,4);
+  heading.replaceChildren(m.name.split(' ')[0]+' ',year);
+ }
+ $('#hero-copy').textContent=register?'':opened?data(opened).topic:annual?'De diciembre de 2026 al examen de enero de 2028. Elige un mes y sigue tu próxima sesión.':view==='repasos'?'Retoma las decisiones que necesitas practicar, con tus notas y la guía cerrada.':view==='sesion'?'Una rutina para avanzar y retomar el trabajo al día siguiente.':m.goal;
  $('#metadata').innerHTML=opened?[
   kindLabel(owner.get(opened).type,m),data(opened).os,data(opened).level,boxBudget(opened)
  ].map(t=>'<span>'+esc(t)+'</span>').join('<span aria-hidden="true">·</span>'):annual?'<span>59 máquinas recomendadas</span><span aria-hidden="true">·</span><span>2 h al día</span><span aria-hidden="true">·</span><span>Examen en enero de 2028</span>':global?'':badge(m)+'<span>'+esc(m.title)+'</span><span aria-hidden="true">·</span><span>'+ (m.kind==='Examen'?'Fecha por confirmar':m.days*2+' h disponibles')+'</span>';
- const tabs=$('#tabs');tabs.hidden=annual||global;
- const routeLabel=m.kind==='Academy'?'Estudio':m.kind==='Examen'?'Hitos':'Máquinas';
- tabs.innerHTML=tabs.hidden?'':[['ruta',routeLabel],['calendario','Calendario'],['notas','Notas']].map(([v,l])=>'<a href="'+route(m,v)+'" '+((v===view||v==='ruta'&&['maquina','extras','archivo','personal'].includes(view))?'aria-current="page"':'')+'>'+l+'</a>').join('');
+ const host=$('#next-host');
+ host.hidden=!(annual||['ruta','extras','archivo','personal'].includes(view));
+ host.innerHTML=host.hidden?'':annual?annualNext():nextCard(m);
+ for(const a of $$('.main-nav a')){
+  if(a.hash==='#'+view)a.setAttribute('aria-current','page');
+  else a.removeAttribute('aria-current');
+ }
 }
-function nav(){
- for(const a of $$('[data-nav]')){
-  const v=a.dataset.nav;a.href=v==='plan'?'#plan':route(active,v);
-  if(v===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
- }
- for(const a of $$('[data-period]')){
-  const selected=a.dataset.period===active.id&&!['plan','repasos','sesion'].includes(view);
-  if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
- }
- const p=progress(active),pct=p.total?Math.round(p.done/p.total*100):0;
- $('#progress-label').textContent=active.name.split(' ')[0]+' · '+p.done+'/'+p.total;
- $('#progress-pct').textContent=pct+' %';$('#fill').style.width=pct+'%';$('.track').setAttribute('aria-valuenow',pct);
- $('#review-count').textContent=Array.from(owner.keys()).filter(pending).length||'';
- $('#crumb').textContent=view==='plan'?'Plan anual':view==='repasos'?'Mis repasos':view==='sesion'?'Guía de sesión':active.name;
+function annualNext(){
+ const now=currentPeriod();
+ return '<div class="next-session"><div><h2>Empieza por '+esc(now.name.toLowerCase())+'</h2><p>'+esc(next(now).title)+'</p></div>'+link(route(now),'Abrir el mes','smallbtn primary')+'</div>';
 }
 function overview(){
- const now=currentPeriod(),s=next(now);
+ const now=currentPeriod();
  let lastYear='';
  const rows=MONTHS.map(m=>{
   const year=m.id.slice(0,4),p=progress(m);
   const yearHead=year!==lastYear?'<h2>'+year+'</h2>':'';lastYear=year;
   return yearHead+'<a class="monthrow '+(m.id===now.id?'current':'')+'" href="'+route(m)+'"><strong>'+esc(m.name.split(' ')[0])+'</strong><span class="badgecell">'+badge(m)+'</span><span class="mgoal">'+esc(m.title)+'</span><span class="load">'+esc(monthLoad(m))+'<br>'+p.done+'/'+p.total+' '+p.unit+'</span></a>';
  }).join('');
- return '<div class="next-session"><div><h2>Empieza por '+esc(now.name.toLowerCase())+'</h2><p>'+esc(s.title)+'</p></div>'+link(route(now),'Abrir el mes','smallbtn primary')+'</div><div class="plan-list">'+rows+'</div>'+
+ return '<nav class="reference-links" aria-label="Consultas del plan">'+link(route(now,'repasos'),'Mis repasos')+link(route(now,'sesion'),'Guía de sesión')+'</nav><div class="plan-list">'+rows+'</div>'+
  '<details class="rationale">'+summary('Distribución de horas y selección de máquinas')+'<p>Los seis meses de Academy suman 368 h. Cada uno incluye una máquina opcional de hasta 4 h. Si haces las seis, quedan 344 h para el path, cuya estimación media es de 342 h. Puedes recuperar esas cuatro horas para los módulos que lo necesiten.</p><p>Los seis meses de Labs contienen 33 máquinas base. Las 26 opcionales cubren sesiones que liberes, práctica breve entre módulos y el simulacro de diciembre de 2027.</p>'+external('https://help.hackthebox.com/en/articles/12741910-academy-modules-paths','Estimación oficial de Academy')+'<p>Las 48 incorporaciones tienen una valoración pública de HTB de al menos 4.2/5, consultada el 28 de noviembre de 2026. Las valoraciones pueden cambiar. Cinco fichas anteriores siguen disponibles con sus notas y repasos en el apartado de archivo de diciembre.</p>'+link(route(FIRST,'archivo'),'Consultar fichas anteriores')+'</details>';
 }
 function nextCard(m){
@@ -466,14 +197,65 @@ function boxRow(n,num){
  '<a class="boxrow" href="'+boxLink(n)+'" aria-label="Abrir ficha de '+name+'"><span class="order" aria-hidden="true">'+num+'</span><span class="name"><strong title="'+name+'">'+name+'</strong><small>'+esc(m.topic)+'</small><span class="mobile-meta">'+esc(m.os)+' · '+score+'</span></span><span class="os-tag">'+esc(m.os)+'</span><span class="score" title="'+score+'">'+rating(m.rating)+'</span></a>'+
  '<label class="tickbox">'+completion(n)+'</label></article>';
 }
+function registerView(){
+ const months=MONTHS.filter(m=>m.base.length||m.extra.length||mine(m).length);
+ const monthOptions=months.map(m=>'<option value="'+m.id+'">'+esc(m.name)+'</option>').join('');
+ let order=0;
+ const groups=months.map(m=>{
+  const entries=[...m.base,...m.extra,...mine(m)];
+  const rows=entries.map(n=>{
+   const type=owner.get(n).type;
+   const label={base:'Base',extra:'Opcional',custom:'Personal'}[type];
+   const number=type==='custom'?'—':pad(++order);
+   const name=esc(n);
+   return '<tr id="'+rowId(n)+'" data-machine="'+name+'" class="'+(state.done[n]?'done':'')+'">'+
+    '<td class="register-order">'+number+'</td>'+
+    '<th scope="row"><a href="'+boxLink(n)+'">'+name+'</a></th>'+
+    '<td class="register-kind">'+label+'</td>'+
+    '<td class="register-check"><label>'+completion(n)+'</label></td></tr>';
+  }).join('');
+  return '<tbody data-month="'+m.id+'"><tr class="register-period"><th scope="rowgroup" colspan="4">'+
+   link(route(m),m.name)+'</th></tr>'+rows+'</tbody>';
+ }).join('');
+ return '<div class="register-controls">'+
+  '<label>Estado<select id="register-state"><option value="pending">Pendientes</option><option value="done">Completadas</option><option value="all">Todas</option></select></label>'+
+  '<label>Mes<select id="register-month"><option value="all">Todos los meses</option>'+monthOptions+'</select></label></div>'+
+  '<table class="register-table" aria-label="Máquinas en orden de estudio"><colgroup><col class="col-order"><col><col class="col-kind"><col class="col-check"></colgroup>'+
+  '<thead><tr><th scope="col">Orden</th><th scope="col">Máquina</th><th scope="col">Ruta</th><th scope="col">Hecha</th></tr></thead>'+groups+'</table>'+
+  '<p id="register-empty" hidden></p>';
+}
+function filterRegister(){
+ const table=$('.register-table');
+ const groups=table.tBodies;
+ let total=0,done=0,visible=0;
+ for(const group of groups){
+  const inMonth=registerMonth==='all'||group.dataset.month===registerMonth;
+  let groupVisible=false;
+  for(const row of group.querySelectorAll('[data-machine]')){
+   const completed=Boolean(state.done[row.dataset.machine]);
+   if(inMonth){total++;if(completed)done++;}
+   row.hidden=!inMonth||(registerState==='pending'&&completed)||(registerState==='done'&&!completed);
+   if(!row.hidden){groupVisible=true;visible++;}
+  }
+  group.hidden=!groupVisible;
+ }
+ table.hidden=visible===0;
+ const empty=$('#register-empty');
+ empty.hidden=visible!==0;
+ empty.textContent=registerState==='done'?'Aún no hay máquinas completadas en esta selección.':'Todas las máquinas de esta selección están completadas.';
+ const remaining=total-done;
+ $('#hero-copy').textContent=remaining+(remaining===1?' pendiente':' pendientes')+' · '+done+(done===1?' completada':' completadas');
+}
 function machineView(){
  const n=opened,d=data(n),ownerInfo=owner.get(n),name=esc(n);
  const previous=ownerInfo.type==='extra'?'extras':ownerInfo.type==='archive'?'archivo':'ruta';
- const back=route(ownerInfo.m,previous,n);
+ const fromRegister=machineOrigin==='registro'&&ownerInfo.type!=='archive';
+ const back=fromRegister?'#registro/'+encodeURIComponent(n):route(ownerInfo.m,previous,n);
+ const backLabel=fromRegister?'Volver al registro':'Volver a la lista del mes';
  const context=d.context?'<h3>Por qué va aquí</h3><p>'+esc(d.context)+'</p>':'';
  const previousRating=ownerInfo.type==='archive'?'<p class="fine">'+(d.rating==null?'La valoración pública de esta ficha quedó sin verificar.':'Ficha anterior con una valoración por debajo del umbral de la ruta anual.')+'</p>':'';
  const screenStatus=state.done[n]?'done':'';
- return '<div class="machine-view" data-box="'+name+'" data-system="'+esc(d.os)+'"><a class="machine-back flatlink" href="'+back+'">Volver a la lista del mes</a>'+
+ return '<div class="machine-view" data-box="'+name+'" data-system="'+esc(d.os)+'"><a class="machine-back flatlink" href="'+back+'">'+backLabel+'</a>'+
  '<article class="detail"><label class="machine-status '+screenStatus+'">'+completion(n)+'<span>Completada</span></label>'+
  '<div class="detail-foot"><a class="smallbtn primary" href="'+HTB+'/'+encodeURIComponent(n)+'" target="_blank" rel="noopener noreferrer">Abrir en HTB Labs</a>'+
  '<button type="button" class="smallbtn" data-queue="'+name+'" aria-pressed="'+pending(n)+'">'+(pending(n)?'Quitar de repasos':'Añadir a repasos')+'</button></div>'+
@@ -503,7 +285,7 @@ function personalForm(m){
 }
 function monthly(){
  const m=active,baseDone=m.kind==='Labs'&&m.base.every(n=>state.done[n]);
- return '<div id="next-host">'+nextCard(m)+'</div>'+(m.kind==='Academy'?'<p class="compact">Marca aquí los módulos que ya completaste en Academy.</p>':'')+(m.kind==='Labs'?'':checklist(m))+
+ return (m.kind==='Academy'?'<p class="compact">Marca aquí los módulos que ya completaste en Academy.</p>':'')+(m.kind==='Labs'?'':checklist(m))+
  (m.kind==='Labs'?'<div id="free-time-controls" class="controls" '+(baseDone?'':'hidden')+'><label>Sesiones libres de 2 h<select id="free-time">'+[1,2,3].map(i=>'<option value="'+i+'" '+((state.times[m.id]||state.time)===i?'selected':'')+'>'+i+(i===3?' o más':'')+'</option>').join('')+'</select></label></div>':'')+
  machineList(m)+(m.kind==='Examen'?'<p>'+external(EXAM,'Consultar las condiciones del CPTS')+'</p>':personalForm(m));
 }
@@ -540,7 +322,7 @@ function setFilter(os){
  $('#filter-empty').hidden=matched>0;
 }
 function refresh(){
- nav();const host=$('#next-host');if(host)host.innerHTML=nextCard(active);
+ const host=$('#next-host');if(!host.hidden)host.innerHTML=view==='plan'?annualNext():nextCard(active);
  const controls=$('#free-time-controls');if(controls)controls.hidden=!active.base.every(n=>state.done[n]);
 }
 function blocks(m){
@@ -560,29 +342,40 @@ function calendarView(){
 function reviewView(){
  const all=Array.from(owner.keys()),q=all.filter(pending),rec=all.filter(n=>countReview(n)>0),options=names(active).filter(n=>!pending(n));
  function line(n,history){return '<div class="review-item"><div>'+link(boxLink(n),n)+'<p>'+esc(owner.get(n).m.name)+' · '+(history?countReview(n)+' repaso(s) · '+esc(review(n).last):esc(data(n).topic))+'</p></div>'+(history?'<button class="smallbtn" data-queue="'+esc(n)+'" '+(pending(n)?'disabled':'')+'>'+(pending(n)?'En cola':'Volver a repasar')+'</button>':'<button class="smallbtn" data-finish="'+esc(n)+'">Terminé el repaso</button><button class="textbtn" data-queue="'+esc(n)+'">Quitar</button>')+'</div>';}
- return head('Mis repasos','La cola reúne las máquinas de todos los meses. Un repaso puede repetirse tantas veces como lo necesites.')+
+ return '<p class="fine">La cola reúne las máquinas de todos los meses. Un repaso puede repetirse tantas veces como lo necesites.</p>'+
  '<div class="panel"><h3>Repaso de 2 horas</h3><p>Elige la decisión más difícil (10 min), retómala con la guía cerrada (80 min) y contrasta tus evidencias y conclusiones (30 min).</p>'+(options.length?'<form id="review-form" class="inline-form"><label>Máquina de '+esc(active.name)+'<select id="review-choice">'+options.map(n=>'<option>'+esc(n)+'</option>').join('')+'</select></label><button class="smallbtn">Añadir a la cola</button></form>':'<p class="fine">Puedes añadir máquinas desde las fichas de cualquier mes.</p>')+'</div><h3>En cola · '+q.length+'</h3>'+(q.length?q.map(n=>line(n,false)).join(''):'<p class="compact">La cola está vacía.</p>')+(rec.length?'<h3 class="below">Repasos realizados</h3>'+rec.map(n=>line(n,true)).join(''):'');
 }
 function notesView(){return head('Notas del mes','Escribe aquí o dentro de cada ficha. Se guardan automáticamente en este navegador.')+
  '<p><button class="smallbtn" data-export>'+icon('download')+' Exportar todo a Markdown</button></p><div class="notes-grid">'+names(active).map((n,i)=>'<div class="note-entry"><label for="note-'+i+'">'+esc(n)+'</label><textarea id="note-'+i+'" data-note="'+esc(n)+'" placeholder="Evidencia, decisión y próxima pregunta…">\n'+esc(state.notes[n])+'</textarea></div>').join('')+'</div>'+(names(active).length?'':'<p class="compact">Este mes está reservado al examen. Tus notas de estudio están disponibles en los meses anteriores y en la exportación.</p>');}
+function monthLinks(){
+ const items=[['ruta','Lista del mes'],['calendario','Calendario'],['notas','Notas del mes']];
+ return '<nav class="reference-links" aria-label="Consultas del mes">'+items.filter(([v])=>v!==view&&!(v==='ruta'&&['extras','archivo','personal'].includes(view))).map(([v,label])=>link(route(active,v),label)).join('')+'</nav>';
+}
 function footer(m){const i=MONTHS.indexOf(m);return '<nav class="actions-foot" aria-label="Navegar entre meses">'+(i?link(route(MONTHS[i-1]),'Anterior · '+MONTHS[i-1].name):link('#plan','Ver plan anual'))+(i<MONTHS.length-1?link(route(MONTHS[i+1]),'Siguiente · '+MONTHS[i+1].name):link('#plan','Ver plan anual'))+'</nav>';}
 function render(){
- nav();cover();const views={plan:overview,calendario:calendarView,repasos:reviewView,notas:notesView,sesion:guide,maquina:machineView};
- $('#view').innerHTML=(views[view]||monthly)()+(view==='plan'||view==='repasos'||view==='sesion'||view==='maquina'?'':footer(active));
- setFilter(filter);document.title=(opened?opened:view==='plan'?'Plan anual':view==='repasos'?'Mis repasos':view==='sesion'?'Guía de sesión':active.name)+' · Cuaderno CPTS';
+ cover();const views={registro:registerView,plan:overview,calendario:calendarView,repasos:reviewView,notas:notesView,sesion:guide,maquina:machineView};
+ $('#view').innerHTML=(views[view]||monthly)()+(['plan','registro','repasos','sesion','maquina'].includes(view)?'':monthLinks()+footer(active));
+ if(view==='registro'){
+  $('#register-state').value=registerState;
+  $('#register-month').value=registerMonth;
+  filterRegister();
+ }
+ setFilter(filter);document.title=(opened?opened:view==='registro'?'Registro de máquinas':view==='plan'?'Plan anual':view==='repasos'?'Mis repasos':view==='sesion'?'Guía de sesión':active.name)+' · Cuaderno CPTS';
 }
 function go(initial=false){
  const target=readRoute(location.hash);
+ if(target.v==='maquina'&&view!=='maquina')machineOrigin=view;
+ if(view==='maquina'&&target.v==='registro'&&!target.focus)target.focus=opened;
  if(view==='maquina'&&target.v==='ruta'&&active===target.m&&!target.focus&&(filter==='Todas'||data(opened).os===filter))target.focus=opened;
- if(active!==target.m||target.focus&&filter!=='Todas'&&data(target.focus).os!==filter)filter='Todas';
- active=target.m;view=target.v;opened=target.n;menu(false);render();
+ if(active!==target.m||target.v!=='registro'&&target.focus&&filter!=='Todas'&&data(target.focus).os!==filter)filter='Todas';
+ active=target.m;view=target.v;opened=target.n;render();
  if(initial&&!location.hash)return;
  const row=target.focus?document.getElementById(rowId(target.focus)):null;
  const disclosure=view==='extras'?$('#boxes-extra'):view==='personal'?$('#personal'):view==='archivo'?$('#archive'):null;
  const group=row?.closest('details')||disclosure;
  if(group?.tagName==='DETAILS')group.open=true;
  requestAnimationFrame(()=>{
-  const targetEl=row?.querySelector('a')||disclosure?.querySelector('summary')||$('#main');
+  const targetEl=(row&&!row.hidden?row.querySelector('a'):null)||disclosure?.querySelector('summary')||$('#main');
   targetEl.focus({preventScroll:true});targetEl.scrollIntoView({block:'start'});
  });
 }
@@ -609,26 +402,7 @@ function updateReview(n,action){
  }
  $('#announcement').textContent=action==='finish'?'Repaso de '+n+' registrado.':r.pending?n+' se añadió a la cola de repasos.':n+' se quitó de la cola de repasos.';
 }
-function menu(on){
- $('#shell').classList.toggle('menu-open',on);$('#menubtn').setAttribute('aria-expanded',on);$('#mask').hidden=!on;$('#workspace').inert=on;document.body.style.overflow=on?'hidden':'';
- if(on)$('#closemenu').focus();
-}
-let year='';
-$('#periods').innerHTML=MONTHS.map(m=>{
- const y=m.id.slice(0,4),label=y!==year?'<div class="year-label">'+y+'</div>':'';year=y;
- return label+'<a class="navlink period-link" href="'+route(m)+'" data-period="'+m.id+'"><span>'+esc(m.name.split(' ')[0])+'</span><span class="period-kind">'+esc(m.kind)+'</span></a>';
-}).join('');
 $('#theme').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';setTheme();persist();};
-$('#menubtn').onclick=()=>menu(true);$('#mask').onclick=$('#closemenu').onclick=()=>{menu(false);$('#menubtn').focus();};
-document.addEventListener('keydown',e=>{
- if(!$('#shell').classList.contains('menu-open'))return;
- if(e.key==='Escape'){menu(false);$('#menubtn').focus();}
- if(e.key==='Tab'){
-  const nodes=[$('#closemenu'),...$$('#sidebar a')];
-  if(e.shiftKey&&document.activeElement===nodes[0]){e.preventDefault();nodes.at(-1).focus();}
-  else if(!e.shiftKey&&document.activeElement===nodes.at(-1)){e.preventDefault();nodes[0].focus();}
- }
-});
 $('#view').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.hasAttribute('data-export')){exportNotes();return;}
@@ -638,8 +412,25 @@ $('#view').addEventListener('click',e=>{
 });
 $('#view').addEventListener('change',e=>{
  const t=e.target;
+ if(t.id==='register-state'||t.id==='register-month'){
+  registerState=$('#register-state').value;
+  registerMonth=$('#register-month').value;
+  filterRegister();
+  return;
+ }
  if(t.hasAttribute('data-done')){
-  state.done[t.dataset.done]=t.checked;t.closest('[data-box]').classList.toggle('done',t.checked);persist();refresh();
+  state.done[t.dataset.done]=t.checked;
+  const row=t.closest('[data-machine],[data-box]');
+  row.classList.toggle('done',t.checked);
+  persist();
+  if(view==='registro'){
+   filterRegister();
+   if(row.hidden){
+    const remaining=$$('.register-table tr[data-machine]:not([hidden]) input');
+    const next=remaining.find(input=>t.compareDocumentPosition(input)&Node.DOCUMENT_POSITION_FOLLOWING);
+    (next||remaining.at(-1)||$('#register-state')).focus();
+   }
+  }else refresh();
   $('#announcement').textContent=t.dataset.done+(t.checked?' completada.':' pendiente.');
  }
  if(t.hasAttribute('data-goal')){
@@ -678,6 +469,5 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');
  if(a&&a.hash===location.hash){e.preventDefault();go();}
 });
-window.matchMedia?.('(min-width: 741px)').addEventListener('change',e=>{if(e.matches)menu(false);});
 window.addEventListener('hashchange',()=>go());setTheme();go(true);
 </script></body></html>
