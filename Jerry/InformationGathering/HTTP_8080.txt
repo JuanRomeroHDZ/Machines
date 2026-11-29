@@ -4,7 +4,7 @@ by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
 ===============================================================
 [+] Url:                     http://10.129.136.9:8080/
 [+] Method:                  GET
-[+] Threads:                 100
+[+] Threads:                 50
 [+] Wordlist:                /usr/share/seclists/Discovery/Web-Content/common.txt
 [+] Negative Status codes:   404
 [+] User Agent:              gobuster/3.8.2
