@@ -1,0 +1,20 @@
+# Nmap 7.98 scan initiated Sun Nov 29 21:54:40 2026 as: nmap -p111 --script=nfs* -Pn -n -sS --min-rate=10000 -oN InformationGathering/NFS_PORT_111.txt 10.129.239.191
+Nmap scan report for 10.129.239.191
+Host is up (0.075s latency).
+
+PORT    STATE SERVICE
+111/tcp open  rpcbind
+| nfs-showmount: 
+|_  /srv/nfs/onboarding *
+| nfs-ls: Volume /srv/nfs/onboarding
+|   access: Read Lookup NoModify NoExtend NoDelete NoExecute
+| PERMISSION  UID  GID  SIZE  TIME                 FILENAME
+| rwxr-xr-x   0    0    4096  2026-02-19T19:54:47  .
+| ??????????  ?    ?    ?     ?                    ..
+| rw-r--r--   0    0    1751  2026-02-19T19:53:57  New_Employee_Access.pdf
+|_
+| nfs-statfs: 
+|   Filesystem           1K-blocks  Used       Available  Use%  Maxfilesize  Maxlink
+|_  /srv/nfs/onboarding  8861044.0  6326468.0  2426468.0  73%   16.0T        32000
+
+# Nmap done at Sun Nov 29 21:54:42 2026 -- 1 IP address (1 host up) scanned in 1.94 seconds

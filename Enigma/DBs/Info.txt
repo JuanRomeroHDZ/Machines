@@ -1,3 +1,0 @@
-|	USER	|	HASH															|	Password	|
-|	admin	|	$2y$10$rTJVUNyGGKPlhw2cFdf5AeDHVMhnIChddcHx2XxVLMQS2KsuSz4Pu	|	N/F			|
-|	haris	|	$2y$10$WHf1T79sxjsZongUKT2jGeexTkvihBQyCZeoYXmObiNphrsZDr6eC	|	bestfriends	|

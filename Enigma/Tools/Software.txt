@@ -1,3 +1,0 @@
-|	Name			|	Version	|	Vulnerable	|	CVE						|
-|	OpenSTAManager	|	2.9.8	|	YES			|	2025-69212, 2026-24417	|
-|

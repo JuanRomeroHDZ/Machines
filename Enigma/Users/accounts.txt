@@ -1,9 +1,0 @@
-
------------------------------------------------------------------------------
-|	Email				|	Username	|	Password		|	Platform	|
-|	kevin@localhost		|	kevin		|	Enigma2024!		|	Email		|
-|	sarah@enigma.htb	|	sarah		|	Enigma2024!		|	Email		|
-|	support@enigma.htb	|				|					|	Email		|
-|	it@enigma.htb		|				|					|	Email		|
-|	N/A					|	admin		|	Ne3s4rtars78s	|	Email		|
-|						|	haris		|	bestfriends		|	OS			|

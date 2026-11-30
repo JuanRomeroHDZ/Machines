@@ -1,9 +1,0 @@
-Step #1
-> Run: showmount -e [TARGET]
-
-Step #2
-sudo su
-mkdir [A folder]
-
-Step #3
-Run: mount -t nfs [TARGET]:/[Result of Step #1] [The Folder] -o nolock
