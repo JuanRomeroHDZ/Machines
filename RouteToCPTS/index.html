@@ -14,7 +14,7 @@
 <div class="workspace">
   <header class="bar">
     <nav class="main-nav" aria-label="Navegación principal">
-      <a class="home-link" href="#registro"><svg class="ico" aria-hidden="true"><use href="#i-book"></use></svg>Registro</a>
+      <a class="home-link" href="#registro"><svg class="ico" aria-hidden="true"><use href="#i-book"></use></svg>Máquinas</a>
       <a class="plan-link" href="#plan">Plan anual</a>
     </nav>
       <span id="save-state" class="save-state" title="Guardado en este navegador">
@@ -159,7 +159,7 @@ function currentPeriod(date=new Date()){const id=date.getFullYear()+'-'+pad(date
 const route=(m,view='ruta',n='')=>'#'+m.id+'/'+view+(n?'/'+encodeURIComponent(n):'');
 const boxLink=n=>route(owner.get(n).m,'maquina',n);
 let active=currentPeriod(),view='registro',opened='',filter='Todas';
-let registerState='pending',registerMonth='all',registerRoute='all',machineOrigin='registro';
+let registerState='pending',machineOrigin='registro';
 let lastCompletion=null;
 function readRoute(hash){
  let parts;try{parts=hash.replace(/^#/,'').split('/').map(decodeURIComponent);}catch{return {m:currentPeriod(),v:'plan',n:''};}
@@ -209,7 +209,7 @@ function next(m){
  return {title:'Bloque completado',desc:'Revisa las evidencias o consulta el siguiente mes en el calendario anual.',url:'#plan',label:'Volver al plan anual'};
 }
 function setTheme(){document.documentElement.dataset.theme=state.theme;const b=$('#theme');b.innerHTML=icon(state.theme==='dark'?'sun':'moon');b.title=b.ariaLabel=state.theme==='dark'?'Activar tema claro':'Activar tema oscuro';
- const meta=$('meta[name="theme-color"]');if(meta)meta.content=getComputedStyle(document.documentElement).getPropertyValue('--page').trim();}
+ const meta=$('meta[name="theme-color"]');if(meta)meta.content=getComputedStyle(document.documentElement).getPropertyValue(state.theme==='dark'?'--ink':'--paper').trim();}
 function boxBudget(n){
  const {m,type}=owner.get(n);if(type==='base'){const [a,b]=m.dates[m.base.indexOf(n)];return 'Días '+a+'–'+b+' · '+(2*(b-a+1))+' h';}
  if(type==='archive')return 'Ficha anterior · Sin horas asignadas';
@@ -219,7 +219,7 @@ function boxBudget(n){
 function cover(){
  const m=active,annual=view==='plan',register=view==='registro';
  const global=register||view==='repasos'||view==='sesion';
- const title=opened||(register?'Registro de máquinas':annual?'Tu ruta al CPTS':view==='repasos'?'Mis repasos':view==='sesion'?'Guía de sesión':m.name);
+ const title=opened||(register?'Máquinas':annual?'Tu ruta al CPTS':view==='repasos'?'Mis repasos':view==='sesion'?'Guía de sesión':m.name);
  const heading=$('#hero-title');
  heading.textContent=title;
  $('#main').dataset.view=view;
@@ -235,7 +235,8 @@ function cover(){
  }
  $('#hero-copy').textContent=register?'':opened?data(opened).topic:annual?'De diciembre de 2026 al examen de enero de 2028. Elige un mes y sigue tu próxima sesión.':view==='repasos'?'Retoma las decisiones que necesitas practicar, con tus notas y la guía cerrada.':view==='sesion'?'Una rutina para avanzar y retomar el trabajo al día siguiente.':m.goal;
  $('#metadata').innerHTML=opened?[
-  ...(studyOrder.has(opened)?['N.º '+studyOrder.get(opened)]:[]),m.name,kindLabel(owner.get(opened).type,m),data(opened).os,levelLabel(data(opened).level),boxBudget(opened)
+  ...(studyOrder.has(opened)?['N.º '+studyOrder.get(opened)]:[]), m.name,
+  kindLabel(owner.get(opened).type,m), data(opened).os, levelLabel(data(opened).level), boxBudget(opened)
  ].map(t=>'<span>'+esc(t)+'</span>').join('<span aria-hidden="true">·</span>'):annual?'<span>59 máquinas recomendadas</span><span aria-hidden="true">·</span><span>2 h al día</span><span aria-hidden="true">·</span><span>Examen en enero de 2028</span>':global?'':badge(m)+'<span>'+esc(m.title)+'</span><span aria-hidden="true">·</span><span>'+ (m.kind==='Examen'?'Fecha por confirmar':m.days*2+' h disponibles')+'</span>';
  const host=$('#next-host');
  host.hidden=!(annual||['ruta','extras','archivo','personal'].includes(view));
@@ -286,7 +287,6 @@ function boxRow(n,num){
  '<label class="tickbox">'+completion(n)+'</label></article>';
 }
 function updateNextMachine(pendingNames){
- const section=$('#study-next');
  const resume=$('#resume-machine');
  const pendingSet=new Set(pendingNames);
  const withNote=n=>pendingSet.has(n)&&typeof state.notes[n]==='string'&&state.notes[n].trim();
@@ -296,20 +296,13 @@ function updateNextMachine(pendingNames){
   if(legacy.length===1)continuing=legacy[0];
  }
  const name=continuing||pendingNames.find(n=>owner.get(n).type==='base')||pendingNames[0];
- section.hidden=registerState==='done'||!name;
- if(section.hidden)return;
- $('#study-next-label').textContent=continuing?'Retoma tu sesión':'Siguiente máquina';
- $('#study-next-name').textContent=name;
- const {m,type}=owner.get(name);
- const d=data(name);
- $('#study-next-meta').textContent=[m.name,type==='extra'?'Opcional':kindLabel(type,m),d.os,levelLabel(d.level)].join(' · ');
+ resume.hidden=registerState==='done'||!name;
+ if(resume.hidden)return;
  resume.href=boxLink(name);
- resume.setAttribute('aria-label',continuing?'Continuar con '+name:'Abrir ficha de '+name);
- resume.querySelector('span').textContent=continuing?'Continuar':'Abrir ficha';
+ resume.textContent=(continuing?'Continuar con ':'Siguiente: ')+name;
 }
 function registerView(){
  const months=MONTHS.filter(m=>m.base.length||m.extra.length||mine(m).length);
- const monthOptions=months.map(m=>'<option value="'+m.id+'">'+esc(m.name)+'</option>').join('');
 
  const groups=months.map(m=>{
   const entries=[...m.base,...m.extra,...mine(m)];
@@ -317,64 +310,45 @@ function registerView(){
    const type=owner.get(n).type;
    const label={base:'Base',extra:'Opcional',custom:'Personal'}[type];
    const number=studyOrder.get(n)||'—';
-   const name=esc(n);
+   const name=esc(n),d=data(n);
    return '<tr id="'+rowId(n)+'" data-machine="'+name+'" class="'+(state.done[n]?'done':'')+'">'+
     '<td class="register-order">'+number+'</td>'+
-    '<th scope="row"><a class="register-name" href="'+boxLink(n)+'"><span>'+name+'</span><small class="compact-kind">'+label+'</small></a></th>'+
+    '<th scope="row"><a class="register-name" href="'+boxLink(n)+'"><span>'+name+'</span>'+icon('forward')+'<small class="machine-row-info">'+esc(d.os+' · '+levelLabel(d.level))+'<span class="compact-kind"> · '+label+'</span><span class="machine-row-topic">'+esc(d.topic)+'</span></small></a></th>'+
     '<td class="register-kind">'+label+'</td>'+
     '<td class="register-check"><label>'+completion(n)+'</label></td></tr>';
   }).join('');
   return '<tbody data-month="'+m.id+'"><tr class="register-period"><th scope="rowgroup" colspan="4">'+
    link(route(m),m.name)+'</th></tr>'+rows+'</tbody>';
  }).join('');
- return '<section class="study-next" id="study-next" aria-labelledby="study-next-label" hidden>'+
-  '<div><h2 id="study-next-label"></h2><p class="study-next-name" id="study-next-name"></p><p id="study-next-meta"></p></div>'+
-  '<a class="smallbtn primary" id="resume-machine"><span></span>'+icon('forward')+'</a></section>'+
-  '<div class="register-toolbar"><div class="register-controls">'+
-  '<label>Estado<span class="select-field"><select id="register-state"><option value="pending">Pendientes</option><option value="done">Completadas</option><option value="all">Todas</option></select></span></label>'+
-  '<details class="register-more" '+(registerRoute!=='all'||registerMonth!=='all'?'open':'')+'>'+
-  '<summary>Filtros <span id="register-filter-count" hidden></span></summary><div class="register-options">'+
-  '<label>Ruta<span class="select-field"><select id="register-route"><option value="all">Todas</option><option value="base">Base</option><option value="extra">Opcionales</option></select></span></label>'+
-  '<label>Mes<span class="select-field"><select id="register-month"><option value="all">Todos los meses</option>'+monthOptions+'</select></span></label></div></details></div></div>'+
+ return '<div class="register-toolbar"><a id="resume-machine" class="flatlink" hidden></a>'+
+  '<label class="register-filter">Mostrar<span class="select-field"><select id="register-state"><option value="pending">Pendientes</option><option value="done">Completadas</option><option value="all">Todas</option></select></span></label></div>'+
   '<div id="register-sheet" class="register-sheet"><table class="register-table" aria-label="Máquinas en orden de estudio"><colgroup><col class="col-order"><col><col class="col-kind"><col class="col-check"></colgroup>'+
   '<thead><tr><th scope="col" aria-label="Número de orden">N.º</th><th scope="col">Máquina</th><th scope="col" class="kind-heading">Ruta</th><th scope="col" class="check-heading"><span>Hecha</span></th></tr></thead>'+groups+'</table></div>'+
-  '<p id="register-empty" hidden></p>';
+  '<div id="register-empty" hidden><p></p><button class="smallbtn" id="register-reset" type="button">Ver todas las máquinas</button></div>';
 }
 function filterRegister(){
  const table=$('.register-table');
  const groups=table.tBodies;
  const pendingNames=[];
- let total=0,done=0,visible=0,optional=0;
+ let total=0,done=0,visible=0;
  for(const group of groups){
-  const inMonth=registerMonth==='all'||group.dataset.month===registerMonth;
   let groupVisible=false;
   for(const row of group.querySelectorAll('[data-machine]')){
    const completed=Boolean(state.done[row.dataset.machine]);
-   const type=owner.get(row.dataset.machine).type;
-   const included=inMonth&&(registerRoute==='all'||registerRoute===type);
-   if(included){
-    total++;
-    if(completed)done++;
-    else{
-     pendingNames.push(row.dataset.machine);
-     if(type==='extra')optional++;
-    }
-   }
-   row.hidden=!included||(registerState==='pending'&&completed)||(registerState==='done'&&!completed);
+   total++;
+   if(completed)done++;
+   else pendingNames.push(row.dataset.machine);
+   row.hidden=(registerState==='pending'&&completed)||(registerState==='done'&&!completed);
    if(!row.hidden){groupVisible=true;visible++;}
   }
   group.hidden=!groupVisible;
  }
  $('#register-sheet').hidden=visible===0;
- const count=$('#register-filter-count');
- const activeFilters=Number(registerMonth!=='all')+Number(registerRoute!=='all');
- count.textContent=activeFilters;
- count.hidden=activeFilters===0;
  updateNextMachine(pendingNames);
  const empty=$('#register-empty');
  empty.hidden=visible!==0;
- empty.textContent=total===0?'No hay máquinas para este mes y esta ruta.':registerState==='done'?'Aún no hay máquinas completadas en esta selección.':'Todas las máquinas de esta selección están completadas.';
- $('#hero-copy').textContent=done+' de '+total+' completadas'+(optional&&registerRoute==='all'?' · '+optional+(optional===1?' opcional pendiente':' opcionales pendientes'):'');
+ empty.querySelector('p').textContent=registerState==='done'?'Aún no hay máquinas completadas en esta selección.':'Todas las máquinas de esta selección están completadas.';
+ $('#hero-copy').textContent=done+' de '+total+' máquinas listas';
 }
 // Una práctica puede estar en varias fichas o en la selección personal del usuario.
 function practiceKey(n){
@@ -390,7 +364,7 @@ function practiceSection(n){
   return '<li>'+external(HTB+'/'+encodeURIComponent(candidate),candidate)+'<label>'+checkbox+'<span>Completada</span></label></li>';
  }).join('');
  return '<section class="practice-section" id="blind-practice" aria-labelledby="practice-heading" '+(state.done[n]?'':'hidden')+'>'+
-  '<h2 id="practice-heading" tabindex="-1">Práctica a ciegas</h2><p>'+esc(topic)+' · '+esc(data(n).os)+' · '+esc(levelLabel(data(n).level))+'</p><p>Elige una máquina pendiente.</p>'+
+  '<h2 id="practice-heading" tabindex="-1">Máquinas similares</h2><p>'+esc(topic)+' · '+esc(data(n).os)+' · '+esc(levelLabel(data(n).level))+'</p>'+
   '<ul>'+rows+'</ul></section>';
 }
 function machineBack(){
@@ -398,7 +372,7 @@ function machineBack(){
  const previous=ownerInfo.type==='extra'?'extras':ownerInfo.type==='archive'?'archivo':'ruta';
  const fromRegister=machineOrigin==='registro'&&ownerInfo.type!=='archive';
  const back=fromRegister?'#registro/'+encodeURIComponent(n):route(ownerInfo.m,previous,n);
- const backLabel=fromRegister?'Volver al registro':'Volver a la lista del mes';
+ const backLabel=fromRegister?'Volver a mis máquinas':'Volver a la lista del mes';
  return '<a class="machine-back flatlink" href="'+back+'">'+icon('back')+backLabel+'</a>';
 }
 function machineView(){
@@ -409,11 +383,12 @@ function machineView(){
  return '<article class="detail machine-view '+screenStatus+'" data-box="'+name+'" data-system="'+esc(d.os)+'">'+
  '<div class="machine-actions">'+
  '<a class="smallbtn primary machine-launch" href="'+HTB+'/'+encodeURIComponent(n)+'" target="_blank" rel="noopener noreferrer">Abrir en HTB Labs'+icon('external')+'</a>'+
- '<label class="machine-status">'+completion(n)+'<span>Completada</span></label>'+
+ '<label class="machine-status">'+completion(n)+'<span>'+(state.done[n]?'Ya la terminé':'Marcar como terminada')+'</span></label>'+
  '<button type="button" class="textbtn" data-queue="'+name+'" aria-pressed="'+pending(n)+'">'+(pending(n)?'Quitar de repasos':'Añadir a repasos')+'</button></div>'+
  practiceSection(n)+
- '<section class="machine-notes" aria-labelledby="machine-note-heading"><h2 id="machine-note-heading"><label for="machine-note">Mi nota de sesión</label></h2>'+
- '<textarea id="machine-note" data-note="'+name+'" placeholder="Evidencia, decisión y siguiente pregunta…">\n'+esc(state.notes[n])+'</textarea></section>'+
+ '<section class="machine-notes" aria-labelledby="machine-note-heading"><h2 id="machine-note-heading"><label for="machine-note">Mis notas</label></h2>'+
+ '<p class="note-hint" id="machine-note-hint">Anota qué aprendiste o dónde te quedaste.</p>'+
+ '<textarea id="machine-note" data-note="'+name+'" aria-describedby="machine-note-hint">\n'+esc(state.notes[n])+'</textarea></section>'+
  '<details class="machine-context disclosure">'+summary('Contexto y objetivos')+
  '<div class="machine-context-body">'+context+'<h3>Qué vas a practicar</h3><p>'+esc(d.why)+'</p><h3>Qué documentar</h3><p>'+esc(d.close)+'</p>'+
  (d.rating!=null?'<p class="fine">'+external(d.source,'Valoración de HTB · '+rating(d.rating))+'</p>':'')+previousRating+'</div></details></article>';
@@ -501,7 +476,7 @@ function reviewView(){
  '<div class="panel"><h2>Repaso de 2 horas</h2><p>Elige la decisión más difícil (10 min), retómala con la guía cerrada (80 min) y contrasta tus evidencias y conclusiones (30 min).</p>'+(options.length?'<form id="review-form" class="inline-form"><label>Máquina de '+esc(active.name)+'<span class="select-field"><select id="review-choice">'+options.map(n=>'<option>'+esc(n)+'</option>').join('')+'</select></span></label><button class="smallbtn">Añadir a la cola</button></form>':'<p class="fine">Puedes añadir máquinas desde las fichas de cualquier mes.</p>')+'</div><h2>En cola · '+q.length+'</h2>'+(q.length?q.map(n=>line(n,false)).join(''):'<p class="compact">La cola está vacía.</p>')+(rec.length?'<h2 class="below">Repasos realizados</h2>'+rec.map(n=>line(n,true)).join(''):'');
 }
 function notesView(){return head('Notas del mes','Escribe aquí o dentro de cada ficha. Se guardan automáticamente en este navegador.')+
- '<p><button class="smallbtn" data-export>'+icon('download')+' Exportar todo a Markdown</button></p><div class="notes-grid">'+names(active).map((n,i)=>'<div class="note-entry"><label for="note-'+i+'">'+esc(n)+'</label><textarea id="note-'+i+'" data-note="'+esc(n)+'" placeholder="Evidencia, decisión y próxima pregunta…">\n'+esc(state.notes[n])+'</textarea></div>').join('')+'</div>'+(names(active).length?'':'<p class="compact">Este mes está reservado al examen. Tus notas de estudio están disponibles en los meses anteriores y en la exportación.</p>');}
+ '<p><button class="smallbtn" data-export>'+icon('download')+' Exportar todo a Markdown</button></p><p class="note-hint" id="month-note-hint">Anota qué aprendiste o dónde te quedaste.</p><div class="notes-grid">'+names(active).map((n,i)=>'<div class="note-entry"><label for="note-'+i+'">'+esc(n)+'</label><textarea id="note-'+i+'" data-note="'+esc(n)+'" aria-describedby="month-note-hint">\n'+esc(state.notes[n])+'</textarea></div>').join('')+'</div>'+(names(active).length?'':'<p class="compact">Este mes está reservado al examen. Tus notas de estudio están disponibles en los meses anteriores y en la exportación.</p>');}
 function monthLinks(){
  const items=[['ruta','Lista del mes'],['calendario','Calendario'],['notas','Notas del mes']];
  return '<nav class="reference-links" aria-label="Consultas del mes">'+items.filter(([v])=>v!==view&&!(v==='ruta'&&['extras','archivo','personal'].includes(view))).map(([v,label])=>link(route(active,v),label)).join('')+'</nav>';
@@ -512,8 +487,6 @@ function render(){
  $('#view').innerHTML=(views[view]||monthly)()+(['plan','registro','repasos','sesion','maquina'].includes(view)?'':monthLinks()+footer(active));
  if(view==='registro'){
   $('#register-state').value=registerState;
-  $('#register-month').value=registerMonth;
-  $('#register-route').value=registerRoute;
   filterRegister();
  }
  setFilter(filter);document.title=(opened?opened:view==='registro'?'Registro de máquinas':view==='plan'?'Plan anual':view==='repasos'?'Mis repasos':view==='sesion'?'Guía de sesión':active.name)+' · Cuaderno CPTS';
@@ -525,13 +498,11 @@ function go(initial=false){
  const snapshot=history.state;
  if(snapshot?.registerState&&['pending','all','done'].includes(snapshot.registerState)){
   registerState=snapshot.registerState;
-  registerMonth=byKey.has(snapshot.registerMonth)?snapshot.registerMonth:'all';
-  registerRoute=['base','extra'].includes(snapshot.registerRoute)?snapshot.registerRoute:'all';
  }
  if(target.v==='maquina'){
   machineOrigin=snapshot?.machineOrigin||(view==='maquina'?machineOrigin:view);
  }
- history.replaceState({registerState,registerMonth,registerRoute,machineOrigin},'');
+ history.replaceState({registerState,machineOrigin},'');
  if(view==='maquina'&&target.v==='registro'&&!target.focus)target.focus=opened;
  if(view==='maquina'&&target.v==='ruta'&&active===target.m&&!target.focus&&(filter==='Todas'||data(opened).os===filter))target.focus=opened;
  if(active!==target.m||target.v!=='registro'&&target.focus&&filter!=='Todas'&&data(target.focus).os!==filter)filter='Todas';
@@ -550,7 +521,8 @@ function go(initial=false){
   }
   if(target.practice&&$('#blind-practice:not([hidden])'))targetEl=$('#practice-heading');
   targetEl=targetEl||disclosure?.querySelector('summary')||$('#main');
-  targetEl.focus({preventScroll:true});targetEl.scrollIntoView({block:'start'});
+  targetEl.focus({preventScroll:true});
+  targetEl.scrollIntoView({block:row&&targetEl!==$('#main')?'nearest':'start'});
  });
 }
 function markdown(){
@@ -581,6 +553,12 @@ function updateReview(n,action){
 $('#theme').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';setTheme();persist();};
 $('#view').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.id==='register-reset'){
+  $('#register-state').value='all';
+  $('#register-state').dispatchEvent(new Event('change',{bubbles:true}));
+  $('#register-state').focus();
+  return;
+ }
  if(b.hasAttribute('data-export')){exportNotes();return;}
  if(b.hasAttribute('data-os')){setFilter(b.dataset.os);return;}
  if(b.hasAttribute('data-queue'))updateReview(b.dataset.queue,pending(b.dataset.queue)?'cancel':'queue');
@@ -595,6 +573,8 @@ function applyCompletion(input,completed){
  persist();
  const section=$('#blind-practice');
  if(section)section.hidden=!completed;
+ const status=row.querySelector('.machine-status span');
+ if(status)status.textContent=completed?'Ya la terminé':'Marcar como terminada';
  if(view!=='registro'){refresh();return;}
  filterRegister();
  if(row.hidden){
@@ -616,11 +596,9 @@ $('#undo-completion').onclick=()=>{
 };
 $('#view').addEventListener('change',e=>{
  const t=e.target;
- if(t.closest('.register-controls')){
+ if(t.id==='register-state'){
   registerState=$('#register-state').value;
-  registerMonth=$('#register-month').value;
-  registerRoute=$('#register-route').value;
-  history.replaceState({registerState,registerMonth,registerRoute,machineOrigin},'');
+  history.replaceState({registerState,machineOrigin},'');
   filterRegister();
   return;
  }

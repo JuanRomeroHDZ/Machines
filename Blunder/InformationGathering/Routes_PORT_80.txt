@@ -1,0 +1,58 @@
+===============================================================
+Gobuster v3.8.2
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://10.129.95.225/
+[+] Method:                  GET
+[+] Threads:                 50
+[+] Wordlist:                /usr/share/seclists/Discovery/Web-Content/common.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.8.2
+[+] Extensions:              sh,htb,html,txt,php,pdf,json,js
+[+] Expanded:                true
+[+] Timeout:                 10s
+===============================================================
+Starting gobuster in directory enumeration mode
+===============================================================
+http://10.129.95.225/.git/logs/ (Status: 301) [Size: 0] [--> http://10.129.95.225/.git/logs]
+http://10.129.95.225/.gitignore (Status: 200) [Size: 563]
+http://10.129.95.225/.hta (Status: 403) [Size: 278]
+http://10.129.95.225/.hta.sh (Status: 403) [Size: 278]
+http://10.129.95.225/.hta.htb (Status: 403) [Size: 278]
+http://10.129.95.225/.hta.html (Status: 403) [Size: 278]
+http://10.129.95.225/.hta.txt (Status: 403) [Size: 278]
+http://10.129.95.225/.hta.php (Status: 403) [Size: 278]
+http://10.129.95.225/.hta.pdf (Status: 403) [Size: 278]
+http://10.129.95.225/.hta.json (Status: 403) [Size: 278]
+http://10.129.95.225/.hta.js (Status: 403) [Size: 278]
+http://10.129.95.225/.htaccess (Status: 403) [Size: 278]
+http://10.129.95.225/.htaccess.js (Status: 403) [Size: 278]
+http://10.129.95.225/.htaccess.sh (Status: 403) [Size: 278]
+http://10.129.95.225/.htaccess.htb (Status: 403) [Size: 278]
+http://10.129.95.225/.htaccess.html (Status: 403) [Size: 278]
+http://10.129.95.225/.htaccess.txt (Status: 403) [Size: 278]
+http://10.129.95.225/.htaccess.php (Status: 403) [Size: 278]
+http://10.129.95.225/.htaccess.pdf (Status: 403) [Size: 278]
+http://10.129.95.225/.htaccess.json (Status: 403) [Size: 278]
+http://10.129.95.225/.htpasswd (Status: 403) [Size: 278]
+http://10.129.95.225/.htpasswd.json (Status: 403) [Size: 278]
+http://10.129.95.225/.htpasswd.sh (Status: 403) [Size: 278]
+http://10.129.95.225/.htpasswd.js (Status: 403) [Size: 278]
+http://10.129.95.225/.htpasswd.htb (Status: 403) [Size: 278]
+http://10.129.95.225/.htpasswd.html (Status: 403) [Size: 278]
+http://10.129.95.225/.htpasswd.txt (Status: 403) [Size: 278]
+http://10.129.95.225/.htpasswd.php (Status: 403) [Size: 278]
+http://10.129.95.225/.htpasswd.pdf (Status: 403) [Size: 278]
+http://10.129.95.225/0 (Status: 200) [Size: 7573]
+http://10.129.95.225/LICENSE (Status: 200) [Size: 1083]
+http://10.129.95.225/about (Status: 200) [Size: 3290]
+http://10.129.95.225/admin (Status: 301) [Size: 0] [--> http://10.129.95.225/admin/]
+http://10.129.95.225/cgi-bin/ (Status: 301) [Size: 0] [--> http://10.129.95.225/cgi-bin]
+http://10.129.95.225/install.php (Status: 200) [Size: 30]
+http://10.129.95.225/robots.txt (Status: 200) [Size: 22]
+http://10.129.95.225/robots.txt (Status: 200) [Size: 22]
+http://10.129.95.225/server-status (Status: 403) [Size: 278]
+http://10.129.95.225/todo.txt (Status: 200) [Size: 118]
+===============================================================
+Finished
+===============================================================
