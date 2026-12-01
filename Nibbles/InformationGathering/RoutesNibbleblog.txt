@@ -1,0 +1,58 @@
+===============================================================
+Gobuster v3.8.2
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://10.129.109.162/nibbleblog/
+[+] Method:                  GET
+[+] Threads:                 20
+[+] Wordlist:                /usr/share/seclists/Discovery/Web-Content/common.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.8.2
+[+] Extensions:              html,sh,txt,php,json,js,py
+[+] Expanded:                true
+[+] Timeout:                 10s
+===============================================================
+Starting gobuster in directory enumeration mode
+===============================================================
+http://10.129.109.162/nibbleblog/.hta.php (Status: 403) [Size: 308]
+http://10.129.109.162/nibbleblog/.hta (Status: 403) [Size: 304]
+http://10.129.109.162/nibbleblog/.hta.json (Status: 403) [Size: 309]
+http://10.129.109.162/nibbleblog/.hta.js (Status: 403) [Size: 307]
+http://10.129.109.162/nibbleblog/.hta.py (Status: 403) [Size: 307]
+http://10.129.109.162/nibbleblog/.hta.html (Status: 403) [Size: 309]
+http://10.129.109.162/nibbleblog/.hta.sh (Status: 403) [Size: 307]
+http://10.129.109.162/nibbleblog/.hta.txt (Status: 403) [Size: 308]
+http://10.129.109.162/nibbleblog/.htaccess (Status: 403) [Size: 309]
+http://10.129.109.162/nibbleblog/.htaccess.py (Status: 403) [Size: 312]
+http://10.129.109.162/nibbleblog/.htaccess.html (Status: 403) [Size: 314]
+http://10.129.109.162/nibbleblog/.htaccess.sh (Status: 403) [Size: 312]
+http://10.129.109.162/nibbleblog/.htaccess.js (Status: 403) [Size: 312]
+http://10.129.109.162/nibbleblog/.htaccess.txt (Status: 403) [Size: 313]
+http://10.129.109.162/nibbleblog/.htpasswd.json (Status: 403) [Size: 314]
+http://10.129.109.162/nibbleblog/.htaccess.json (Status: 403) [Size: 314]
+http://10.129.109.162/nibbleblog/.htaccess.php (Status: 403) [Size: 313]
+http://10.129.109.162/nibbleblog/.htpasswd (Status: 403) [Size: 309]
+http://10.129.109.162/nibbleblog/.htpasswd.js (Status: 403) [Size: 312]
+http://10.129.109.162/nibbleblog/.htpasswd.py (Status: 403) [Size: 312]
+http://10.129.109.162/nibbleblog/.htpasswd.html (Status: 403) [Size: 314]
+http://10.129.109.162/nibbleblog/.htpasswd.sh (Status: 403) [Size: 312]
+http://10.129.109.162/nibbleblog/.htpasswd.txt (Status: 403) [Size: 313]
+http://10.129.109.162/nibbleblog/.htpasswd.php (Status: 403) [Size: 313]
+http://10.129.109.162/nibbleblog/LICENSE.txt (Status: 200) [Size: 35148]
+http://10.129.109.162/nibbleblog/README (Status: 200) [Size: 4628]
+http://10.129.109.162/nibbleblog/admin (Status: 301) [Size: 327] [--> http://10.129.109.162/nibbleblog/admin/]
+http://10.129.109.162/nibbleblog/admin.php (Status: 200) [Size: 1401]
+http://10.129.109.162/nibbleblog/admin.php (Status: 200) [Size: 1401]
+http://10.129.109.162/nibbleblog/content (Status: 301) [Size: 329] [--> http://10.129.109.162/nibbleblog/content/]
+http://10.129.109.162/nibbleblog/feed.php (Status: 200) [Size: 302]
+http://10.129.109.162/nibbleblog/index.php (Status: 200) [Size: 2987]
+http://10.129.109.162/nibbleblog/index.php (Status: 200) [Size: 2987]
+http://10.129.109.162/nibbleblog/install.php (Status: 200) [Size: 78]
+http://10.129.109.162/nibbleblog/languages (Status: 301) [Size: 331] [--> http://10.129.109.162/nibbleblog/languages/]
+http://10.129.109.162/nibbleblog/plugins (Status: 301) [Size: 329] [--> http://10.129.109.162/nibbleblog/plugins/]
+http://10.129.109.162/nibbleblog/sitemap.php (Status: 200) [Size: 402]
+http://10.129.109.162/nibbleblog/themes (Status: 301) [Size: 328] [--> http://10.129.109.162/nibbleblog/themes/]
+http://10.129.109.162/nibbleblog/update.php (Status: 200) [Size: 1622]
+===============================================================
+Finished
+===============================================================
