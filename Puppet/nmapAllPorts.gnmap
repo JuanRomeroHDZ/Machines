@@ -1,4 +1,0 @@
-# Nmap 7.98 scan initiated Thu Nov 26 16:20:23 2026 as: nmap -p21,22,8140,8443,8888,31337 -sCV -Pn -n --min-rate=10000 -oA nmapAllPorts 10.13.38.33
-Host: 10.13.38.33 ()	Status: Up
-Host: 10.13.38.33 ()	Ports: 21/open/tcp//ftp//vsftpd 3.0.5/, 22/open/tcp//ssh//OpenSSH 8.9p1 Ubuntu 3ubuntu0.11 (Ubuntu Linux; protocol 2.0)/, 8140/open/tcp//ssl|http//WEBrick httpd 1.7.0 (Ruby 3.0.2 (2021-07-07); OpenSSL 3.0.2)/, 8443/open/tcp//ssl|https-alt?///, 8888/open/tcp//ssl|sun-answerbook?///, 31337/open/tcp//ssl|Elite?///
-# Nmap done at Thu Nov 26 16:22:15 2026 -- 1 IP address (1 host up) scanned in 111.08 seconds
