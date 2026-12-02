@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+Date: Wed, 02 Dec 2026 03:45:53 GMT
+Server: Apache/2.4.37 (centos) OpenSSL/1.1.1k mod_fcgid/2.3.9
+X-Powered-By: PHP/7.2.24
+Link: <http://office.paper/index.php/wp-json/>; rel="https://api.w.org/"
+X-Backend-Server: office.paper
+Content-Type: text/html; charset=UTF-8
+
