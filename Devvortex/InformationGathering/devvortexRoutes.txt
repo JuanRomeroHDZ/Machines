@@ -1,0 +1,28 @@
+===============================================================
+Gobuster v3.8.2
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://devvortex.htb/
+[+] Method:                  GET
+[+] Threads:                 50
+[+] Wordlist:                /usr/share/seclists/Discovery/Web-Content/common.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.8.2
+[+] Extensions:              html,txt,php,pdf,json,js,sh,htb
+[+] Expanded:                true
+[+] Timeout:                 10s
+===============================================================
+Starting gobuster in directory enumeration mode
+===============================================================
+http://devvortex.htb/about.html (Status: 200) [Size: 7388]
+http://devvortex.htb/contact.html (Status: 200) [Size: 8884]
+http://devvortex.htb/css (Status: 301) [Size: 178] [--> http://devvortex.htb/css/]
+http://devvortex.htb/do.html (Status: 200) [Size: 7603]
+http://devvortex.htb/images (Status: 301) [Size: 178] [--> http://devvortex.htb/images/]
+http://devvortex.htb/index.html (Status: 200) [Size: 18048]
+http://devvortex.htb/index.html (Status: 200) [Size: 18048]
+http://devvortex.htb/js (Status: 301) [Size: 178] [--> http://devvortex.htb/js/]
+http://devvortex.htb/portfolio.html (Status: 200) [Size: 6845]
+===============================================================
+Finished
+===============================================================
