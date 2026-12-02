@@ -1,0 +1,52 @@
+| Herramienta               | Estado      | Categoría        | Descripción                                                                 |
+| ------------------------- | ----------- | ---------------- | --------------------------------------------------------------------------- |
+| Nmap                      | Instalada   | Red y DNS        | Identifica puertos abiertos, servicios y versiones.                         |
+| RustScan                  | Instalada   | Red y DNS        | Localiza puertos TCP abiertos rápidamente.                                  |
+| fping                     | Instalada   | Red y DNS        | Comprueba por ICMP si varios equipos responden.                             |
+| dig                       | Instalada   | Red y DNS        | Consulta registros DNS y muestra detalles de la respuesta.                  |
+| host                      | Instalada   | Red y DNS        | Resuelve nombres de dominio y direcciones IP.                               |
+| whois                     | Instalada   | Red y DNS        | Consulta datos de registro de dominios y redes.                             |
+| Burp Suite                | Instalada   | Web              | Intercepta y modifica peticiones HTTP para revisar aplicaciones web.        |
+| WhatWeb                   | Instalada   | Web              | Identifica tecnologías utilizadas por sitios web.                           |
+| Gobuster                  | Instalada   | Web              | Busca directorios, archivos y subdominios mediante diccionarios.            |
+| DIRB                      | Instalada   | Web              | Busca rutas y archivos web mediante diccionarios.                           |
+| HTTPX (Python)            | Instalada   | Web              | Envía solicitudes HTTP desde Python o la terminal.                          |
+| tcpdump                   | Instalada   | Tráfico          | Captura y filtra paquetes desde la terminal.                                |
+| Scapy                     | Instalada   | Tráfico          | Construye y analiza paquetes. Entorno virtual de NewCRM.                    |
+| Hydra                     | Instalada   | Contraseñas      | Comprueba contraseñas de servicios de autenticación en red.                 |
+| John the Ripper           | Instalada   | Contraseñas      | Audita contraseñas comprobando candidatos contra hashes.                    |
+| hash-id                   | Instalada   | Contraseñas      | Identifica posibles tipos de hash según su formato.                         |
+| smbclient                 | Instalada   | Windows y AD     | Lista recursos compartidos y transfiere archivos mediante SMB.              |
+| rpcclient                 | Instalada   | Windows y AD     | Consulta usuarios, grupos y dominios mediante RPC.                          |
+| Impacket                  | Instalada   | Windows y AD     | Implementa protocolos de Windows. Entorno virtual de Netmon.                |
+| ldapdomaindump            | Instalada   | Windows y AD     | Documenta Active Directory mediante LDAP. Entorno virtual de Netmon.        |
+| snmpwalk                  | Instalada   | SNMP y NFS       | Recorre un árbol de objetos SNMP.                                           |
+| snmpget                   | Instalada   | SNMP y NFS       | Consulta el valor de un objeto SNMP específico.                             |
+| showmount                 | Instalada   | SNMP y NFS       | Lista directorios exportados por servidores NFS compatibles.                |
+| Metasploit Framework      | Instalada   | Pentesting       | Agrupa módulos y herramientas para pruebas de penetración.                  |
+| SearchSploit / Exploit-DB | Instalada   | Pentesting       | Busca referencias en la copia local de Exploit-DB.                          |
+| Netcat (OpenBSD)          | Instalada   | Conectividad     | Lee y escribe datos mediante conexiones TCP o UDP.                          |
+| Netcat (tradicional)      | Instalada   | Conectividad     | Abre conexiones TCP o UDP desde la terminal.                                |
+| socat                     | Instalada   | Conectividad     | Conecta sockets, puertos y archivos para transferir datos.                  |
+| OpenSSL                   | Instalada   | Conectividad     | Inspecciona certificados y diagnostica conexiones TLS.                      |
+| OpenVPN                   | Instalada   | Conectividad     | Establece conexiones VPN con redes de laboratorio.                          |
+| GDB                       | Instalada   | Binarios         | Depura programas e inspecciona su ejecución.                                |
+| strings                   | Instalada   | Binarios         | Extrae cadenas de texto legibles de archivos binarios.                      |
+| objdump                   | Instalada   | Binarios         | Muestra cabeceras, secciones e instrucciones de archivos binarios.          |
+| SecLists                  | Instalada   | Diccionarios     | Reúne diccionarios de rutas, usuarios, contraseñas y otros datos.           |
+| LESSSO C2                 | Instalada   | Gestión          | Organiza reconocimientos, hallazgos, notas e informes de auditoría.         |
+| subfinder                 | Pendiente   | Red y DNS        | Descubre subdominios mediante fuentes pasivas.                              |
+| Amass                     | Pendiente   | Red y DNS        | Identifica dominios relacionados y cartografía activos externos.            |
+| httpx (ProjectDiscovery)  | Pendiente   | Web              | Identifica servicios web activos y resume sus respuestas HTTP.              |
+| ffuf                      | Pendiente   | Web              | Busca rutas, parámetros y hosts virtuales mediante diccionarios.            |
+| OWASP ZAP                 | Pendiente   | Web              | Intercepta tráfico web y analiza aplicaciones dinámicamente.                |
+| sqlmap                    | Pendiente   | Web              | Detecta y verifica inyecciones SQL.                                         |
+| Nuclei                    | Pendiente   | Vulnerabilidades | Comprueba vulnerabilidades y configuraciones inseguras mediante plantillas. |
+| Nessus                    | Pendiente   | Vulnerabilidades | Detecta vulnerabilidades y configuraciones inseguras en sistemas.           |
+| OpenVAS (Greenbone)       | Pendiente   | Vulnerabilidades | Escanea sistemas y servicios para detectar vulnerabilidades conocidas.      |
+| NetExec                   | Pendiente   | Windows y AD     | Audita servicios de red y entornos de Active Directory.                     |
+| BloodHound CE             | Pendiente   | Windows y AD     | Visualiza relaciones de privilegios en Active Directory.                    |
+| Mimikatz                  | Pendiente   | Windows y AD     | Evalúa la exposición de credenciales en Windows.                            |
+| Hashcat                   | Pendiente   | Contraseñas      | Audita hashes de contraseñas utilizando CPU o GPU.                          |
+| Wireshark                 | Pendiente   | Tráfico          | Captura y analiza paquetes con una interfaz gráfica.                        |
+| zip2john                  | Por reparar | Contraseñas      | Extrae hashes de archivos ZIP. Enlace local roto.                           |
