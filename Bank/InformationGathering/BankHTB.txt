@@ -1,0 +1,26 @@
+===============================================================
+Gobuster v3.8.2
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://bank.htb/
+[+] Method:                  GET
+[+] Threads:                 50
+[+] Wordlist:                /usr/share/seclists/Discovery/Web-Content/common.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.8.2
+[+] Expanded:                true
+[+] Timeout:                 10s
+===============================================================
+Starting gobuster in directory enumeration mode
+===============================================================
+http://bank.htb/assets (Status: 301) [Size: 304] [--> http://bank.htb/assets/]
+http://bank.htb/.hta (Status: 403) [Size: 279]
+http://bank.htb/.htaccess (Status: 403) [Size: 284]
+http://bank.htb/.htpasswd (Status: 403) [Size: 284]
+http://bank.htb/inc (Status: 301) [Size: 301] [--> http://bank.htb/inc/]
+http://bank.htb/index.php (Status: 302) [Size: 7322] [--> login.php]
+http://bank.htb/server-status (Status: 403) [Size: 288]
+http://bank.htb/uploads (Status: 301) [Size: 305] [--> http://bank.htb/uploads/]
+===============================================================
+Finished
+===============================================================

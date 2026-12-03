@@ -1,0 +1,24 @@
+===============================================================
+Gobuster v3.8.2
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://bank.htb:80/
+[+] Method:                  GET
+[+] Threads:                 50
+[+] Wordlist:                /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.8.2
+[+] Expanded:                true
+[+] Timeout:                 10s
+===============================================================
+Starting gobuster in directory enumeration mode
+===============================================================
+http://bank.htb:80/uploads (Status: 301) [Size: 305] [--> http://bank.htb/uploads/]
+http://bank.htb:80/assets (Status: 301) [Size: 304] [--> http://bank.htb/assets/]
+http://bank.htb:80/inc (Status: 301) [Size: 301] [--> http://bank.htb/inc/]
+http://bank.htb:80/server-status (Status: 403) [Size: 288]
+http://bank.htb:80/balance-transfer (Status: 301) [Size: 314] [--> http://bank.htb/balance-transfer/]
+Progress: 220558 / 220558 (100.00%)
+===============================================================
+Finished
+===============================================================
