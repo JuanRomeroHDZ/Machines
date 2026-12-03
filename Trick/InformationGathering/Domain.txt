@@ -1,0 +1,29 @@
+
+; <<>> DiG 9.20.30-1~deb13u1-Debian <<>> @10.129.110.37 trick.htb
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 59981
+;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 2
+;; WARNING: recursion requested but not available
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 4096
+; COOKIE: 3af3c9d6d69904ee43e22f1b6b10eafeda9f211cf771679e (good)
+;; QUESTION SECTION:
+;trick.htb.			IN	A
+
+;; ANSWER SECTION:
+trick.htb.		604800	IN	A	127.0.0.1
+
+;; AUTHORITY SECTION:
+trick.htb.		604800	IN	NS	trick.htb.
+
+;; ADDITIONAL SECTION:
+trick.htb.		604800	IN	AAAA	::1
+
+;; Query time: 188 msec
+;; SERVER: 10.129.110.37#53(10.129.110.37) (UDP)
+;; WHEN: Wed Dec 02 20:07:26 PST 2026
+;; MSG SIZE  rcvd: 124
+

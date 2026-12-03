@@ -1,0 +1,22 @@
+===============================================================
+Gobuster v3.6
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://trick.htb/
+[+] Method:                  GET
+[+] Threads:                 50
+[+] Wordlist:                /snap/seclists/current/Discovery/Web-Content/big.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.6
+[+] Expanded:                true
+[+] Timeout:                 10s
+===============================================================
+Starting gobuster in directory enumeration mode
+===============================================================
+[2Khttp://trick.htb/assets               (Status: 301) [Size: 185] [--> http://trick.htb/assets/]
+[2Khttp://trick.htb/css                  (Status: 301) [Size: 185] [--> http://trick.htb/css/]
+[2Khttp://trick.htb/js                   (Status: 301) [Size: 185] [--> http://trick.htb/js/]
+
+===============================================================
+Finished
+===============================================================
