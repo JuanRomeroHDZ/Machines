@@ -1,0 +1,22 @@
+===============================================================
+Gobuster v3.6
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://popcorn.htb/rename/
+[+] Method:                  GET
+[+] Threads:                 50
+[+] Wordlist:                /snap/seclists/current/Discovery/Web-Content/combined_words.txt
+[+] Negative Status codes:   404,403
+[+] User Agent:              gobuster/3.6
+[+] Expanded:                true
+[+] Timeout:                 10s
+===============================================================
+Starting gobuster in directory enumeration mode
+===============================================================
+[2Khttp://popcorn.htb/rename/index                (Status: 200) [Size: 95]
+[2Khttp://popcorn.htb/rename/index.php            (Status: 200) [Size: 95]
+[2Khttp://popcorn.htb/rename/.                    (Status: 200) [Size: 95]
+
+===============================================================
+Finished
+===============================================================
