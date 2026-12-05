@@ -1,0 +1,23 @@
+===============================================================
+Gobuster v3.8.2
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://unika.htb/
+[+] Method:                  GET
+[+] Threads:                 50
+[+] Wordlist:                /usr/share/wordlists/dirb/big.txt
+[+] Negative Status codes:   404,403
+[+] User Agent:              gobuster/3.8.2
+[+] Expanded:                true
+[+] Timeout:                 10s
+===============================================================
+Starting gobuster in directory enumeration mode
+===============================================================
+http://unika.htb/css (Status: 301) [Size: 328] [--> http://unika.htb/css/]
+http://unika.htb/examples (Status: 503) [Size: 398]
+http://unika.htb/img (Status: 301) [Size: 328] [--> http://unika.htb/img/]
+http://unika.htb/inc (Status: 301) [Size: 328] [--> http://unika.htb/inc/]
+http://unika.htb/js (Status: 301) [Size: 327] [--> http://unika.htb/js/]
+===============================================================
+Finished
+===============================================================
