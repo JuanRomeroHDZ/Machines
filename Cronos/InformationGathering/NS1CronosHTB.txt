@@ -1,0 +1,5 @@
+> server 10.129.227.211
+Default server: 10.129.227.211
+Address: 10.129.227.211#53
+> 10.129.227.211
+211.227.129.10.in-addr.arpa	name = ns1.cronos.htb.

@@ -1,0 +1,16 @@
+
+; <<>> DiG 9.20.30-1~deb13u1-Debian <<>> axfr cronos.htb @10.129.227.211
+; (1 server found)
+;; global options: +cmd
+cronos.htb.		604800	IN	SOA	cronos.htb. admin.cronos.htb. 3 604800 86400 2419200 604800
+cronos.htb.		604800	IN	NS	ns1.cronos.htb.
+cronos.htb.		604800	IN	A	10.10.10.13
+admin.cronos.htb.	604800	IN	A	10.10.10.13
+ns1.cronos.htb.		604800	IN	A	10.10.10.13
+www.cronos.htb.		604800	IN	A	10.10.10.13
+cronos.htb.		604800	IN	SOA	cronos.htb. admin.cronos.htb. 3 604800 86400 2419200 604800
+;; Query time: 83 msec
+;; SERVER: 10.129.227.211#53(10.129.227.211) (TCP)
+;; WHEN: Fri Dec 04 16:01:50 PST 2026
+;; XFR size: 7 records (messages 1, bytes 203)
+
