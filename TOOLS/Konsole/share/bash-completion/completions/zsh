@@ -1,0 +1,34 @@
+# Completado adicional ampliado. Se conserva el del paquete si aparece.
+if [[ -r /usr/share/bash-completion/completions/zsh ]]; then
+    source /usr/share/bash-completion/completions/zsh
+    return
+fi
+_parrot_extra_zsh() {
+    local cur prev cword opts sub prefix i
+    local -a words
+    COMPREPLY=()
+    _get_comp_words_by_ref -n = cur prev words cword
+    case $prev in
+        --wordlist|--wordlists|--output|--output-file|--file|--input-file|--config|--config-file|--certificate|--cert|--key|--script|--scripts|--log-file|--logfile|-iL|-oN|-oA|-oX|--request-file|--restore-file-path|--potfile-path|--session-file) _filedir; return ;;
+    esac
+    case $cur in
+        --wordlist=*|--output=*|--output-file=*|--file=*|--input-file=*|--config=*|--config-file=*)
+            prefix=${cur%%=*}=; cur=${cur#*=}; _filedir
+            if [[ $COMP_WORDBREAKS != *"="* ]]; then
+                for i in "${!COMPREPLY[@]}"; do COMPREPLY[i]=$prefix${COMPREPLY[i]}; done
+            fi
+            return ;;
+    esac
+    opts='--help --version -b -c -o --aliases --aliasfuncdef --allexport --alwayslastprompt --alwaystoend --appendcreate --appendhistory --autocd --autocontinue --autolist --automenu --autonamedirs --autoparamkeys --autoparamslash --autopushd --autoremoveslash --autoresume --badpattern --banghist --bareglobqual --bashautolist --bashrematch --beep --bgnice --braceccl --bsdecho --caseglob --casematch --casepaths --cbases --cdablevars --cdsilent --chasedots --chaselinks --checkjobs --checkrunningjobs --clobber --clobberempty --combiningchars --completealiases --completeinword --continueonerror --correct --correctall --cprecedences --cshjunkiehistory --cshjunkieloops --cshjunkiequotes --cshnullcmd --cshnullglob --debugbeforecmd --dvorak --emacs --equals --errexit --errreturn --evallineno --exec --extendedglob --extendedhistory --flowcontrol --forcefloat --functionargzero --glob --globalexport --globalrcs --globassign --globcomplete --globdots --globstarshort --globsubst --hashcmds --hashdirs --hashexecutablesonly --hashlistall --histallowclobber --histbeep --histexpiredupsfirst --histfcntllock --histfindnodups --histignorealldups --histignoredups --histignorespace --histlexwords --histnofunctions --histnostore --histreduceblanks --histsavebycopy --histsavenodups --histsubstpattern --histverify --hup --ignorebraces --ignoreclosebraces --ignoreeof --incappendhistory --incappendhistorytime --interactive --interactivecomments --ksharrays --kshautoload --kshglob --kshoptionprint --kshtypeset --kshzerosubscript --listambiguous --listbeep --listpacked --listrowsfirst --listtypes --localloops --localoptions --localpatterns --localtraps --login --longlistjobs --magicequalsubst --mailwarning --markdirs --menucomplete --monitor --multibyte --multifuncdef --multios --nomatch --notify --nullglob --numericglobsort --octalzeroes --overstrike --pathdirs --pathscript --pipefail --posixaliases --posixargzero --posixbuiltins --posixcd --posixidentifiers --posixjobs --posixstrings --posixtraps --printeightbit --printexitvalue --privileged --promptbang --promptcr --promptpercent --promptsp --promptsubst --pushdignoredups --pushdminus --pushdsilent --pushdtohome --rcexpandparam --rcquotes --rcs --recexact --rematchpcre --restricted --rmstarsilent --rmstarwait --sharehistory --shfileexpansion --shglob --shinstdin --shnullcmd --shoptionletters --shortloops --shortrepeat --shwordsplit --singlecommand --singlelinezle --sourcetrace --sunkeyboardhack --transientrprompt --trapsasync --typesetsilent --typesettounset --unset --verbose --vi --warncreateglobal --warnnestedvar --xtrace --zle --braceexpand --dotglob --hashall --histappend --histexpand --log --mailwarn --onecmd --physical --promptvars --stdin --trackall -0 -1 -2 -3 -4 -5 -6 -7 -8 -9 -B -C -D -E -F -G -H -I -J -K -L -M -N -O -P -Q -R -S -T -U -V -W -X -Y -Z -a -d -e -f -g -h -i -k -l -m -n -p -r -s -t -u -v -w -x -y'
+    if [[ $cur == -* ]] || { (( cword == 1 )) && [[ false == true ]]; }; then
+        mapfile -t COMPREPLY < <(compgen -W "$opts" -- "$cur")
+    else
+        _filedir
+        if (( cword == 1 )) && [[ -z $cur ]]; then
+            local -a candidates
+            mapfile -t candidates < <(compgen -W "$opts")
+            COMPREPLY+=("${candidates[@]}")
+        fi
+    fi
+}
+complete -o bashdefault -o default -F _parrot_extra_zsh zsh

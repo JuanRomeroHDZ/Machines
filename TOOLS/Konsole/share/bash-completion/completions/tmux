@@ -1,0 +1,131 @@
+# Completado adicional ampliado. Se conserva el del paquete si aparece.
+if [[ -r /usr/share/bash-completion/completions/tmux ]]; then
+    source /usr/share/bash-completion/completions/tmux
+    return
+fi
+_parrot_extra_tmux() {
+    local cur prev cword opts sub prefix i
+    local -a words
+    COMPREPLY=()
+    _get_comp_words_by_ref -n = cur prev words cword
+    case $prev in
+        --wordlist|--wordlists|--output|--output-file|--file|--input-file|--config|--config-file|--certificate|--cert|--key|--script|--scripts|--log-file|--logfile|-iL|-oN|-oA|-oX|--request-file|--restore-file-path|--potfile-path|--session-file) _filedir; return ;;
+    esac
+    case $cur in
+        --wordlist=*|--output=*|--output-file=*|--file=*|--input-file=*|--config=*|--config-file=*)
+            prefix=${cur%%=*}=; cur=${cur#*=}; _filedir
+            if [[ $COMP_WORDBREAKS != *"="* ]]; then
+                for i in "${!COMPREPLY[@]}"; do COMPREPLY[i]=$prefix${COMPREPLY[i]}; done
+            fi
+            return ;;
+    esac
+    opts=''
+    if (( cword == 1 )); then
+        opts+=' attach-session bind-key break-pane capture-pane choose-buffer choose-client choose-tree clear-history clear-prompt-history clock-mode command-prompt confirm-before copy-mode customize-mode delete-buffer detach-client display-menu display-message display-panes display-popup find-window has-session if-shell join-pane kill-pane kill-server kill-session kill-window last-pane last-window link-window list-buffers list-clients list-commands list-keys list-panes list-sessions list-windows load-buffer lock-client lock-server lock-session move-pane move-window new-pane new-session new-window next-layout next-window paste-buffer pipe-pane previous-layout previous-window refresh-client rename-session rename-window resize-pane resize-window respawn-pane respawn-window rotate-window run-shell save-buffer select-layout select-pane select-window send-keys send-prefix server-access set-buffer set-environment set-hook set-option set-window-option show-buffer show-environment show-hooks show-messages show-options show-prompt-history show-window-options source-file split-window start-server suspend-client swap-pane swap-window switch-client unbind-key unlink-window wait-for'
+    else
+        case ${words[1]} in
+            attach-session) opts+=' -E -c -d -f -r -t -x' ;;
+            bind-key) opts+=' -N -T -n -r' ;;
+            break-pane) opts+=' -F -P -a -b -d -n -s -t' ;;
+            capture-pane) opts+=' -C -E -F -H -J -L -M -N -P -S -T -a -b -e -p -q -t' ;;
+            choose-buffer) opts+=' -F -K -N -O -Z -f -r -t' ;;
+            choose-client) opts+=' -F -K -N -O -Z -f -r -t' ;;
+            choose-tree) opts+=' -F -G -K -N -O -Z -f -r -s -t -w' ;;
+            clear-history) opts+=' -H -t' ;;
+            clear-prompt-history) opts+=' -T' ;;
+            clock-mode) opts+=' -t' ;;
+            command-prompt) opts+=' -I -T -p -t' ;;
+            confirm-before) opts+=' -b -c -p -t -y' ;;
+            copy-mode) opts+=' -H -M -S -d -e -q -s -t -u' ;;
+            customize-mode) opts+=' -F -N -Z -f -t' ;;
+            delete-buffer) opts+=' -b' ;;
+            detach-client) opts+=' -E -P -a -s -t' ;;
+            display-menu) opts+=' -C -H -M -O -S -T -b -c -s -t -x -y' ;;
+            display-message) opts+=' -C -F -I -N -a -c -d -l -p -t -v' ;;
+            display-panes) opts+=' -N -b -d -t' ;;
+            display-popup) opts+=' -B -C -E -N -S -T -b -c -d -e -h -k -s -t -w -x -y' ;;
+            find-window) opts+=' -C -N -T -Z -i -r -t' ;;
+            has-session) opts+=' -t' ;;
+            if-shell) opts+=' -F -b -t' ;;
+            join-pane) opts+=' -b -d -f -h -l -s -t -v' ;;
+            kill-pane) opts+=' -a -t' ;;
+            kill-server) opts+=' ' ;;
+            kill-session) opts+=' -C -a -g -t' ;;
+            kill-window) opts+=' -a -t' ;;
+            last-pane) opts+=' -Z -d -e -t' ;;
+            last-window) opts+=' -t' ;;
+            link-window) opts+=' -a -b -d -k -s -t' ;;
+            list-buffers) opts+=' -F -O -f' ;;
+            list-clients) opts+=' -F -O -f -t' ;;
+            list-commands) opts+=' -F' ;;
+            list-keys) opts+=' -F -O -P -T' ;;
+            list-panes) opts+=' -F -O -a -f -r -s -t' ;;
+            list-sessions) opts+=' -F -O -f -r' ;;
+            list-windows) opts+=' -F -O -a -f -r -t' ;;
+            load-buffer) opts+=' -b -t' ;;
+            lock-client) opts+=' -t' ;;
+            lock-server) opts+=' ' ;;
+            lock-session) opts+=' -t' ;;
+            move-pane) opts+=' -b -d -f -h -l -s -t -v' ;;
+            move-window) opts+=' -a -b -d -k -r -s -t' ;;
+            new-pane) opts+=' -F -I -P -R -S -X -Y -Z -b -c -d -e -f -h -k -l -m -p -s -t -v -x -y' ;;
+            new-session) opts+=' -A -D -E -F -P -X -c -d -e -f -n -s -t -x -y' ;;
+            new-window) opts+=' -F -P -S -a -b -c -d -e -k -n -t' ;;
+            next-layout) opts+=' -t' ;;
+            next-window) opts+=' -a -t' ;;
+            paste-buffer) opts+=' -S -b -d -p -r -s -t' ;;
+            pipe-pane) opts+=' -I -O -o -t' ;;
+            previous-layout) opts+=' -t' ;;
+            previous-window) opts+=' -a -t' ;;
+            refresh-client) opts+=' -A -B -C -D -L -R -S -U -c -f -l -r -t' ;;
+            rename-session) opts+=' -t' ;;
+            rename-window) opts+=' -t' ;;
+            resize-pane) opts+=' -D -L -M -R -T -U -Z -t -x -y' ;;
+            resize-window) opts+=' -A -D -L -R -U -a -t -x -y' ;;
+            respawn-pane) opts+=' -c -e -k -t' ;;
+            respawn-window) opts+=' -c -e -k -t' ;;
+            rotate-window) opts+=' -D -U -Z -t' ;;
+            run-shell) opts+=' -C -E -b -c -d -t' ;;
+            save-buffer) opts+=' -a -b' ;;
+            select-layout) opts+=' -E -n -o -p -t' ;;
+            select-pane) opts+=' -D -L -M -R -T -U -Z -d -e -l -m -t' ;;
+            select-window) opts+=' -T -l -n -p -t' ;;
+            send-keys) opts+=' -F -H -K -M -N -R -X -c -l -t' ;;
+            send-prefix) opts+=' -t' ;;
+            server-access) opts+=' -a -d -l -r -t -w' ;;
+            set-buffer) opts+=' -a -b -n -t -w' ;;
+            set-environment) opts+=' -F -g -h -r -t -u' ;;
+            set-hook) opts+=' -R -a -g -p -t -u -w' ;;
+            set-option) opts+=' -F -U -a -g -o -p -q -s -t -u -w' ;;
+            set-window-option) opts+=' -F -a -g -o -q -t -u' ;;
+            show-buffer) opts+=' -b' ;;
+            show-environment) opts+=' -g -h -s -t' ;;
+            show-hooks) opts+=' -g -p -t -w' ;;
+            show-messages) opts+=' -J -T -t' ;;
+            show-options) opts+=' -A -H -g -p -q -s -t -v -w' ;;
+            show-prompt-history) opts+=' -T' ;;
+            show-window-options) opts+=' -g -t -v' ;;
+            source-file) opts+=' -F -n -q -t -v' ;;
+            split-window) opts+=' -F -I -P -R -S -Z -b -c -d -e -f -h -k -l -m -p -s -t -v' ;;
+            start-server) opts+=' ' ;;
+            suspend-client) opts+=' -t' ;;
+            swap-pane) opts+=' -D -U -Z -d -s -t' ;;
+            swap-window) opts+=' -d -s -t' ;;
+            switch-client) opts+=' -E -O -T -Z -c -l -n -p -r -t' ;;
+            unbind-key) opts+=' -T -a -n -q' ;;
+            unlink-window) opts+=' -k -t' ;;
+            wait-for) opts+=' -L' ;;
+        esac
+    fi
+    if [[ $cur == -* ]] || { (( cword == 1 )) && [[ true == true ]]; }; then
+        mapfile -t COMPREPLY < <(compgen -W "$opts" -- "$cur")
+    else
+        _filedir
+        if (( cword == 1 )) && [[ -z $cur ]]; then
+            local -a candidates
+            mapfile -t candidates < <(compgen -W "$opts")
+            COMPREPLY+=("${candidates[@]}")
+        fi
+    fi
+}
+complete -o bashdefault -o default -F _parrot_extra_tmux tmux

@@ -1,0 +1,7 @@
+# Completado adicional Impacket. No reemplaza el del paquete.
+if [[ -r /usr/share/bash-completion/completions/impacket-dcomexec ]]; then
+    source /usr/share/bash-completion/completions/impacket-dcomexec
+    return
+fi
+source "$HOME/.config/bash/impacket-completion.bash"
+complete -o bashdefault -o default -F _parrot_impacket_options impacket-dcomexec

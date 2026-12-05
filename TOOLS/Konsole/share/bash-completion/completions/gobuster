@@ -1,0 +1,41 @@
+# Completado adicional. Preferir el del paquete si se instala después.
+if [[ -r /usr/share/bash-completion/completions/gobuster ]]; then
+    source /usr/share/bash-completion/completions/gobuster
+    return
+fi
+_parrot_extra_gobuster() {
+    local cur prev cword opts
+    local -a words
+    COMPREPLY=()
+    _get_comp_words_by_ref -n = cur prev words cword
+    case $prev in
+        -w|--wordlist|-o|--output|--pattern|--client-cert-pem|--client-cert-pem-key|--client-cert-p12|-config|-request|-cc|-ck|-preflight|-postflight|-debug-log|-audit-log) _filedir; return ;;
+    esac
+    if [[ $cur == --wordlist=* || $cur == --output=* ]]; then
+        local prefix=${cur%%=*}=; cur=${cur#*=}; _filedir
+        if [[ $COMP_WORDBREAKS != *"="* ]]; then
+            local i; for i in "${!COMPREPLY[@]}"; do COMPREPLY[i]=$prefix${COMPREPLY[i]}; done
+        fi
+        return
+    fi
+    if (( cword == 1 )); then
+        mapfile -t COMPREPLY < <(compgen -W 'dir vhost dns fuzz tftp s3 gcs help --help --version' -- "$cur")
+        return
+    fi
+    case ${words[1]} in
+        dir) opts='--url -u --cookies -c --username -U --password -P --follow-redirect -r --headers -H --no-canonicalize-headers --nch --method -m --useragent -a --random-agent --rua --proxy --timeout --to --no-tls-validation -k --retry --retry-attempts --ra --client-cert-pem --ccp --client-cert-pem-key --ccpk --client-cert-p12 --ccp12 --client-cert-p12-password --ccp12p --tls-renegotiation --interface --iface --local-ip --wordlist -w --delay -d --threads -t --wordlist-offset --wo --output -o --quiet -q --no-progress --np --no-error --ne --pattern -p --discover-pattern --pd --no-color --nc --debug --status-codes -s --status-codes-blacklist -b --extensions -x --extensions-file -X --expanded -e --no-status -n --hide-length --hl --add-slash -f --discover-backup --db --exclude-length --xl --force --help -h' ;;
+        vhost) opts='--url -u --cookies -c --username -U --password -P --follow-redirect -r --headers -H --no-canonicalize-headers --nch --method -m --useragent -a --random-agent --rua --proxy --timeout --to --no-tls-validation -k --retry --retry-attempts --ra --client-cert-pem --ccp --client-cert-pem-key --ccpk --client-cert-p12 --ccp12 --client-cert-p12-password --ccp12p --tls-renegotiation --interface --iface --local-ip --wordlist -w --delay -d --threads -t --wordlist-offset --wo --output -o --quiet -q --no-progress --np --no-error --ne --pattern -p --discover-pattern --pd --no-color --nc --debug --append-domain --ad --exclude-length --xl --exclude-status --xs --domain --do --force --exclude-hostname-length --xh --help -h' ;;
+        dns) opts='--domain --do --check-cname -c --timeout --to --wildcard --wc --no-fqdn --nf --resolver --protocol --wordlist -w --delay -d --threads -t --wordlist-offset --wo --output -o --quiet -q --no-progress --np --no-error --ne --pattern -p --discover-pattern --pd --no-color --nc --debug --help -h' ;;
+        fuzz) opts='--url -u --cookies -c --username -U --password -P --follow-redirect -r --headers -H --no-canonicalize-headers --nch --method -m --useragent -a --random-agent --rua --proxy --timeout --to --no-tls-validation -k --retry --retry-attempts --ra --client-cert-pem --ccp --client-cert-pem-key --ccpk --client-cert-p12 --ccp12 --client-cert-p12-password --ccp12p --tls-renegotiation --interface --iface --local-ip --wordlist -w --delay -d --threads -t --wordlist-offset --wo --output -o --quiet -q --no-progress --np --no-error --ne --pattern -p --discover-pattern --pd --no-color --nc --debug --exclude-statuscodes -b --exclude-length --xl --body -B --help -h' ;;
+        tftp) opts='--server -s --timeout --to --wordlist -w --delay -d --threads -t --wordlist-offset --wo --output -o --quiet -q --no-progress --np --no-error --ne --pattern -p --discover-pattern --pd --no-color --nc --debug --help -h' ;;
+        s3) opts='--max-files -m --show-files -s --wordlist -w --delay -d --threads -t --wordlist-offset --wo --output -o --quiet -q --no-progress --np --no-error --ne --pattern -p --discover-pattern --pd --no-color --nc --debug --useragent -a --random-agent --rua --proxy --timeout --to --no-tls-validation -k --retry --retry-attempts --ra --client-cert-pem --ccp --client-cert-pem-key --ccpk --client-cert-p12 --ccp12 --client-cert-p12-password --ccp12p --tls-renegotiation --interface --iface --local-ip --help -h' ;;
+        gcs) opts='--max-files -m --show-files -s --wordlist -w --delay -d --threads -t --wordlist-offset --wo --output -o --quiet -q --no-progress --np --no-error --ne --pattern -p --discover-pattern --pd --no-color --nc --debug --useragent -a --random-agent --rua --proxy --timeout --to --no-tls-validation -k --retry --retry-attempts --ra --client-cert-pem --ccp --client-cert-pem-key --ccpk --client-cert-p12 --ccp12 --client-cert-p12-password --ccp12p --tls-renegotiation --interface --iface --local-ip --help -h' ;;
+        *) return ;;
+    esac
+    if [[ $cur == -* ]]; then
+        mapfile -t COMPREPLY < <(compgen -W "$opts" -- "$cur")
+    else
+        _filedir
+    fi
+}
+complete -o bashdefault -o default -F _parrot_extra_gobuster gobuster

@@ -1,0 +1,28 @@
+# Completado adicional. Preferir el del paquete si se instala después.
+if [[ -r /usr/share/bash-completion/completions/ffuf ]]; then
+    source /usr/share/bash-completion/completions/ffuf
+    return
+fi
+_parrot_extra_ffuf() {
+    local cur prev cword opts
+    local -a words
+    COMPREPLY=()
+    _get_comp_words_by_ref -n = cur prev words cword
+    case $prev in
+        -w|--wordlist|-o|--output|--pattern|--client-cert-pem|--client-cert-pem-key|--client-cert-p12|-config|-request|-cc|-ck|-preflight|-postflight|-debug-log|-audit-log) _filedir; return ;;
+    esac
+    if [[ $cur == --wordlist=* || $cur == --output=* ]]; then
+        local prefix=${cur%%=*}=; cur=${cur#*=}; _filedir
+        if [[ $COMP_WORDBREAKS != *"="* ]]; then
+            local i; for i in "${!COMPREPLY[@]}"; do COMPREPLY[i]=$prefix${COMPREPLY[i]}; done
+        fi
+        return
+    fi
+    opts='-H -X -b -cc -ck -d -http2 -ignore-body -postflight -postflight-var -preflight -preflight-error -preflight-mode -preflight-var -r -raw -recursion -recursion-depth -recursion-strategy -replay-proxy -sni -timeout -u -x -V -ac -acc -ach -ack -acs -c -config -json -maxtime -maxtime-job -noninteractive -p -rate -s -sa -scraperfile -scrapers -se -search -sf -t -v -mc -ml -mmode -mr -ms -mt -mw -fc -fl -fmode -fr -fs -ft -fw -D -e -enc -ic -input-cmd -input-num -input-shell -mode -request -request-proto -w -audit-log -debug-log -o -od -of -or'
+    if [[ $cur == -* ]]; then
+        mapfile -t COMPREPLY < <(compgen -W "$opts" -- "$cur")
+    else
+        _filedir
+    fi
+}
+complete -o bashdefault -o default -F _parrot_extra_ffuf ffuf

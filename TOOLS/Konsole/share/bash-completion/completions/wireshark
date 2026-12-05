@@ -1,0 +1,34 @@
+# Completado adicional ampliado. Se conserva el del paquete si aparece.
+if [[ -r /usr/share/bash-completion/completions/wireshark ]]; then
+    source /usr/share/bash-completion/completions/wireshark
+    return
+fi
+_parrot_extra_wireshark() {
+    local cur prev cword opts sub prefix i
+    local -a words
+    COMPREPLY=()
+    _get_comp_words_by_ref -n = cur prev words cword
+    case $prev in
+        --wordlist|--wordlists|--output|--output-file|--file|--input-file|--config|--config-file|--certificate|--cert|--key|--script|--scripts|--log-file|--logfile|-iL|-oN|-oA|-oX|--request-file|--restore-file-path|--potfile-path|--session-file) _filedir; return ;;
+    esac
+    case $cur in
+        --wordlist=*|--output=*|--output-file=*|--file=*|--input-file=*|--config=*|--config-file=*)
+            prefix=${cur%%=*}=; cur=${cur#*=}; _filedir
+            if [[ $COMP_WORDBREAKS != *"="* ]]; then
+                for i in "${!COMPREPLY[@]}"; do COMPREPLY[i]=$prefix${COMPREPLY[i]}; done
+            fi
+            return ;;
+    esac
+    opts='-i --interface -f -s --snapshot-length -p --no-promiscuous-mode -I --monitor-mode -B --buffer-size -y --linktype --time-stamp-type -D --list-interfaces -L --list-data-link-types --list-time-stamp-types -k -S -l --update-interval -c -a --autostop -b --ring-buffer -r --read-file -R --read-filter -n -N -d --enable-protocol --disable-protocol --only-protocols --disable-all-protocols --enable-heuristic --disable-heuristic -C -H -Y --display-filter -g -J -j -t -u -X -z -w -F --capture-comment --temp-dir --log-level --log-fatal --log-domains --log-fatal-domains --log-debug --log-noisy --log-file -h --help -v --version -P -o -K --display --fullscreen'
+    if [[ $cur == -* ]] || { (( cword == 1 )) && [[ false == true ]]; }; then
+        mapfile -t COMPREPLY < <(compgen -W "$opts" -- "$cur")
+    else
+        _filedir
+        if (( cword == 1 )) && [[ -z $cur ]]; then
+            local -a candidates
+            mapfile -t candidates < <(compgen -W "$opts")
+            COMPREPLY+=("${candidates[@]}")
+        fi
+    fi
+}
+complete -o bashdefault -o default -F _parrot_extra_wireshark wireshark

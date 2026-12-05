@@ -1,0 +1,34 @@
+# Completado adicional ampliado. Se conserva el del paquete si aparece.
+if [[ -r /usr/share/bash-completion/completions/fzf ]]; then
+    source /usr/share/bash-completion/completions/fzf
+    return
+fi
+_parrot_extra_fzf() {
+    local cur prev cword opts sub prefix i
+    local -a words
+    COMPREPLY=()
+    _get_comp_words_by_ref -n = cur prev words cword
+    case $prev in
+        --wordlist|--wordlists|--output|--output-file|--file|--input-file|--config|--config-file|--certificate|--cert|--key|--script|--scripts|--log-file|--logfile|-iL|-oN|-oA|-oX|--request-file|--restore-file-path|--potfile-path|--session-file) _filedir; return ;;
+    esac
+    case $cur in
+        --wordlist=*|--output=*|--output-file=*|--file=*|--input-file=*|--config=*|--config-file=*)
+            prefix=${cur%%=*}=; cur=${cur#*=}; _filedir
+            if [[ $COMP_WORDBREAKS != *"="* ]]; then
+                for i in "${!COMPREPLY[@]}"; do COMPREPLY[i]=$prefix${COMPREPLY[i]}; done
+            fi
+            return ;;
+    esac
+    opts='-e --exact -i --ignore-case --smart-case --scheme -n --nth --with-nth --accept-nth -d --delimiter --literal --tail --disabled --tiebreak --read0 --print0 --ansi --sync --style --color --no-color --no-bold --height --min-height --tmux --layout --margin --padding --border --border-label --border-label-pos -m --multi --highlight-line --cycle --wrap --wrap-sign --no-multi-line --track --tac --gap --gap-line --keep-right --scroll-off --no-hscroll --hscroll-off --jump-labels --pointer --marker --marker-multi-line --ellipsis --tabstop --scrollbar --no-scrollbar --list-border --list-label --list-label-pos --no-input --prompt --info --info-command --separator --no-separator --filepath-word --input-border --input-label --input-label-pos --preview --preview-window --preview-border --preview-label --preview-label-pos --header --header-lines --header-first --header-border --header-lines-border --header-label --header-label-pos -q --query -1 --select-1 -0 --exit-0 -f --filter --print-query --expect --bind --with-shell --listen --walker --walker-root --walker-skip --history --history-size --bash --zsh --fish --version --help --man'
+    if [[ $cur == -* ]] || { (( cword == 1 )) && [[ false == true ]]; }; then
+        mapfile -t COMPREPLY < <(compgen -W "$opts" -- "$cur")
+    else
+        _filedir
+        if (( cword == 1 )) && [[ -z $cur ]]; then
+            local -a candidates
+            mapfile -t candidates < <(compgen -W "$opts")
+            COMPREPLY+=("${candidates[@]}")
+        fi
+    fi
+}
+complete -o bashdefault -o default -F _parrot_extra_fzf fzf

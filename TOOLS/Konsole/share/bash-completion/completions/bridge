@@ -1,0 +1,58 @@
+# Completado adicional ampliado. Se conserva el del paquete si aparece.
+if [[ -r /usr/share/bash-completion/completions/bridge ]]; then
+    source /usr/share/bash-completion/completions/bridge
+    return
+fi
+_parrot_extra_bridge() {
+    local cur prev cword opts sub prefix i
+    local -a words
+    COMPREPLY=()
+    _get_comp_words_by_ref -n = cur prev words cword
+    case $prev in
+        --wordlist|--wordlists|--output|--output-file|--file|--input-file|--config|--config-file|--certificate|--cert|--key|--script|--scripts|--log-file|--logfile|-iL|-oN|-oA|-oX|--request-file|--restore-file-path|--potfile-path|--session-file) _filedir; return ;;
+    esac
+    case $cur in
+        --wordlist=*|--output=*|--output-file=*|--file=*|--input-file=*|--config=*|--config-file=*)
+            prefix=${cur%%=*}=; cur=${cur#*=}; _filedir
+            if [[ $COMP_WORDBREAKS != *"="* ]]; then
+                for i in "${!COMPREPLY[@]}"; do COMPREPLY[i]=$prefix${COMPREPLY[i]}; done
+            fi
+            return ;;
+    esac
+    if (( cword == 2 )) && [[ $cur != -* ]]; then
+        case ${words[1]} in
+            vlan) opts='add del set show tunnelshow global' ;;
+            link) opts='set show' ;;
+            fdb) opts='add append del replace show get flush' ;;
+            mdb) opts='add del replace show get flush' ;;
+            *) opts="" ;;
+        esac
+        if [[ -n $opts ]]; then
+            mapfile -t COMPREPLY < <(compgen -W "$opts" -- "$cur")
+            return
+        fi
+    fi
+    opts='-o -t -n -com -c -p -j'
+    if (( cword == 1 )); then
+        opts+=' fdb link mdb monitor vlan'
+    else
+        case ${words[1]} in
+            fdb) opts+=' ' ;;
+            link) opts+=' ' ;;
+            mdb) opts+=' ' ;;
+            monitor) opts+=' ' ;;
+            vlan) opts+=' ' ;;
+        esac
+    fi
+    if [[ $cur == -* ]] || { (( cword == 1 )) && [[ true == true ]]; }; then
+        mapfile -t COMPREPLY < <(compgen -W "$opts" -- "$cur")
+    else
+        _filedir
+        if (( cword == 1 )) && [[ -z $cur ]]; then
+            local -a candidates
+            mapfile -t candidates < <(compgen -W "$opts")
+            COMPREPLY+=("${candidates[@]}")
+        fi
+    fi
+}
+complete -o bashdefault -o default -F _parrot_extra_bridge bridge

@@ -1,0 +1,34 @@
+# Completado adicional ampliado. Se conserva el del paquete si aparece.
+if [[ -r /usr/share/bash-completion/completions/fping ]]; then
+    source /usr/share/bash-completion/completions/fping
+    return
+fi
+_parrot_extra_fping() {
+    local cur prev cword opts sub prefix i
+    local -a words
+    COMPREPLY=()
+    _get_comp_words_by_ref -n = cur prev words cword
+    case $prev in
+        --wordlist|--wordlists|--output|--output-file|--file|--input-file|--config|--config-file|--certificate|--cert|--key|--script|--scripts|--log-file|--logfile|-iL|-oN|-oA|-oX|--request-file|--restore-file-path|--potfile-path|--session-file) _filedir; return ;;
+    esac
+    case $cur in
+        --wordlist=*|--output=*|--output-file=*|--file=*|--input-file=*|--config=*|--config-file=*)
+            prefix=${cur%%=*}=; cur=${cur#*=}; _filedir
+            if [[ $COMP_WORDBREAKS != *"="* ]]; then
+                for i in "${!COMPREPLY[@]}"; do COMPREPLY[i]=$prefix${COMPREPLY[i]}; done
+            fi
+            return ;;
+    esac
+    opts='-4 --ipv4 -6 --ipv6 -b --size -B --backoff -c --count -f --file -g --generate -H --ttl -I --iface -l --loop -m --all -M --dontfrag -O --tos -p --period -r --retry -R --random -S --src -t --timeout -a --alive -A --addr -C --vcount -d --rdns -D --timestamp -e --elapsed -i --interval -n --name -N --netdata -o --outage -q --quiet -Q --squiet -s --stats -u --unreach -v --version -x --reachable'
+    if [[ $cur == -* ]] || { (( cword == 1 )) && [[ false == true ]]; }; then
+        mapfile -t COMPREPLY < <(compgen -W "$opts" -- "$cur")
+    else
+        _filedir
+        if (( cword == 1 )) && [[ -z $cur ]]; then
+            local -a candidates
+            mapfile -t candidates < <(compgen -W "$opts")
+            COMPREPLY+=("${candidates[@]}")
+        fi
+    fi
+}
+complete -o bashdefault -o default -F _parrot_extra_fping fping

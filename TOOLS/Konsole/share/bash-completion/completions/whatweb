@@ -1,0 +1,34 @@
+# Completado adicional ampliado. Se conserva el del paquete si aparece.
+if [[ -r /usr/share/bash-completion/completions/whatweb ]]; then
+    source /usr/share/bash-completion/completions/whatweb
+    return
+fi
+_parrot_extra_whatweb() {
+    local cur prev cword opts sub prefix i
+    local -a words
+    COMPREPLY=()
+    _get_comp_words_by_ref -n = cur prev words cword
+    case $prev in
+        --wordlist|--wordlists|--output|--output-file|--file|--input-file|--config|--config-file|--certificate|--cert|--key|--script|--scripts|--log-file|--logfile|-iL|-oN|-oA|-oX|--request-file|--restore-file-path|--potfile-path|--session-file) _filedir; return ;;
+    esac
+    case $cur in
+        --wordlist=*|--output=*|--output-file=*|--file=*|--input-file=*|--config=*|--config-file=*)
+            prefix=${cur%%=*}=; cur=${cur#*=}; _filedir
+            if [[ $COMP_WORDBREAKS != *"="* ]]; then
+                for i in "${!COMPREPLY[@]}"; do COMPREPLY[i]=$prefix${COMPREPLY[i]}; done
+            fi
+            return ;;
+    esac
+    opts='--input-file -i --url-prefix --url-suffix --url-pattern --aggression -a --user-agent -U --header -H --follow-redirect --max-redirects --user -u --cookie -c --cookie-jar --proxy --proxy-user --list-plugins -l --info-plugins -I --search-plugins --plugins -p --grep -g --custom-plugin --dorks --verbose -v --colour --color --quiet -q --no-errors --log-brief --log-verbose --log-errors --log-xml --log-json --log-sql --log-sql-create --log-json-verbose --log-magictree --log-object --log-mongo-database --log-mongo-collection --log-mongo-host --log-mongo-username --log-mongo-password --log-elastic-index --log-elastic-host --max-threads -t --open-timeout --read-timeout --wait --short-help --help -h --debug --version'
+    if [[ $cur == -* ]] || { (( cword == 1 )) && [[ false == true ]]; }; then
+        mapfile -t COMPREPLY < <(compgen -W "$opts" -- "$cur")
+    else
+        _filedir
+        if (( cword == 1 )) && [[ -z $cur ]]; then
+            local -a candidates
+            mapfile -t candidates < <(compgen -W "$opts")
+            COMPREPLY+=("${candidates[@]}")
+        fi
+    fi
+}
+complete -o bashdefault -o default -F _parrot_extra_whatweb whatweb

@@ -1,0 +1,56 @@
+# Completado adicional ampliado. Se conserva el del paquete si aparece.
+if [[ -r /usr/share/bash-completion/completions/bundle ]]; then
+    source /usr/share/bash-completion/completions/bundle
+    return
+fi
+_parrot_extra_bundle() {
+    local cur prev cword opts sub prefix i
+    local -a words
+    COMPREPLY=()
+    _get_comp_words_by_ref -n = cur prev words cword
+    case $prev in
+        --wordlist|--wordlists|--output|--output-file|--file|--input-file|--config|--config-file|--certificate|--cert|--key|--script|--scripts|--log-file|--logfile|-iL|-oN|-oA|-oX|--request-file|--restore-file-path|--potfile-path|--session-file) _filedir; return ;;
+    esac
+    case $cur in
+        --wordlist=*|--output=*|--output-file=*|--file=*|--input-file=*|--config=*|--config-file=*)
+            prefix=${cur%%=*}=; cur=${cur#*=}; _filedir
+            if [[ $COMP_WORDBREAKS != *"="* ]]; then
+                for i in "${!COMPREPLY[@]}"; do COMPREPLY[i]=$prefix${COMPREPLY[i]}; done
+            fi
+            return ;;
+    esac
+    opts='--no-color --retry -r --verbose -V'
+    if (( cword == 1 )); then
+        opts+=' install update check exec config add remove init list info show outdated lock clean cache help'
+    else
+        case ${words[1]} in
+            install) opts+=' --system --binstubs --clean --deployment --redownload --force --frozen --full-index --gemfile --jobs -j --local --prefer-local --no-cache --no-prune --path --quiet --retry --shebang --standalone --trust-policy --target-rbconfig --with --without' ;;
+            update) opts+=' --all --group -g --source --local --ruby --bundler --full-index --gemfile --jobs -j --retry --quiet --redownload --force --patch --minor --major --pre --strict --conservative' ;;
+            check) opts+=' --dry-run --gemfile --path' ;;
+            exec) opts+=' --keep-file-descriptors --gemfile' ;;
+            config) opts+=' ' ;;
+            add) opts+=' --version -v --group -g --source -s --require -r --path --git --github --branch --ref --glob --quiet --skip-install --optimistic --strict' ;;
+            remove) opts+=' --install' ;;
+            init) opts+=' --gemspec --gemfile' ;;
+            list) opts+=' --name-only --paths --without-group --only-group' ;;
+            info) opts+=' --path --version' ;;
+            show) opts+=' --paths --outdated' ;;
+            outdated) opts+=' --parseable --local --pre --source --filter-strict --strict --update-strict --porcelain --group --groups --minor --major --patch --filter-major --filter-minor --filter-patch --only-explicit' ;;
+            lock) opts+=' --update --bundler --local --print --lockfile --full-index --gemfile --add-checksums --add-platform --remove-platform --normalize-platforms --patch --minor --major --pre --strict --conservative' ;;
+            clean) opts+=' --dry-run --force' ;;
+            cache) opts+=' --all --all-platforms --cache-path --gemfile --no-install --no-prune --path --quiet --frozen' ;;
+            help) opts+=' ' ;;
+        esac
+    fi
+    if [[ $cur == -* ]] || { (( cword == 1 )) && [[ true == true ]]; }; then
+        mapfile -t COMPREPLY < <(compgen -W "$opts" -- "$cur")
+    else
+        _filedir
+        if (( cword == 1 )) && [[ -z $cur ]]; then
+            local -a candidates
+            mapfile -t candidates < <(compgen -W "$opts")
+            COMPREPLY+=("${candidates[@]}")
+        fi
+    fi
+}
+complete -o bashdefault -o default -F _parrot_extra_bundle bundle

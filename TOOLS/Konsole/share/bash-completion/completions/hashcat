@@ -1,0 +1,34 @@
+# Completado adicional ampliado. Se conserva el del paquete si aparece.
+if [[ -r /usr/share/bash-completion/completions/hashcat ]]; then
+    source /usr/share/bash-completion/completions/hashcat
+    return
+fi
+_parrot_extra_hashcat() {
+    local cur prev cword opts sub prefix i
+    local -a words
+    COMPREPLY=()
+    _get_comp_words_by_ref -n = cur prev words cword
+    case $prev in
+        --wordlist|--wordlists|--output|--output-file|--file|--input-file|--config|--config-file|--certificate|--cert|--key|--script|--scripts|--log-file|--logfile|-iL|-oN|-oA|-oX|--request-file|--restore-file-path|--potfile-path|--session-file) _filedir; return ;;
+    esac
+    case $cur in
+        --wordlist=*|--output=*|--output-file=*|--file=*|--input-file=*|--config=*|--config-file=*)
+            prefix=${cur%%=*}=; cur=${cur#*=}; _filedir
+            if [[ $COMP_WORDBREAKS != *"="* ]]; then
+                for i in "${!COMPREPLY[@]}"; do COMPREPLY[i]=$prefix${COMPREPLY[i]}; done
+            fi
+            return ;;
+    esac
+    opts='-m --hash-type -a --attack-mode -V --version -h --help --quiet --hex-charset --hex-salt --hex-wordlist --force --deprecated-check-disable --status --status-json --status-timer --stdin-timeout-abort --machine-readable --keep-guessing --self-test-disable --loopback --markov-hcstat2 --markov-disable --markov-classic --markov-inverse -t --markov-threshold --runtime --session --restore --restore-disable --restore-file-path -o --outfile --outfile-format --outfile-autohex-disable --outfile-check-timer --wordlist-autohex-disable -p --separator --stdout --show --left --username --remove --remove-timer --potfile-disable --potfile-path --encoding-from --encoding-to --debug-mode --debug-file --induction-dir --outfile-check-dir --logfile-disable --hccapx-message-pair --nonce-error-corrections --keyboard-layout-mapping --truecrypt-keyfiles --veracrypt-keyfiles --veracrypt-pim-start --veracrypt-pim-stop -b --benchmark --benchmark-all --speed-only --progress-only -c --segment-size --bitmap-min --bitmap-max --cpu-affinity --hook-threads --hash-info --example-hashes --backend-ignore-cuda --backend-ignore-hip --backend-ignore-metal --backend-ignore-opencl -I --backend-info -d --backend-devices -D --opencl-device-types -O --optimized-kernel-enable -M --multiply-accel-disable -w --workload-profile -n --kernel-accel -u --kernel-loops -T --kernel-threads --backend-vector-width --spin-damp --hwmon-disable --hwmon-temp-abort --scrypt-tmto -s --skip -l --limit --keyspace -j --rule-left -k --rule-right -r --rules-file -g --generate-rules --generate-rules-func-min --generate-rules-func-max --generate-rules-func-sel --generate-rules-seed -1 --custom-charset1 -2 --custom-charset2 -3 --custom-charset3 -4 --custom-charset4 --identify -i --increment --increment-min --increment-max -S --slow-candidates --brain-server --brain-server-timer -z --brain-client --brain-client-features --brain-host --brain-port --brain-password --brain-session --brain-session-whitelist'
+    if [[ $cur == -* ]] || { (( cword == 1 )) && [[ false == true ]]; }; then
+        mapfile -t COMPREPLY < <(compgen -W "$opts" -- "$cur")
+    else
+        _filedir
+        if (( cword == 1 )) && [[ -z $cur ]]; then
+            local -a candidates
+            mapfile -t candidates < <(compgen -W "$opts")
+            COMPREPLY+=("${candidates[@]}")
+        fi
+    fi
+}
+complete -o bashdefault -o default -F _parrot_extra_hashcat hashcat

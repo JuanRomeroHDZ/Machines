@@ -1,0 +1,8 @@
+$include /etc/inputrc
+
+# Bash/Readline: case-insensitive, useful path completion for HTB work
+set completion-ignore-case on
+set mark-directories on
+set show-all-if-ambiguous on
+set completion-query-items 50
+set colored-stats on

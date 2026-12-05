@@ -1,0 +1,34 @@
+# Completado adicional ampliado. Se conserva el del paquete si aparece.
+if [[ -r /usr/share/bash-completion/completions/dirsearch ]]; then
+    source /usr/share/bash-completion/completions/dirsearch
+    return
+fi
+_parrot_extra_dirsearch() {
+    local cur prev cword opts sub prefix i
+    local -a words
+    COMPREPLY=()
+    _get_comp_words_by_ref -n = cur prev words cword
+    case $prev in
+        --wordlist|--wordlists|--output|--output-file|--file|--input-file|--config|--config-file|--certificate|--cert|--key|--script|--scripts|--log-file|--logfile|-iL|-oN|-oA|-oX|--request-file|--restore-file-path|--potfile-path|--session-file) _filedir; return ;;
+    esac
+    case $cur in
+        --wordlist=*|--output=*|--output-file=*|--file=*|--input-file=*|--config=*|--config-file=*)
+            prefix=${cur%%=*}=; cur=${cur#*=}; _filedir
+            if [[ $COMP_WORDBREAKS != *"="* ]]; then
+                for i in "${!COMPREPLY[@]}"; do COMPREPLY[i]=$prefix${COMPREPLY[i]}; done
+            fi
+            return ;;
+    esac
+    opts='--version -h --help -u --url -l --url-file --stdin --cidr --raw -s --session --config -w --wordlists -e --extensions -f --force-extensions -O --overwrite-extensions --exclude-extensions --remove-extensions --prefixes --suffixes -U --uppercase -L --lowercase -C --capital -t --threads -r --recursive --deep-recursive --force-recursive -R --max-recursion-depth --recursion-status --subdirs --exclude-subdirs -i --include-status -x --exclude-status --exclude-sizes --exclude-text --exclude-regex --exclude-redirect --exclude-response --skip-on-status --min-response-size --max-response-size --max-time --exit-on-error -m --http-method -d --data --data-file -H --header --header-file -F --follow-redirects --random-agent --auth --auth-type --cert-file --key-file --user-agent --cookie --timeout --delay --proxy --proxy-file --proxy-auth --replay-proxy --tor --scheme --max-rate --retries --ip --crawl --full-url --redirects-history --no-color -q --quiet-mode -o --output --format --log'
+    if [[ $cur == -* ]] || { (( cword == 1 )) && [[ false == true ]]; }; then
+        mapfile -t COMPREPLY < <(compgen -W "$opts" -- "$cur")
+    else
+        _filedir
+        if (( cword == 1 )) && [[ -z $cur ]]; then
+            local -a candidates
+            mapfile -t candidates < <(compgen -W "$opts")
+            COMPREPLY+=("${candidates[@]}")
+        fi
+    fi
+}
+complete -o bashdefault -o default -F _parrot_extra_dirsearch dirsearch

@@ -1,0 +1,69 @@
+# Completado adicional ampliado. Se conserva el del paquete si aparece.
+if [[ -r /usr/share/bash-completion/completions/go ]]; then
+    source /usr/share/bash-completion/completions/go
+    return
+fi
+_parrot_extra_go() {
+    local cur prev cword opts sub prefix i
+    local -a words
+    COMPREPLY=()
+    _get_comp_words_by_ref -n = cur prev words cword
+    case $prev in
+        --wordlist|--wordlists|--output|--output-file|--file|--input-file|--config|--config-file|--certificate|--cert|--key|--script|--scripts|--log-file|--logfile|-iL|-oN|-oA|-oX|--request-file|--restore-file-path|--potfile-path|--session-file) _filedir; return ;;
+    esac
+    case $cur in
+        --wordlist=*|--output=*|--output-file=*|--file=*|--input-file=*|--config=*|--config-file=*)
+            prefix=${cur%%=*}=; cur=${cur#*=}; _filedir
+            if [[ $COMP_WORDBREAKS != *"="* ]]; then
+                for i in "${!COMPREPLY[@]}"; do COMPREPLY[i]=$prefix${COMPREPLY[i]}; done
+            fi
+            return ;;
+    esac
+    if (( cword == 2 )) && [[ $cur != -* ]]; then
+        case ${words[1]} in
+            mod) opts='download edit graph init tidy vendor verify why' ;;
+            work) opts='edit init sync use vendor' ;;
+            *) opts="" ;;
+        esac
+        if [[ -n $opts ]]; then
+            mapfile -t COMPREPLY < <(compgen -W "$opts" -- "$cur")
+            return
+        fi
+    fi
+    opts=''
+    if (( cword == 1 )); then
+        opts+=' build clean doc env fix fmt generate get install list mod run telemetry test tool version vet work'
+    else
+        case ${words[1]} in
+            build) opts+=' -C -a -n -p -race -msan -asan -cover -covermode -coverpkg -v -work -x -asmflags -buildmode -buildvcs -compiler -gccgoflags -gcflags -installsuffix -json -ldflags -linkshared -mod -modcacherw -modfile -overlay -pgo -pkgdir -tags -trimpath -toolexec' ;;
+            clean) opts+=' ' ;;
+            doc) opts+=' -all -c -cmd -ex -http -short -src -u' ;;
+            env) opts+=' ' ;;
+            fix) opts+=' -diff -vettool' ;;
+            fmt) opts+=' ' ;;
+            generate) opts+=' -run -skip' ;;
+            get) opts+=' ' ;;
+            install) opts+=' ' ;;
+            list) opts+=' ' ;;
+            mod) opts+=' ' ;;
+            run) opts+=' ' ;;
+            telemetry) opts+=' ' ;;
+            test) opts+=' -coverprofile -cpu -failfast -fullpath -list -outputdir -parallel -run -short -skip -timeout -args -c -exec -json -o' ;;
+            tool) opts+=' ' ;;
+            version) opts+=' ' ;;
+            vet) opts+=' -c -json -fix -diff' ;;
+            work) opts+=' ' ;;
+        esac
+    fi
+    if [[ $cur == -* ]] || { (( cword == 1 )) && [[ true == true ]]; }; then
+        mapfile -t COMPREPLY < <(compgen -W "$opts" -- "$cur")
+    else
+        _filedir
+        if (( cword == 1 )) && [[ -z $cur ]]; then
+            local -a candidates
+            mapfile -t candidates < <(compgen -W "$opts")
+            COMPREPLY+=("${candidates[@]}")
+        fi
+    fi
+}
+complete -o bashdefault -o default -F _parrot_extra_go go

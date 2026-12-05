@@ -1,0 +1,42 @@
+# Completado adicional ampliado. Se conserva el del paquete si aparece.
+if [[ -r /usr/share/bash-completion/completions/chisel ]]; then
+    source /usr/share/bash-completion/completions/chisel
+    return
+fi
+_parrot_extra_chisel() {
+    local cur prev cword opts sub prefix i
+    local -a words
+    COMPREPLY=()
+    _get_comp_words_by_ref -n = cur prev words cword
+    case $prev in
+        --wordlist|--wordlists|--output|--output-file|--file|--input-file|--config|--config-file|--certificate|--cert|--key|--script|--scripts|--log-file|--logfile|-iL|-oN|-oA|-oX|--request-file|--restore-file-path|--potfile-path|--session-file) _filedir; return ;;
+    esac
+    case $cur in
+        --wordlist=*|--output=*|--output-file=*|--file=*|--input-file=*|--config=*|--config-file=*)
+            prefix=${cur%%=*}=; cur=${cur#*=}; _filedir
+            if [[ $COMP_WORDBREAKS != *"="* ]]; then
+                for i in "${!COMPREPLY[@]}"; do COMPREPLY[i]=$prefix${COMPREPLY[i]}; done
+            fi
+            return ;;
+    esac
+    opts=''
+    if (( cword == 1 )); then
+        opts+=' client server'
+    else
+        case ${words[1]} in
+            client) opts+=' --fingerprint --auth --keepalive --max-retry-count --max-retry-interval --proxy --header --hostname --sni --tls-ca --tls-skip-verify --tls-key --tls-cert --pid -v --help' ;;
+            server) opts+=' --host --port -p --key --keygen --keyfile --authfile --auth --keepalive --backend --socks5 --reverse --tls-key --tls-cert --tls-domain --tls-ca --pid -v --help' ;;
+        esac
+    fi
+    if [[ $cur == -* ]] || { (( cword == 1 )) && [[ true == true ]]; }; then
+        mapfile -t COMPREPLY < <(compgen -W "$opts" -- "$cur")
+    else
+        _filedir
+        if (( cword == 1 )) && [[ -z $cur ]]; then
+            local -a candidates
+            mapfile -t candidates < <(compgen -W "$opts")
+            COMPREPLY+=("${candidates[@]}")
+        fi
+    fi
+}
+complete -o bashdefault -o default -F _parrot_extra_chisel chisel

@@ -1,0 +1,57 @@
+# Completado adicional ampliado. Se conserva el del paquete si aparece.
+if [[ -r /usr/share/bash-completion/completions/net ]]; then
+    source /usr/share/bash-completion/completions/net
+    return
+fi
+_parrot_extra_net() {
+    local cur prev cword opts sub prefix i
+    local -a words
+    COMPREPLY=()
+    _get_comp_words_by_ref -n = cur prev words cword
+    case $prev in
+        --wordlist|--wordlists|--output|--output-file|--file|--input-file|--config|--config-file|--certificate|--cert|--key|--script|--scripts|--log-file|--logfile|-iL|-oN|-oA|-oX|--request-file|--restore-file-path|--potfile-path|--session-file) _filedir; return ;;
+    esac
+    case $cur in
+        --wordlist=*|--output=*|--output-file=*|--file=*|--input-file=*|--config=*|--config-file=*)
+            prefix=${cur%%=*}=; cur=${cur#*=}; _filedir
+            if [[ $COMP_WORDBREAKS != *"="* ]]; then
+                for i in "${!COMPREPLY[@]}"; do COMPREPLY[i]=$prefix${COMPREPLY[i]}; done
+            fi
+            return ;;
+    esac
+    opts='-S --server -I --ipaddress -w --target-workgroup -p --port --myname --long -d --debuglevel --debug-stdout --configfile --option -l --log-basename --leak-report --leak-report-full -V --version -R --name-resolve -O --socket-options -m --max-protocol -n --netbiosname --netbios-scope -W --workgroup --realm -U --user -N --no-pass --password --pw-nt-hash -A --authentication-file -P --machine-pass --simple-bind-dn --use-kerberos --use-krb5-ccache --use-winbind-ccache --client-protection'
+    if (( cword == 1 )); then
+        opts+=' ads rap rpc cache conf dom group help groupmap lookup idmap registry sam time share usershare user'
+    else
+        case ${words[1]} in
+            ads) opts+=' ' ;;
+            rap) opts+=' ' ;;
+            rpc) opts+=' ' ;;
+            cache) opts+=' ' ;;
+            conf) opts+=' ' ;;
+            dom) opts+=' ' ;;
+            group) opts+=' -S --server -I --ipaddress -w --target-workgroup -p --port --myname --long -d --debuglevel --debug-stdout --configfile --option -l --log-basename --leak-report --leak-report-full -V --version -R --name-resolve -O --socket-options -m --max-protocol -n --netbiosname --netbios-scope -W --workgroup --realm -U --user -N --no-pass --password --pw-nt-hash -A --authentication-file -P --machine-pass --simple-bind-dn --use-kerberos --use-krb5-ccache --use-winbind-ccache --client-protection -C --comment -c --container -L --localgroup' ;;
+            help) opts+=' -S --server -I --ipaddress -w --target-workgroup -p --port --myname --long -d --debuglevel --debug-stdout --configfile --option -l --log-basename --leak-report --leak-report-full -V --version -R --name-resolve -O --socket-options -m --max-protocol -n --netbiosname --netbios-scope -W --workgroup --realm -U --user -N --no-pass --password --pw-nt-hash -A --authentication-file -P --machine-pass --simple-bind-dn --use-kerberos --use-krb5-ccache --use-winbind-ccache --client-protection' ;;
+            groupmap) opts+=' ' ;;
+            lookup) opts+=' ' ;;
+            idmap) opts+=' ' ;;
+            registry) opts+=' ' ;;
+            sam) opts+=' ' ;;
+            time) opts+=' ' ;;
+            share) opts+=' ' ;;
+            usershare) opts+=' ' ;;
+            user) opts+=' -S --server -I --ipaddress -w --target-workgroup -p --port --myname --long -d --debuglevel --debug-stdout --configfile --option -l --log-basename --leak-report --leak-report-full -V --version -R --name-resolve -O --socket-options -m --max-protocol -n --netbiosname --netbios-scope -W --workgroup --realm -U --user -N --no-pass --password --pw-nt-hash -A --authentication-file -P --machine-pass --simple-bind-dn --use-kerberos --use-krb5-ccache --use-winbind-ccache --client-protection -C --comment -c --container' ;;
+        esac
+    fi
+    if [[ $cur == -* ]] || { (( cword == 1 )) && [[ true == true ]]; }; then
+        mapfile -t COMPREPLY < <(compgen -W "$opts" -- "$cur")
+    else
+        _filedir
+        if (( cword == 1 )) && [[ -z $cur ]]; then
+            local -a candidates
+            mapfile -t candidates < <(compgen -W "$opts")
+            COMPREPLY+=("${candidates[@]}")
+        fi
+    fi
+}
+complete -o bashdefault -o default -F _parrot_extra_net net

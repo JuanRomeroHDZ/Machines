@@ -1,0 +1,56 @@
+# Completado adicional ampliado. Se conserva el del paquete si aparece.
+if [[ -r /usr/share/bash-completion/completions/gem ]]; then
+    source /usr/share/bash-completion/completions/gem
+    return
+fi
+_parrot_extra_gem() {
+    local cur prev cword opts sub prefix i
+    local -a words
+    COMPREPLY=()
+    _get_comp_words_by_ref -n = cur prev words cword
+    case $prev in
+        --wordlist|--wordlists|--output|--output-file|--file|--input-file|--config|--config-file|--certificate|--cert|--key|--script|--scripts|--log-file|--logfile|-iL|-oN|-oA|-oX|--request-file|--restore-file-path|--potfile-path|--session-file) _filedir; return ;;
+    esac
+    case $cur in
+        --wordlist=*|--output=*|--output-file=*|--file=*|--input-file=*|--config=*|--config-file=*)
+            prefix=${cur%%=*}=; cur=${cur#*=}; _filedir
+            if [[ $COMP_WORDBREAKS != *"="* ]]; then
+                for i in "${!COMPREPLY[@]}"; do COMPREPLY[i]=$prefix${COMPREPLY[i]}; done
+            fi
+            return ;;
+    esac
+    opts=-C
+    if (( cword == 1 )); then
+        opts+=' uninstall install update list search environment info sources build fetch cleanup push check contents help dependency'
+    else
+        case ${words[1]} in
+            uninstall) opts+=' -a -I -D -x -i --install-dir -n --bindir -v --version --platform --vendor -h --help -V -q --quiet --silent --config-file --backtrace --debug --norc --ignore-dependencies --no-force --user-install' ;;
+            install) opts+=' --platform -v --version -u -i --install-dir -n --bindir --document --build-root --vendor -N --no-document -E -f -w -P --trust-policy --ignore-dependencies --development --development-all --conservative -g --file --without --default --explain --target-rbconfig -l --local -r --remote -b --both -B --bulk-threshold --clear-sources -s --source -p -h --help -V -q --quiet --silent --config-file --backtrace --debug --norc --no-force --lock' ;;
+            update) opts+=' --system --platform -u -i --install-dir -n --bindir --document --build-root --vendor -N --no-document -E -f -w -P --trust-policy --ignore-dependencies --development --development-all --conservative -g --file --without --default --explain --target-rbconfig -l --local -r --remote -b --both -B --bulk-threshold --clear-sources -s --source -p -h --help -V -q --quiet --silent --config-file --backtrace --debug --norc --no-force' ;;
+            list) opts+=' -i -I -v --version -d -a --all -e --exact -u -l --local -r --remote -b --both -B --bulk-threshold --clear-sources -s --source -p -h --help -V -q --quiet --silent --config-file --backtrace --debug --norc --no-details' ;;
+            search) opts+=' -i -I -v --version -d -a --all -e --exact -u -l --local -r --remote -b --both -B --bulk-threshold --clear-sources -s --source -p -h --help -V -q --quiet --silent --config-file --backtrace --debug --norc --no-details' ;;
+            environment) opts+=' -h --help -V -q --quiet --silent --config-file --backtrace --debug --norc' ;;
+            info) opts+=' -i -I -v --version -a --all -e --exact -u -l --local -r --remote -b --both -B --bulk-threshold --clear-sources -s --source -p -h --help -V -q --quiet --silent --config-file --backtrace --debug --norc' ;;
+            sources) opts+=' -a --add -l --list -r --remove -c --clear-all -u --update -f -p -h --help -V -q --quiet --silent --config-file --backtrace --debug --norc' ;;
+            build) opts+=' --platform --force --strict -o --output -C -h --help -V -q --quiet --silent --config-file --backtrace --debug --norc' ;;
+            fetch) opts+=' -v --version --platform -B --bulk-threshold -p -s --source --clear-sources -h --help -V -q --quiet --silent --config-file --backtrace --debug --norc' ;;
+            cleanup) opts+=' -n -d --dry-run -D --dryrun -h --help -V -q --quiet --silent --config-file --backtrace --debug --norc --no-dry-run' ;;
+            push) opts+=' -k --key --otp --host --attestation -p -h --help -V -q --quiet --silent --config-file --backtrace --debug --norc' ;;
+            check) opts+=' -a -v --version -h --help -V -q --quiet --silent --config-file --backtrace --debug --norc --gems --alien' ;;
+            contents) opts+=' -v --version --all -s --spec-dir -l -h --help -V -q --quiet --silent --config-file --backtrace --debug --norc --no-lib-only --prefix' ;;
+            help) opts+=' -h --help -V -q --quiet --silent --config-file --backtrace --debug --norc' ;;
+            dependency) opts+=' -v --version --platform -R --pipe -u -l --local -r --remote -b --both -B --bulk-threshold --clear-sources -s --source -p -h --help -V -q --quiet --silent --config-file --backtrace --debug --norc --no-reverse-dependencies' ;;
+        esac
+    fi
+    if [[ $cur == -* ]] || { (( cword == 1 )) && [[ true == true ]]; }; then
+        mapfile -t COMPREPLY < <(compgen -W "$opts" -- "$cur")
+    else
+        _filedir
+        if (( cword == 1 )) && [[ -z $cur ]]; then
+            local -a candidates
+            mapfile -t candidates < <(compgen -W "$opts")
+            COMPREPLY+=("${candidates[@]}")
+        fi
+    fi
+}
+complete -o bashdefault -o default -F _parrot_extra_gem gem

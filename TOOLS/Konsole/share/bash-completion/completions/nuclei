@@ -1,0 +1,34 @@
+# Completado adicional ampliado. Se conserva el del paquete si aparece.
+if [[ -r /usr/share/bash-completion/completions/nuclei ]]; then
+    source /usr/share/bash-completion/completions/nuclei
+    return
+fi
+_parrot_extra_nuclei() {
+    local cur prev cword opts sub prefix i
+    local -a words
+    COMPREPLY=()
+    _get_comp_words_by_ref -n = cur prev words cword
+    case $prev in
+        --wordlist|--wordlists|--output|--output-file|--file|--input-file|--config|--config-file|--certificate|--cert|--key|--script|--scripts|--log-file|--logfile|-iL|-oN|-oA|-oX|--request-file|--restore-file-path|--potfile-path|--session-file) _filedir; return ;;
+    esac
+    case $cur in
+        --wordlist=*|--output=*|--output-file=*|--file=*|--input-file=*|--config=*|--config-file=*)
+            prefix=${cur%%=*}=; cur=${cur#*=}; _filedir
+            if [[ $COMP_WORDBREAKS != *"="* ]]; then
+                for i in "${!COMPREPLY[@]}"; do COMPREPLY[i]=$prefix${COMPREPLY[i]}; done
+            fi
+            return ;;
+    esac
+    opts='-mt -max-time -u -target -l -list -targets-inline -eh -exclude-hosts -resume -sa -scan-all-ips -iv -ip-version -im -input-mode -ro -required-only -sfv -skip-format-validation -vtt -vars-text-templating -vfp -var-file-paths -nt -new-templates -ntv -new-templates-version -as -automatic-scan -t -templates -turl -template-url -ai -prompt -w -workflows -wurl -workflow-url -validate -nss -no-strict-syntax -td -template-display -tl -tgl -sign -code -dut -disable-unsigned-templates -esc -enable-self-contained -egm -enable-global-matchers -file -a -author -tags -etags -exclude-tags -itags -include-tags -id -template-id -eid -exclude-id -it -include-templates -et -exclude-templates -em -exclude-matchers -s -severity -es -exclude-severity -pt -type -ept -exclude-type -tc -template-condition -o -output -sresp -store-resp -srd -store-resp-dir -silent -nc -no-color -j -jsonl -irr -include-rr -omit-raw -or -ot -omit-template -nm -no-meta -ts -timestamp -rdb -report-db -ms -matcher-status -me -markdown-export -se -sarif-export -je -json-export -jle -jsonl-export -pe -pdf-export -rd -redact -config -tp -profile -tpl -profile-list -fr -follow-redirects -fhr -follow-host-redirects -mr -max-redirects -dr -disable-redirects -rc -report-config -H -header -V -var -r -resolvers -sr -system-resolvers -dc -disable-clustering -passive -fh2 -force-http2 -ev -env-vars -cc -client-cert -ck -client-key -ca -client-ca -sml -show-match-line -ztls -sni -dka -dialer-keep-alive -lfa -allow-local-file-access -lna -restrict-local-network-access -i -interface -at -attack-type -sip -source-ip -rsr -response-size-read -rss -response-size-save -reset -tlsi -tls-impersonate -hae -http-api-endpoint -iserver -interactsh-server -itoken -interactsh-token -interactions-cache-size -interactions-eviction -interactions-poll-duration -interactions-cooldown-period -ni -no-interactsh -ft -fuzzing-type -fm -fuzzing-mode -fuzz -dast -dts -dast-server -dtr -dast-report -dtst -dast-server-token -dtsa -dast-server-address -dfp -display-fuzz-points -fuzz-param-frequency -fa -fuzz-aggression -cs -fuzz-scope -cos -fuzz-out-scope -uc -uncover -uq -uncover-query -ue -uncover-engine -uf -uncover-field -ul -uncover-limit -ur -uncover-ratelimit -rl -rate-limit -rld -rate-limit-duration -per-host-rate-limit -rlm -rate-limit-minute -bs -bulk-size -c -concurrency -hbs -headless-bulk-size -headc -headless-concurrency -jsc -js-concurrency -pc -payload-concurrency -prc -probe-concurrency -tlc -template-loading-concurrency -timeout -retries -ldp -leave-default-ports -mhe -max-host-error -te -track-error -nmhe -no-mhe -project -project-path -spm -stop-at-first-match -stream -ss -scan-strategy -irt -input-read-timeout -nh -no-httpx -preflight-portscan -no-stdin -headless -page-timeout -sb -show-browser -ho -headless-options -sc -system-chrome -cdpe -cdp-endpoint -lha -list-headless-action -debug -dreq -debug-req -dresp -debug-resp -p -proxy -pi -proxy-internal -ldf -list-dsl-function -tlog -trace-log -elog -error-log -version -hm -hang-monitor -v -verbose -profile-mem -vv -svd -show-var-dump -vdl -var-dump-limit -ep -enable-pprof -tv -templates-version -hc -health-check -ut -update-templates -ud -update-template-dir -duc -disable-update-check -hpd -honeypot-detect -hpt -honeypot-threshold -shp -suppress-honeypot -stats -sj -stats-json -si -stats-interval -mp -metrics-port -hps -http-stats -auth -tid -team-id -cup -cloud-upload -sid -scan-id -sname -scan-name -pd -dashboard -pdu -dashboard-upload -sf -secret-file -ps -prefetch-secrets'
+    if [[ $cur == -* ]] || { (( cword == 1 )) && [[ false == true ]]; }; then
+        mapfile -t COMPREPLY < <(compgen -W "$opts" -- "$cur")
+    else
+        _filedir
+        if (( cword == 1 )) && [[ -z $cur ]]; then
+            local -a candidates
+            mapfile -t candidates < <(compgen -W "$opts")
+            COMPREPLY+=("${candidates[@]}")
+        fi
+    fi
+}
+complete -o bashdefault -o default -F _parrot_extra_nuclei nuclei

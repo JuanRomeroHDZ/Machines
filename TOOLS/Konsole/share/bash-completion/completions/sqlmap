@@ -1,0 +1,34 @@
+# Completado adicional ampliado. Se conserva el del paquete si aparece.
+if [[ -r /usr/share/bash-completion/completions/sqlmap ]]; then
+    source /usr/share/bash-completion/completions/sqlmap
+    return
+fi
+_parrot_extra_sqlmap() {
+    local cur prev cword opts sub prefix i
+    local -a words
+    COMPREPLY=()
+    _get_comp_words_by_ref -n = cur prev words cword
+    case $prev in
+        --wordlist|--wordlists|--output|--output-file|--file|--input-file|--config|--config-file|--certificate|--cert|--key|--script|--scripts|--log-file|--logfile|-iL|-oN|-oA|-oX|--request-file|--restore-file-path|--potfile-path|--session-file) _filedir; return ;;
+    esac
+    case $cur in
+        --wordlist=*|--output=*|--output-file=*|--file=*|--input-file=*|--config=*|--config-file=*)
+            prefix=${cur%%=*}=; cur=${cur#*=}; _filedir
+            if [[ $COMP_WORDBREAKS != *"="* ]]; then
+                for i in "${!COMPREPLY[@]}"; do COMPREPLY[i]=$prefix${COMPREPLY[i]}; done
+            fi
+            return ;;
+    esac
+    opts='-h --help -hh --version -v -u --url -d -l -m -r -g -c -A -H --method --data --param-del --cookie --cookie-del --live-cookies --load-cookies --drop-set-cookie --http2 --mobile --random-agent --host --referer --headers --auth-type --auth-cred --auth-file --abort-code --ignore-code --ignore-proxy --ignore-redirects --ignore-timeouts --proxy --proxy-cred --proxy-file --proxy-freq --tor --tor-port --tor-type --check-tor --delay --timeout --retries --retry-on --randomize --safe-url --safe-post --safe-req --safe-freq --skip-urlencode --skip-xmlencode --csrf-token --csrf-url --csrf-method --csrf-data --csrf-retries --force-ssl --chunked --hpp --eval -o --predict-output --keep-alive --null-connection --threads -p --skip --skip-static --param-exclude --param-filter --dbms --dbms-cred --os --invalid-bignum --invalid-logical --invalid-string --no-cast --no-escape --prefix --suffix --tamper --level --risk --string --not-string --regexp --code --smart --text-only --titles --technique --time-sec --disable-stats --union-cols --union-char --union-from --union-values --dns-domain --second-url --second-req -f --fingerprint -a --all -b --banner --current-user --current-db --hostname --is-dba --users --passwords --privileges --roles --dbs --tables --columns --schema --count --dump --dump-all --search --comments --statements -D -T -C -X -U --exclude-sysdbs --pivot-column --where --start --stop --first --last --sql-query --sql-shell --sql-file --common-tables --common-columns --common-files --udf-inject --shared-lib --file-read --file-write --file-dest --os-cmd --os-shell --os-pwn --os-smbrelay --os-bof --priv-esc --msf-path --tmp-path --reg-read --reg-add --reg-del --reg-key --reg-value --reg-data --reg-type -s -t --abort-on-empty --answers --base64 --base64-safe --batch --binary-fields --check-internet --cleanup --crawl --crawl-exclude --csv-del --charset --dump-file --dump-format --encoding --eta --flush-session --forms --fresh-queries --gpage --har --hex --output-dir --parse-errors --preprocess --postprocess --repair --save --scope --skip-heuristics --skip-waf --table-prefix --test-filter --test-skip --time-limit --unsafe-naming --web-root -z --alert --beep --dependencies --disable-coloring --disable-hashing --gui --list-tampers --no-logging --no-truncate --offline --purge --results-file --shell --tmp-dir --tui --unstable --update --wizard'
+    if [[ $cur == -* ]] || { (( cword == 1 )) && [[ false == true ]]; }; then
+        mapfile -t COMPREPLY < <(compgen -W "$opts" -- "$cur")
+    else
+        _filedir
+        if (( cword == 1 )) && [[ -z $cur ]]; then
+            local -a candidates
+            mapfile -t candidates < <(compgen -W "$opts")
+            COMPREPLY+=("${candidates[@]}")
+        fi
+    fi
+}
+complete -o bashdefault -o default -F _parrot_extra_sqlmap sqlmap
