@@ -1,0 +1,51 @@
+===============================================================
+Gobuster v3.8.2
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://10.129.229.183:80/
+[+] Method:                  GET
+[+] Threads:                 50
+[+] Wordlist:                /usr/share/seclists/Discovery/Web-Content/common.txt
+[+] Negative Status codes:   302
+[+] User Agent:              gobuster/3.8.2
+[+] Extensions:              sh,php,json,js,html,htb,java
+[+] Expanded:                true
+[+] Timeout:                 10s
+===============================================================
+Starting gobuster in directory enumeration mode
+===============================================================
+http://10.129.229.183:80/.hta (Status: 403) [Size: 285]
+http://10.129.229.183:80/.hta.java (Status: 403) [Size: 290]
+http://10.129.229.183:80/.hta.sh (Status: 403) [Size: 288]
+http://10.129.229.183:80/.hta.php (Status: 403) [Size: 289]
+http://10.129.229.183:80/.hta.json (Status: 403) [Size: 290]
+http://10.129.229.183:80/.hta.js (Status: 403) [Size: 288]
+http://10.129.229.183:80/.hta.html (Status: 403) [Size: 290]
+http://10.129.229.183:80/.hta.htb (Status: 403) [Size: 289]
+http://10.129.229.183:80/.htaccess (Status: 403) [Size: 290]
+http://10.129.229.183:80/.htaccess.js (Status: 403) [Size: 293]
+http://10.129.229.183:80/.htaccess.html (Status: 403) [Size: 295]
+http://10.129.229.183:80/.htaccess.htb (Status: 403) [Size: 294]
+http://10.129.229.183:80/.htaccess.sh (Status: 403) [Size: 293]
+http://10.129.229.183:80/.htaccess.java (Status: 403) [Size: 295]
+http://10.129.229.183:80/.htaccess.php (Status: 403) [Size: 294]
+http://10.129.229.183:80/.htaccess.json (Status: 403) [Size: 295]
+http://10.129.229.183:80/.htpasswd (Status: 403) [Size: 290]
+http://10.129.229.183:80/.htpasswd.html (Status: 403) [Size: 295]
+http://10.129.229.183:80/.htpasswd.htb (Status: 403) [Size: 294]
+http://10.129.229.183:80/.htpasswd.java (Status: 403) [Size: 295]
+http://10.129.229.183:80/.htpasswd.sh (Status: 403) [Size: 293]
+http://10.129.229.183:80/.htpasswd.php (Status: 403) [Size: 294]
+http://10.129.229.183:80/.htpasswd.json (Status: 403) [Size: 295]
+http://10.129.229.183:80/.htpasswd.js (Status: 403) [Size: 293]
+http://10.129.229.183:80/cgi-bin/ (Status: 403) [Size: 289]
+http://10.129.229.183:80/cgi-bin/.html (Status: 403) [Size: 294]
+http://10.129.229.183:80/cgi-bin/.htb (Status: 403) [Size: 293]
+http://10.129.229.183:80/cgi-bin/.java (Status: 404) [Size: 290]
+http://10.129.229.183:80/cgi-bin/.sh (Status: 404) [Size: 288]
+http://10.129.229.183:80/cgi-bin/.php (Status: 404) [Size: 289]
+http://10.129.229.183:80/cgi-bin/.json (Status: 404) [Size: 290]
+http://10.129.229.183:80/cgi-bin/.js (Status: 404) [Size: 288]
+===============================================================
+Finished
+===============================================================

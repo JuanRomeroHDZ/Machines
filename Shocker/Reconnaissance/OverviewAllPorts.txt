@@ -1,21 +1,0 @@
-===============================================================
-Gobuster v3.6
-by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
-===============================================================
-[+] Url:                     http://10.129.110.186/
-[+] Method:                  GET
-[+] Threads:                 50
-[+] Wordlist:                /snap/seclists/current/Discovery/Web-Content/combined_words.txt
-[+] Negative Status codes:   404,403
-[+] User Agent:              gobuster/3.6
-[+] Expanded:                true
-[+] Timeout:                 10s
-===============================================================
-Starting gobuster in directory enumeration mode
-===============================================================
-[2Khttp://10.129.110.186/index.html           (Status: 200) [Size: 137]
-[2Khttp://10.129.110.186/.                    (Status: 200) [Size: 137]
-
-===============================================================
-Finished
-===============================================================

@@ -1,0 +1,62 @@
+===============================================================
+Gobuster v3.8.2
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://10.129.110.197/cgi-bin/
+[+] Method:                  GET
+[+] Threads:                 50
+[+] Wordlist:                /usr/share/seclists/Discovery/Web-Content/common.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.8.2
+[+] Extensions:              php,sh,htb,bak,asp,aspx,jsp,pl,py,html,txt,cgi,rb
+[+] Expanded:                true
+[+] Timeout:                 10s
+===============================================================
+Starting gobuster in directory enumeration mode
+===============================================================
+http://10.129.110.197/cgi-bin/.hta.aspx (Status: 403) [Size: 306]
+http://10.129.110.197/cgi-bin/.hta (Status: 403) [Size: 301]
+http://10.129.110.197/cgi-bin/.hta.jsp (Status: 403) [Size: 305]
+http://10.129.110.197/cgi-bin/.hta.htb (Status: 403) [Size: 305]
+http://10.129.110.197/cgi-bin/.hta.asp (Status: 403) [Size: 305]
+http://10.129.110.197/cgi-bin/.hta.txt (Status: 403) [Size: 305]
+http://10.129.110.197/cgi-bin/.hta.bak (Status: 403) [Size: 305]
+http://10.129.110.197/cgi-bin/.hta.py (Status: 403) [Size: 304]
+http://10.129.110.197/cgi-bin/.hta.pl (Status: 403) [Size: 304]
+http://10.129.110.197/cgi-bin/.hta.html (Status: 403) [Size: 306]
+http://10.129.110.197/cgi-bin/.hta.rb (Status: 403) [Size: 304]
+http://10.129.110.197/cgi-bin/.hta.cgi (Status: 403) [Size: 305]
+http://10.129.110.197/cgi-bin/.hta.sh (Status: 403) [Size: 304]
+http://10.129.110.197/cgi-bin/.hta.php (Status: 403) [Size: 305]
+http://10.129.110.197/cgi-bin/.htaccess (Status: 403) [Size: 306]
+http://10.129.110.197/cgi-bin/.htaccess.jsp (Status: 403) [Size: 310]
+http://10.129.110.197/cgi-bin/.htaccess.pl (Status: 403) [Size: 309]
+http://10.129.110.197/cgi-bin/.htaccess.py (Status: 403) [Size: 309]
+http://10.129.110.197/cgi-bin/.htaccess.txt (Status: 403) [Size: 310]
+http://10.129.110.197/cgi-bin/.htaccess.cgi (Status: 403) [Size: 310]
+http://10.129.110.197/cgi-bin/.htaccess.html (Status: 403) [Size: 311]
+http://10.129.110.197/cgi-bin/.htaccess.rb (Status: 403) [Size: 309]
+http://10.129.110.197/cgi-bin/.htaccess.php (Status: 403) [Size: 310]
+http://10.129.110.197/cgi-bin/.htaccess.sh (Status: 403) [Size: 309]
+http://10.129.110.197/cgi-bin/.htaccess.htb (Status: 403) [Size: 310]
+http://10.129.110.197/cgi-bin/.htaccess.asp (Status: 403) [Size: 310]
+http://10.129.110.197/cgi-bin/.htaccess.bak (Status: 403) [Size: 310]
+http://10.129.110.197/cgi-bin/.htaccess.aspx (Status: 403) [Size: 311]
+http://10.129.110.197/cgi-bin/.htpasswd (Status: 403) [Size: 306]
+http://10.129.110.197/cgi-bin/.htpasswd.rb (Status: 403) [Size: 309]
+http://10.129.110.197/cgi-bin/.htpasswd.sh (Status: 403) [Size: 309]
+http://10.129.110.197/cgi-bin/.htpasswd.bak (Status: 403) [Size: 310]
+http://10.129.110.197/cgi-bin/.htpasswd.php (Status: 403) [Size: 310]
+http://10.129.110.197/cgi-bin/.htpasswd.htb (Status: 403) [Size: 310]
+http://10.129.110.197/cgi-bin/.htpasswd.asp (Status: 403) [Size: 310]
+http://10.129.110.197/cgi-bin/.htpasswd.aspx (Status: 403) [Size: 311]
+http://10.129.110.197/cgi-bin/.htpasswd.py (Status: 403) [Size: 309]
+http://10.129.110.197/cgi-bin/.htpasswd.html (Status: 403) [Size: 311]
+http://10.129.110.197/cgi-bin/.htpasswd.jsp (Status: 403) [Size: 310]
+http://10.129.110.197/cgi-bin/.htpasswd.cgi (Status: 403) [Size: 310]
+http://10.129.110.197/cgi-bin/.htpasswd.pl (Status: 403) [Size: 309]
+http://10.129.110.197/cgi-bin/.htpasswd.txt (Status: 403) [Size: 310]
+http://10.129.110.197/cgi-bin/user.sh (Status: 200) [Size: 119]
+===============================================================
+Finished
+===============================================================
