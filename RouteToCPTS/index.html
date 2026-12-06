@@ -833,6 +833,10 @@
                       </button>
                     `;
                   }).join("")}
+                  <button type="button" class="month-filter-link" data-filter-month="${month.id}">
+                    <span>Filtrar mes</span>
+                    <svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  </button>
                 </div>
               ` : ""}
             </div>
@@ -1040,9 +1044,22 @@
       else state.modulesDone.delete(key);
       saveProgress();
       render();
+      const restored = viewPlanEl.querySelector(`.module-input[data-mod="${key}"]`);
+      if (restored) restored.focus({ preventScroll: true });
     });
 
     viewPlanEl.addEventListener("click", (e) => {
+      const monthFilterBtn = e.target.closest("[data-filter-month]");
+      if (monthFilterBtn) {
+        const monthId = monthFilterBtn.dataset.filterMonth;
+        resetAllFilters();
+        state.month = monthId;
+        state.view = "roadmap";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
       const chip = e.target.closest("[data-open-machine]");
       if (!chip) return;
       const id = chip.dataset.openMachine;
