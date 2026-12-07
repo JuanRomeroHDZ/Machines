@@ -1,0 +1,84 @@
+HERRAMIENTAS DE PENTESTING — PARROT SECURITY 7.5
+Inventario verificado: 6 de diciembre de 2026
+Preparación: HTB CPTS y OffSec OSCP+
+
+Versiones: la tabla indica la versión activa; en las herramientas de APT se
+indica la versión del paquete. Algunas versiones cambian con las actualizaciones.
+
+RECONOCIMIENTO Y SERVICIOS
+Herramienta          Versión          Uso esencial
+nmap                 7.98             Puertos, servicios y scripts NSE
+rustscan             2.4.1            Descubrimiento rápido de puertos
+smbclient/rpcclient  APT              Recursos SMB y consultas RPC
+ldapsearch           APT              Consultas LDAP
+snmpwalk             APT              Enumeración SNMP
+xfreerdp3            APT              Escritorio remoto RDP
+
+WEB
+Herramienta          Versión          Uso esencial
+burpsuite            2026.11.3        Proxy y pruebas HTTP
+ffuf                 2.3.0            Fuzzing de rutas, parámetros y vhosts
+gobuster             3.8.2            Descubrimiento de rutas y DNS
+feroxbuster          2.14.0           Descubrimiento web recursivo
+sqlmap               1.10.4           Pruebas de SQL injection automatizadas
+curl / wget          APT              Peticiones y transferencia HTTP
+
+ACTIVE DIRECTORY
+Herramienta          Versión          Uso esencial
+nxc (NetExec)        1.5.1            Enumeración de servicios y credenciales
+Impacket             0.13.1           Herramientas de protocolos de red y AD
+certipy-ad           5.1.0            Auditoría de certificados AD CS
+evil-winrm           3.5              Acceso WinRM
+bloodhound           paquete 9.0.0    Análisis de relaciones y rutas de AD
+enum4linux-ng        APT              Enumeración SMB y dominio
+
+CONTRASEÑAS Y EXPLOTACIÓN
+Herramienta          Versión          Uso esencial
+hashcat              8.1.0            Auditoría de hashes
+john                 1.9.0 Jumbo      Auditoría de hashes y archivos
+hydra                APT              Pruebas de autenticación
+msfconsole/msfvenom  6.5.15           Metasploit y generación de payloads
+searchsploit         paquete 20240329 Búsqueda local en Exploit-DB
+linpeas / winpeas    paquete PEASS    Enumeración local de privilegios
+
+PIVOTING Y ENTORNO
+Herramienta          Versión          Uso esencial
+chisel               1.11.3           Túneles
+proxychains4         4.17             Encaminamiento por proxy
+ssh / socat          APT              Conexiones, túneles y transferencia
+tmux                 APT              Varias sesiones de terminal
+python3 / go / git   APT              Scripts, compilación y repositorios
+pipx / docker        APT              Entornos Python aislados / contenedores
+
+RUTAS ÚTILES
+SecLists             /usr/share/seclists/
+RockYou              /usr/share/wordlists/rockyou.txt
+Herramientas propias ~/Documents/HTB/Machines/TOOLS/
+Estructura de labs   ~/Documents/HTB/Machines/TOOLS/Structure.py
+Configuración Konsole ~/Documents/HTB/Machines/TOOLS/Konsole/
+
+ACTUALIZACIÓN Y COMPROBACIÓN
+Sistema y paquetes Parrot:
+  sudo apt update
+  sudo parrot-upgrade
+
+Hashcat, ffuf, Feroxbuster e Impacket activos están en ~/.local y no se
+actualizan con APT. Los paquetes de Parrot siguen instalados por separado.
+Comprobar versión y ruta realmente utilizadas:
+  type -a hashcat ffuf feroxbuster impacket-secretsdump
+  hashcat --version
+  ffuf -V
+  feroxbuster --version
+  impacket-secretsdump -h
+
+PENDIENTE DE VALIDAR
+- BloodHound está instalado; falta comprobar servicios y una importación con
+  un recolector compatible. No se confirmó un recolector en el PATH.
+- Ligolo-ng no se encontró en el PATH; es opcional para practicar pivoting.
+- ffuf de Parrot informa 2.1.0-dev aunque el paquete se identifica como 2.3.0;
+  el ffuf activo de ~/.local informa 2.3.0.
+
+EXAMEN OSCP+
+SQLMap está prohibido durante el examen; Metasploit tiene restricciones de uso.
+Consulta la guía vigente antes de presentarte:
+https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide
