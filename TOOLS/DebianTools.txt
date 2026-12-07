@@ -1,0 +1,172 @@
+======================================================================================================================
+  INVENTARIO PROFUNDO DE HERRAMIENTAS DE PENTESTING PARA CPTS — DEBIAN 13 (TRIXIE)
+======================================================================================================================
+  Sistema operativo : Debian GNU/Linux 13 (trixie)
+  Kernel            : Linux 6.12.118+deb13-amd64 (x86_64)
+  Fecha de auditoria: 2026-12-06
+  Ruta de reporte   : /home/juanromero/Documents/Machines/TOOLS/DebianTools.txt
+  Alcance auditado  : PATH, dpkg/APT, Snap, /opt, ~/.local/bin, ~/.cargo/bin, /usr/local/bin,
+                      ~/BurpSuite, ~/Documents/Machines/TOOLS, ~/Documents/Machines/*/venv,
+                      ~/Downloads (.ovpn), ~/.zshrc y ~/.bashrc
+======================================================================================================================
+
+1. RESUMEN EJECUTIVO
+----------------------------------------------------------------------------------------------------------------------
+  - Herramientas / utilidades relevantes instaladas : 59 entradas verificadas (en 8 categorías)
+  - Cobertura actual por pilar del examen CPTS:
+      * Reconocimiento y Red ........... ALTA   (nmap + 609 NSE, rustscan, smbclient, snmpwalk, xfreerdp3, socat)
+      * Web y Proxies .................. MEDIA  (Burp Suite 2026.10.1, ffuf, gobuster, dirb, whatweb; falta sqlmap)
+      * Frameworks y Exploits .......... ALTA   (Metasploit 6.5.15 con 5,173 módulos, SearchSploit con 47,183 exploits)
+      * Contraseñas y Diccionarios ..... MEDIA  (SecLists 2025.2, Hydra 9.5, hash-id; falta Hashcat y John Jumbo)
+      * Pivoting y Tunneling ........... BAJA   (solo OpenSSH y socat; faltan Ligolo-ng, Chisel y proxychains4)
+      * Active Directory ............... BAJA   (Impacket/ldapdomaindump solo en Netmon/venv; faltan nxc, BH, Certipy)
+  - Perfiles VPN HTB detectados en ~/Downloads: Machines.ovpn, MiniProLab.ovpn, STARTING.ovpn
+
+2. ALERTAS Y HALLAZGOS IMPORTANTES DETECTADOS EN TU SISTEMA
+----------------------------------------------------------------------------------------------------------------------
+  [!] 1. SYMLINKS ROTOS EN /usr/local/bin (SHADOWING DE JOHN):
+         /usr/local/bin/john     -> /home/juanromero/Documents/HTB/john/run/john     (NO EXISTE)
+         /usr/local/bin/zip2john -> /home/juanromero/Documents/HTB/john/run/zip2john (NO EXISTE)
+         Impacto: Tu .zshrc antepone /usr/local/bin a /usr/sbin. Aunque existe /usr/sbin/john (Debian 1.9.0-2),
+         ejecutar 'john' o 'zip2john' fallará hasta borrar esos symlinks rotos o recompilar John Jumbo.
+         Además, el john de Debian 1.9.0-2 NO es Jumbo (carece de ssh2john, zip2john, keepass2john, krb5tgs).
+
+  [!] 2. IMPACKET 0.13.1 Y LDAPDOMAINDUMP 0.10.0 AISLADOS EN UN VENV LOCAL:
+         Solo están instalados dentro de: /home/juanromero/Documents/Machines/Netmon/venv/bin/
+         No están accesibles globalmente desde otras carpetas. Conviene instalar pipx y desplegarlos globalmente.
+
+  [!] 3. COLISION DE NOMBRE CON /usr/bin/httpx:
+         El binario /usr/bin/httpx proviene de 'python3-httpx 0.28.1' (cliente HTTP de Python), NO es la
+         herramienta 'httpx' de ProjectDiscovery usada para reconocimiento masivo de servidores web.
+
+  [!] 4. BURP SUITE 2026.10.1 INSTALADO PERO FUERA DEL PATH:
+         Ubicado en /home/juanromero/BurpSuite/BurpSuite (incluye su propio JRE; no hay 'java' global).
+         Se puede lanzar desde menú de aplicaciones o creando un symlink/alias en ~/.local/bin.
+
+  [!] 5. SECLISTS 2025.2 INSTALADO VIA SNAP Y ROCKYOU COMPRIMIDO:
+         Ruta real: /snap/seclists/current/ (no existe /usr/share/seclists ni /usr/share/wordlists).
+         El diccionario rockyou está comprimido en /snap/seclists/current/Passwords/Leaked-Databases/rockyou.txt.tar.gz.
+         Recomendación: crear enlace simbólico a /usr/share/seclists y descomprimir rockyou.txt en ~/wordlists/.
+
+  [!] 6. DOBLE INSTALACION DE NETCAT:
+         Tienes /usr/bin/nc.openbsd (activo por defecto en 'nc', sin -e) y /usr/bin/nc.traditional (sí soporta -e).
+
+  [!] 7. FALTAN GESTORES BASE PARA HERRAMIENTAS MODERNAS (pipx y Go):
+         En Debian 13 (PEP 668), 'pipx' es la forma limpia de instalar NetExec, Impacket, Certipy, BloodyAD y SQLMap
+         sin romper Python del sistema. Ya cuentas con Rust/Cargo 1.98.1, Ruby 3.3.14 y Docker 26.1.5.
+
+3. TABLA COMPLETA DE HERRAMIENTAS INSTALADAS (VERIFICADAS EN SISTEMA)
+----------------------------------------------------------------------------------------------------------------------
++------------------+--------------------------+---------------------------+--------------------------+-----------------------------------------+------------------------------------------------------------------+
+| Categoría        | Herramienta              | Versión                   | Origen                   | Ruta                                    | Uso en CPTS / Notas                                              |
++------------------+--------------------------+---------------------------+--------------------------+-----------------------------------------+------------------------------------------------------------------+
+| Recon y Red      | nmap                     | 7.95 (7.95+dfsg-3)        | APT (dpkg)               | /usr/bin/nmap                           | Escaneo de puertos/servicios; 609 scripts NSE disponibles        |
+| Recon y Red      | nping                    | 0.7.95                    | APT (nmap)               | /usr/bin/nping                          | Generación de paquetes y pruebas de conectividad/firewall        |
+| Recon y Red      | rustscan                 | 2.4.1 (2.4.1-1)           | APT (dpkg)               | /usr/bin/rustscan                       | Descubrimiento rápido de puertos encadenable con Nmap            |
+| Recon y Red      | fping                    | 5.1 (5.1-1)               | APT (dpkg)               | /usr/bin/fping                          | Barrido ICMP rápido de hosts activos en subredes                 |
+| Recon y Red      | dig / nslookup / host    | 9.20.30-1~deb13u1         | APT (bind9-dnsutils)     | /usr/bin/dig                            | Consultas DNS, registros SRV/TXT y zone transfers (AXFR)         |
+| Recon y Red      | whois                    | 5.6.3                     | APT (dpkg)               | /usr/bin/whois                          | OSINT e información de dominios y bloques IP                     |
+| Recon y Red      | tcpdump                  | 4.99.5 (4.99.5-2)         | APT (dpkg)               | /usr/bin/tcpdump                        | Captura de tráfico, depuración de shells y pings ICMP            |
+| Recon y Red      | nc (OpenBSD)             | 1.229-1                   | APT (netcat-openbsd)     | /usr/bin/nc.openbsd                     | Default en /usr/bin/nc; listeners y banners (sin -e)             |
+| Recon y Red      | nc (Traditional)         | 1.10-50                   | APT (netcat-traditional) | /usr/bin/nc.traditional                 | Alternativa instalada con soporte de bandera -e                  |
+| Recon y Red      | socat                    | 1.8.0.3-1+deb13u1         | APT (dpkg)               | /usr/bin/socat                          | Shells TTY completas, relés TCP/UDP y port forwarding            |
+| Recon y Red      | rlwrap                   | 0.46.1-1+b1               | APT (dpkg)               | /usr/bin/rlwrap                         | Historial y flechas en listeners de reverse shell                |
+| Recon y Red      | snmpwalk / snmpbulkwalk  | 5.9.4 (5.9.4+dfsg-2)      | APT (snmp)               | /usr/bin/snmpwalk                       | Enumeración SNMP (procesos, usuarios, red en UDP 161)            |
+| Recon y Red      | smbclient / rpcclient    | 4.22.11+dfsg-0+deb13u1    | APT (smbclient)          | /usr/bin/smbclient                      | Enumeración SMB/RPC, shares, SIDs y descargas (smbget/net)       |
+| Recon y Red      | showmount (nfs-common)   | 2.8.3 (1:2.8.3-1)         | APT (nfs-common)         | /usr/sbin/showmount                     | Enumeración y montaje de exports NFS inseguros                   |
+| Recon y Red      | xfreerdp3                | 3.15.0+dfsg-2.1+deb13u3   | APT (freerdp3-x11)       | /usr/bin/xfreerdp3                      | Cliente RDP moderno (soporta /drive:, /pth: y clipboard)         |
+| Recon y Red      | ftp (tnftp)              | 20230507-2                | APT (tnftp)              | /usr/bin/ftp                            | Acceso y enumeración de servicios FTP/anonymous                  |
+| Recon y Red      | telnet                   | 2.6 (inetutils)           | APT (inetutils-telnet)   | /usr/bin/telnet                         | Banner grabbing y pruebas manuales en servicios TCP              |
+| Recon y Red      | redis-cli                | 8.0.2 (5:8.0.2-3)         | APT (redis-tools)        | /usr/bin/redis-cli                      | Interacción y auditoría de instancias Redis expuestas            |
+| Recon y Red      | mysql / mariadb          | 11.8.9-MariaDB            | APT (mariadb-client)     | /usr/bin/mysql                          | Cliente MySQL/MariaDB para acceso y lectura de BD                |
+| Recon y Red      | psql                     | 17.12 (Debian)            | APT (postgresql-client)  | /usr/bin/psql                           | Cliente PostgreSQL para auditoría y ejecución COPY               |
+| Recon y Red      | openvpn                  | 2.6.14-1+deb13u3          | APT (dpkg)               | /usr/sbin/openvpn                       | Conexión VPN a HTB (perfiles .ovpn detectados en ~/Downloads)    |
+| Web y Proxies    | Burp Suite               | 2026.10.1 (build 54773)   | Instalador PortSwigger   | ~/BurpSuite/BurpSuite                   | Proxy web con JRE propio; NO está en PATH (usar lanzador)        |
+| Web y Proxies    | ffuf                     | 2.1.0-dev (2.1.0-1+b9)    | APT (dpkg)               | /usr/bin/ffuf                           | Fuzzing de rutas, vhosts, subdominios y parámetros HTTP          |
+| Web y Proxies    | gobuster                 | 3.6.0 (3.6.0-1+b10)       | APT (dpkg)               | /usr/bin/gobuster                       | Fuerza bruta de directorios, DNS y vhosts                        |
+| Web y Proxies    | dirb                     | 2.22 (2.22+dfsg-7)        | APT (dpkg)               | /usr/bin/dirb                           | Escáner web + wordlists en /usr/share/dirb/wordlists             |
+| Web y Proxies    | whatweb                  | 0.5.5 (0.5.5-1)           | APT (dpkg)               | /usr/bin/whatweb                        | Fingerprinting rápido de tecnologías, CMS y cabeceras            |
+| Web y Proxies    | curl                     | 8.14.1-2+deb13u7          | APT (dpkg)               | /usr/bin/curl                           | Pruebas HTTP manuales, SSRF, LFI y subida de archivos            |
+| Web y Proxies    | wget                     | 1.25.0-2                  | APT (dpkg)               | /usr/bin/wget                           | Descarga recursiva y transferencia de archivos                   |
+| Web y Proxies    | httpx (Python CLI)       | 0.28.1-1                  | APT (python3-httpx)      | /usr/bin/httpx                          | AVISO: Es cliente HTTP de Python, NO httpx de ProjectDiscovery   |
+| Active Directory | Impacket (suite)         | 0.13.1                    | Venv local (Netmon)      | ~/Documents/Machines/Netmon/venv/bin/   | secretsdump, GetNPUsers, GetUserSPNs, psexec, etc. (NO global)   |
+| Active Directory | ldapdomaindump           | 0.10.0                    | Venv local (Netmon)      | ~/Documents/Machines/Netmon/venv/bin/   | Volcado HTML/JSON de objetos LDAP en AD (NO global)              |
+| Active Directory | python3-samba            | 4.22.11+dfsg-0+deb13u1    | APT (dpkg)               | Módulo Python sistema                   | Bindings de Samba/RPC disponibles para scripts Python            |
+| Contraseñas      | John the Ripper          | 1.9.0-2 (NO Jumbo)        | APT (john)               | /usr/sbin/john                          | AVISO: /usr/local/bin/john y zip2john son symlinks rotos         |
+| Contraseñas      | Hydra                    | 9.5 (9.5-3)               | APT (dpkg)               | /usr/bin/hydra                          | Fuerza bruta online (SSH, HTTP, FTP, SMB, WinRM, RDP)            |
+| Contraseñas      | hash-id                  | 0.1.0 (rev 51)            | Snap (hash-id)           | /snap/bin/hash-id                       | Identificación rápida de formatos de hash (en Rust)              |
+| Contraseñas      | SecLists                 | 2025.2 (rev 1214)         | Snap (seclists)          | /snap/seclists/current/                 | Diccionarios CPTS completos; rockyou.txt.tar.gz sin descomprimir |
+| Contraseñas      | OpenSSL                  | 3.5.10-1~deb13u1          | APT (dpkg)               | /usr/bin/openssl                        | Certificados TLS/PFX, cifrado y hashes para ADCS/web             |
+| Contraseñas      | GnuPG (gpg)              | 2.4.7                     | APT (gpg)                | /usr/bin/gpg                            | Descifrado de llaves/archivos PGP encontrados en labs            |
+| Explotación      | Metasploit Framework     | 6.5.15 (2026-12-04)       | APT Rapid7 (/opt)        | /usr/bin/msfconsole                     | Framework completo con 5,173 módulos + msfvenom                  |
+| Explotación      | SearchSploit / ExploitDB | DB 2026-11-23 (3a885d16f) | Git (/opt)               | /usr/local/bin/searchsploit             | 47,183 exploits locales en /opt/exploit-database                 |
+| Explotación      | ExploitDB Papers         | DB 2026-11-23 (4b828b6)   | Git (/opt) + Snap        | /opt/exploitdb-papers                   | Colección técnica offline de papers de explotación               |
+| Explotación      | GDB                      | 16.3 (16.3-1)             | APT (dpkg)               | /usr/bin/gdb                            | Depuración de binarios ELF (sin pwndbg/gef aún)                  |
+| Explotación      | GCC / G++ / Make         | 14.2.0 (4:14.2.0-1)       | APT (dpkg)               | /usr/bin/gcc                            | Compilación de exploits en C/C++ para Linux                      |
+| Explotación      | binutils + xxd + file    | Debian 13 estándar        | APT (binutils)           | /usr/bin/strings, objdump               | Análisis estático básico de binarios (strings, readelf, ldd)     |
+| Pivoting y Red   | OpenSSH (ssh/scp/sftp)   | 10.0p2 (1:10.0p1-7)       | APT (openssh-client)     | /usr/bin/ssh                            | Túneles -L / -R / -D (SOCKS5) y transferencia segura             |
+| Entorno y Docs   | Obsidian                 | 1.13.7                    | DEB (/opt/Obsidian)      | /usr/bin/obsidian                       | Toma de notas estructurada y evidencia para reporte CPTS         |
+| Entorno y Docs   | tmux                     | 3.5a (3.5a-3)             | APT (dpkg)               | /usr/bin/tmux                           | Multiplexor esencial para múltiples shells y listeners           |
+| Entorno y Docs   | Python 3                 | 3.13.5                    | APT (dpkg)               | /usr/bin/python3                        | Scripting, http.server y exploits (falta pip3/pipx global)       |
+| Entorno y Docs   | Ruby                     | 3.3.14                    | APT (ruby3.3)            | /usr/bin/ruby                           | Runtime requerido para herramientas como Evil-WinRM/WPScan       |
+| Entorno y Docs   | Rust / Cargo             | 1.98.1                    | rustup (~/.cargo)        | ~/.cargo/bin/cargo                      | Compilación de herramientas Rust (feroxbuster, etc.)             |
+| Entorno y Docs   | Node.js                  | 22.23.5                   | NodeSource (dpkg)        | /usr/bin/node                           | Análisis/scripts JS y herramientas Node                          |
+| Entorno y Docs   | Docker                   | 26.1.5+dfsg1              | APT (docker-cli)         | /usr/bin/docker                         | Contenedores para BloodHound CE, laboratorios y aislamiento      |
+| Entorno y Docs   | git / jq / rg / fzf      | 2.47 / 1.7 / 14.1 / 0.60  | APT (dpkg)               | /usr/bin/git, jq, rg, fzf               | Filtrado rápido de JSON, grep ultrarrápido y manejo de repos     |
+| Entorno y Docs   | batcat / lsd / fdfind    | 0.25 / 1.1.5 / 10.2.0     | APT (dpkg)               | /usr/bin/batcat, lsd                    | Productividad en terminal (aliases activos en .zshrc/.bashrc)    |
+| Entorno y Docs   | 7z (7-Zip)               | 25.01                     | APT (7zip)               | /usr/bin/7z                             | Extracción/creación de archivos protegidos y backups             |
+| Entorno y Docs   | adb / scrcpy             | 34.0.5 / 3.1              | APT + /opt/scrcpy        | /usr/bin/adb, /usr/local/bin            | Auditoría y control de dispositivos Android (extra)              |
+| Propias (TOOLS)  | ARTEX                    | Git HEAD (Unreleased)     | Repo local               | ~/Documents/Machines/TOOLS/ARTEX        | Plataforma multi-agente de pentesting en Go/Docker               |
+| Propias (TOOLS)  | Structure.py             | Script local              | Script Python            | ~/Documents/Machines/TOOLS/Structure.py | Crea carpetas estándar de máquina (Recon, Exploits, Evidence)    |
+| Propias (TOOLS)  | Konsole config           | Perfil local              | Dotfiles                 | ~/Documents/Machines/TOOLS/Konsole      | Tema Parrot/HTBFocus + instalador de entorno de terminal         |
++------------------+--------------------------+---------------------------+--------------------------+-----------------------------------------+------------------------------------------------------------------+
+
+4. BRECHAS PRIORITARIAS PARA COMPLETAR TU ARSENAL CPTS
+----------------------------------------------------------------------------------------------------------------------
++-----------+----------------------------+------------------+--------------------------------------------------------------+-------------------------------------------------------------------+
+| Prioridad | Herramienta Faltante       | Categoría CPTS   | Por qué es clave en CPTS                                     | Instalación sugerida (Debian 13)                                  |
++-----------+----------------------------+------------------+--------------------------------------------------------------+-------------------------------------------------------------------+
+| CRITICA   | NetExec (nxc)              | Active Directory | Enum SMB/LDAP/WinRM/MSSQL, password spraying y ejecución     | pipx install git+https://github.com/Pennyw0rth/NetExec            |
+| CRITICA   | Impacket (global)          | Active Directory | Hoy solo existe en Netmon/venv; se usa en casi todo AD       | pipx install impacket                                             |
+| CRITICA   | Evil-WinRM                 | Active Directory | Shell interactiva WinRM con upload/download y pass-the-hash  | gem install evil-winrm (o via bundler/rbenv)                      |
+| CRITICA   | BloodHound CE + collector  | Active Directory | Mapeo de rutas de ataque ACL/delegación/ADCS en dominio      | Docker Compose oficial BH CE + pipx install bloodhound-ce         |
+| CRITICA   | Certipy (certipy-ad)       | Active Directory | Auditoría y abuso de certificados ADCS (ESC1–ESC13)          | pipx install certipy-ad                                           |
+| CRITICA   | Kerbrute                   | Active Directory | Enumeración de usuarios Kerberos y spraying silencioso       | Binario release GitHub o go install                               |
+| CRITICA   | Responder                  | Active Directory | Envenenamiento LLMNR/NBT-NS/mDNS y captura NetNTLMv2         | git clone en /opt/Responder (o pipx/venv dedicado)                |
+| CRITICA   | ldapsearch (ldap-utils)    | Active Directory | Consultas LDAP manuales directas al Domain Controller        | sudo apt install ldap-utils                                       |
+| CRITICA   | krb5-user (kinit/klist)    | Active Directory | Gestión de tickets Kerberos (CCACHE) para auth integrada     | sudo apt install krb5-user                                        |
+| CRITICA   | Ligolo-ng (proxy+agent)    | Pivoting         | Pivoting moderno tipo TUN sin dolor (reina en CPTS)          | Binarios release GitHub (Linux + Windows agent)                   |
+| CRITICA   | Chisel                     | Pivoting         | Túneles SOCKS5 sobre HTTP cuando solo sale puerto 80/443     | Binario release GitHub (Linux + Windows)                          |
+| CRITICA   | proxychains4               | Pivoting         | Enrutar herramientas (nxc, nmap, impacket) por túnel SOCKS   | sudo apt install proxychains4                                     |
+| CRITICA   | sqlmap                     | Web              | Módulo oficial 'SQLMap Essentials' del path CPTS             | pipx install sqlmap (o apt install sqlmap)                        |
+| CRITICA   | Hashcat                    | Contraseñas      | Cracking GPU/CPU de Kerberoast, AS-REP, NTLM y NetNTLMv2     | sudo apt install hashcat                                          |
+| CRITICA   | John the Ripper Jumbo      | Contraseñas      | Trae ssh2john, zip2john, keepass2john, pfx2john, office2john | Compilar bleeding-jumbo y reparar symlinks en /usr/local/bin      |
+| ALTA      | pipx + python3-venv        | Base / Gestores  | Indispensable en Debian 13 (PEP 668) para tools Python       | sudo apt install pipx python3-pip python3-venv && pipx ensurepath |
+| ALTA      | golang-go                  | Base / Gestores  | Compilar/instalar tools modernas (kerbrute, nuclei, httpx)   | sudo apt install golang-go (o tarball oficial go.dev)             |
+| ALTA      | bloodyAD                   | Active Directory | Modificación limpia de ACLs, contraseñas y RBCD en AD        | pipx install bloodyAD                                             |
+| ALTA      | LinPEAS / WinPEAS / pspy   | Post-explotación | Scripts portables de auditoría de privilegios Linux/Windows  | Guardar releases en ~/Documents/Machines/TOOLS/PrivEsc/           |
+| ALTA      | feroxbuster / dirsearch    | Web              | Fuzzing recursivo automático mucho más rápido que dirb       | cargo install feroxbuster (ya tienes Rust/Cargo 1.98.1)           |
+| ALTA      | wpscan / nikto / cewl      | Web              | Auditoría WordPress, escaneo web base y diccionarios custom  | gem install wpscan; apt install nikto cewl                        |
+| ALTA      | enum4linux-ng / smbmap     | Recon y Red      | Enumeración automatizada de SMB/RPC y permisos por share     | pipx install smbmap; git clone enum4linux-ng                      |
+| ALTA      | onesixtyone / sshuttle     | Recon y Pivoting | Brute-force de comunidades SNMP y VPN rápida sobre SSH       | sudo apt install onesixtyone sshuttle                             |
+| ALTA      | mingw-w64                  | Explotación      | Compilación cruzada de binarios/DLLs para Windows            | sudo apt install mingw-w64                                        |
+| MEDIA     | Flameshot                  | Documentación    | Capturas anotadas rápidas para evidencias del informe CPTS   | sudo apt install flameshot                                        |
+| MEDIA     | tshark / wireshark         | Recon y Red      | Inspección avanzada de PCAPs, Kerberos y tráfico HTTP        | sudo apt install tshark wireshark                                 |
+| MEDIA     | exiftool / binwalk         | Análisis         | Metadatos de documentos/imágenes y análisis de firmware      | sudo apt install libimage-exiftool-perl binwalk                   |
+| MEDIA     | strace / ltrace            | Binarios         | Rastreo de syscalls y librerías en binarios SUID/locales     | sudo apt install strace ltrace                                    |
+| MEDIA     | nuclei / subfinder / httpx | Recon Web        | Plantillas CVE y reconocimiento rápido de subdominios        | go install (ProjectDiscovery); cuidado con /usr/bin/httpx         |
++-----------+----------------------------+------------------+--------------------------------------------------------------+-------------------------------------------------------------------+
+
+5. RUTAS CLAVE DE REFERENCIA EN ESTA MAQUINA
+----------------------------------------------------------------------------------------------------------------------
+  * Wordlists SecLists : /snap/seclists/current/
+  * Wordlists DIRB     : /usr/share/dirb/wordlists/
+  * Scripts Nmap NSE   : /usr/share/nmap/scripts/ (609 scripts)
+  * Exploit-DB local   : /opt/exploit-database/ (47,183 exploits, DB 2026-11-23)
+  * Exploit-DB Papers  : /opt/exploitdb-papers/ (DB 2026-11-23)
+  * Metasploit         : /opt/metasploit-framework/ (5,173 módulos, v6.5.15)
+  * Burp Suite         : /home/juanromero/BurpSuite/BurpSuite (v2026.10.1)
+  * Impacket (venv)    : /home/juanromero/Documents/Machines/Netmon/venv/bin/
+  * Perfiles VPN HTB   : /home/juanromero/Downloads/{Machines,MiniProLab,STARTING}.ovpn
+  * Roadmap CPTS+OSCP+ : /home/juanromero/Documents/Machines/RouteToCPTS/
+  * Herramientas local : /home/juanromero/Documents/Machines/TOOLS/

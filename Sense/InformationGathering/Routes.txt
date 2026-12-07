@@ -1,0 +1,46 @@
+===============================================================
+Gobuster v3.6
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     https://10.129.110.252:443/
+[+] Method:                  GET
+[+] Threads:                 50
+[+] Wordlist:                /usr/share/dirb/wordlists/common.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.6
+[+] Extensions:              py,html,json,js,txt,sh,php
+[+] Expanded:                true
+[+] Timeout:                 10s
+===============================================================
+Starting gobuster in directory enumeration mode
+===============================================================
+[2Khttps://10.129.110.252:443/changelog.txt        (Status: 200) [Size: 271]
+[2Khttps://10.129.110.252:443/classes              (Status: 301) [Size: 0] [--> https://10.129.110.252:443/classes/]
+[2Khttps://10.129.110.252:443/css                  (Status: 301) [Size: 0] [--> https://10.129.110.252:443/css/]
+[2Khttps://10.129.110.252:443/edit.php             (Status: 200) [Size: 6689]
+[2Khttps://10.129.110.252:443/exec.php             (Status: 200) [Size: 6689]
+[2Khttps://10.129.110.252:443/favicon.ico          (Status: 200) [Size: 1406]
+[2Khttps://10.129.110.252:443/graph.php            (Status: 200) [Size: 6690]
+[2Khttps://10.129.110.252:443/help.php             (Status: 200) [Size: 6689]
+[2Khttps://10.129.110.252:443/includes             (Status: 301) [Size: 0] [--> https://10.129.110.252:443/includes/]
+[2Khttps://10.129.110.252:443/index.html           (Status: 200) [Size: 329]
+[2Khttps://10.129.110.252:443/index.php            (Status: 200) [Size: 6690]
+[2Khttps://10.129.110.252:443/index.html           (Status: 200) [Size: 329]
+[2Khttps://10.129.110.252:443/index.php            (Status: 200) [Size: 6690]
+[2Khttps://10.129.110.252:443/installer            (Status: 301) [Size: 0] [--> https://10.129.110.252:443/installer/]
+[2Khttps://10.129.110.252:443/javascript           (Status: 301) [Size: 0] [--> https://10.129.110.252:443/javascript/]
+[2Khttps://10.129.110.252:443/license.php          (Status: 200) [Size: 6692]
+[2Khttps://10.129.110.252:443/pkg.php              (Status: 200) [Size: 6688]
+[2Khttps://10.129.110.252:443/stats.php            (Status: 200) [Size: 6690]
+[2Khttps://10.129.110.252:443/status.php           (Status: 200) [Size: 6691]
+[2Khttps://10.129.110.252:443/system.php           (Status: 200) [Size: 6691]
+[2Khttps://10.129.110.252:443/themes               (Status: 301) [Size: 0] [--> https://10.129.110.252:443/themes/]
+[2Khttps://10.129.110.252:443/tree                 (Status: 301) [Size: 0] [--> https://10.129.110.252:443/tree/]
+[2Khttps://10.129.110.252:443/widgets              (Status: 301) [Size: 0] [--> https://10.129.110.252:443/widgets/]
+[2Khttps://10.129.110.252:443/wizard.php           (Status: 200) [Size: 6691]
+[2Khttps://10.129.110.252:443/xmlrpc.php           (Status: 200) [Size: 384]
+[2Khttps://10.129.110.252:443/xmlrpc.php           (Status: 200) [Size: 384]
+
+===============================================================
+Finished
+===============================================================
