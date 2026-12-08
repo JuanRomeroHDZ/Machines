@@ -79,7 +79,30 @@
             </button>
           </div>
 
+          <select id="cat-filter" class="select-filter" aria-label="Filtrar por entorno">
+            <option value="all">Entorno: Todos</option>
+            <option value="linux">Linux</option>
+            <option value="windows">Windows</option>
+            <option value="ad">Active Directory</option>
+          </select>
+
+          <select id="level-filter" class="select-filter" aria-label="Filtrar por dificultad">
+            <option value="all">Nivel: Todos</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+            <option value="Insane">Insane</option>
+          </select>
+
+          <select id="origin-filter" class="select-filter" aria-label="Filtrar por origen">
+            <option value="all">Origen: Todos</option>
+            <option value="cpts">Ruta CPTS (60)</option>
+            <option value="oscp">Complementos OSCP+ (125)</option>
+            <option value="capstone">Retos integradores (8)</option>
+          </select>
+
           <div class="route-options" role="group" aria-label="Filtros de práctica">
+            <button type="button" class="seg-btn" id="gate-filter-btn" aria-pressed="false" hidden></button>
             <button type="button" class="seg-btn" id="pending-only" aria-pressed="false">Pendientes</button>
           </div>
         </div>
@@ -93,9 +116,13 @@
                 <button type="button" class="clear-filters-btn" id="clear-all-filters" hidden>Limpiar</button>
               </div>
               <nav class="list-pagination" id="list-pagination" aria-label="Páginas de máquinas" hidden>
-                <button type="button" class="pager-button" id="page-prev" aria-label="Página anterior">‹</button>
+                <button type="button" class="pager-button" id="page-prev" aria-label="Página anterior">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
                 <span id="page-label" aria-live="polite"></span>
-                <button type="button" class="pager-button" id="page-next" aria-label="Página siguiente">›</button>
+                <button type="button" class="pager-button" id="page-next" aria-label="Página siguiente">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
               </nav>
             </div>
             <div id="roadmap"></div>
@@ -211,14 +238,21 @@
       { id: "ellingson", cat: "linux", month: "2027-11", name: "Ellingson", difficulty: "Hard", desc: "Desafío avanzado en Linux que combina depuradores web expuestos (Werkzeug) y fundamentos de arquitectura binaria.", skills: ["Web / HTTP", "Arquitectura de binarios", "Privilegios Linux"], study: ["Analiza los riesgos de dejar el depurador Werkzeug activo en producción y conceptos básicos de pila x86-64."], report: "Documenta la mitigación inmediata en la aplicación web y las protecciones de compilación del binario.", alternatives: [{"name": "Patents", "level": "Hard", "os": "Linux", "focus": "Aplicación web y análisis de binarios", "url": "https://app.hackthebox.com/machines/224"}, {"name": "Intense", "level": "Hard", "os": "Linux", "focus": "Servicios web y análisis de binarios", "url": "https://app.hackthebox.com/machines/261"}] }
     ];
 
+    const HTB_BASE = "https://app.hackthebox.com/machines/";
     const cptsIds = new Set(CPTS_MACHINES.map(({ id }) => id));
     const oscpIndex = new Map(OSCP_CATALOG.map((machine) => [machine.id, machine]));
     const allMachines = [
       ...CPTS_MACHINES.map((machine) => {
         const oscp = oscpIndex.get(machine.id);
         if (!oscp) return machine;
-        // Search across both sources while keeping a short set of topics in each ficha.
-        return { ...machine, relatedTopics: oscp.skills };
+        // Search across both sources while keeping HTB URL and optional writeup reference.
+        return {
+          ...machine,
+          relatedTopics: oscp.skills,
+          url: machine.url || oscp.url,
+          writeup: machine.writeup || oscp.writeup,
+          oscpLabels: oscp.oscpLabels
+        };
       }),
       ...OSCP_CATALOG.filter(({ id }) => !cptsIds.has(id))
     ];
@@ -238,41 +272,63 @@
     const SKILL_STUDY_MAP = {
       "Enumeración Linux": "Reconocimiento de puertos TCP/UDP, banners de servicios y estructura de archivos en Linux.",
       "SMB / Samba": "Protocolo SMB/Samba: dialectos, recursos compartidos, firma de paquetes y sesiones anónimas.",
+      "SMB y recursos compartidos": "Protocolo SMB/Samba: recursos compartidos (`smbclient`, `nxc`), permisos de lectura/escritura y archivos de configuración.",
       "Web / HTTP": "Protocolo HTTP (cabeceras, códigos de estado, cookies) y descubrimiento de directorios/virtual hosts.",
+      "Enumeración web": "Descubrimiento de directorios, archivos de respaldo, extensiones y virtual hosts con `ffuf` y `gobuster`.",
+      "Aplicaciones web": "Auditoría de lógica de aplicación, paneles administrativos, autenticación, sesiones y manejo de entradas HTTP.",
       "Scripts CGI": "Interacción entre servidores Apache, scripts en `/cgi-bin` y variables de entorno en shell.",
       "Ejecución de comandos": "Validación estricta de entradas frente a invocación de comandos en el intérprete del sistema.",
+      "Inyección de comandos": "Separadores de comandos en shell, filtrado insuficiente de parámetros y validación estricta en el servidor.",
       "Sesiones remotas": "Fundamentos de sockets TCP, redirección de flujos estándar y estabilización de TTY.",
       "CMS y paneles": "Arquitectura de gestores de contenido (plugins, temas, rutas administrativas y control de versiones).",
       "Enumeración de servicios": "Identificación precisa de versiones de software y verificación en documentación oficial.",
+      "Servicios y red": "Inventario de puertos TCP/UDP (`nmap`), protocolos no estándar (SNMP, FTP, SMTP, Redis, NFS) y correlación de banners.",
       "Permisos de archivos": "Modelo de permisos POSIX/NTFS, bits SUID/SGID, grupos locales y listas ACL.",
       "Privilegios Linux": "Auditoría interna: permisos `sudo`, tareas `cron`/`systemd`, variable `PATH` y servicios locales.",
+      "Permisos Linux": "Revisión de privilegios locales en Linux: `sudo -l`, tareas `cron`/`systemd`, bits SUID, capacidades y grupos.",
       "Privilegios Windows": "Arquitectura de privilegios Windows: tokens de acceso, servicios locales, parches y permisos NTFS.",
+      "Permisos Windows": "Revisión de privilegios locales en Windows: tokens (`SeImpersonate`, `SeBackup`), servicios sin comillas, parches y permisos NTFS.",
       "Configuración segura": "Revisión de configuraciones por defecto, archivos de respaldo olvidados y exposición innecesaria.",
       "Criptografía y certificados": "TLS/OpenSSL, certificados PKCS#12 (`.pfx`), claves SSH/GPG y gestión de secretos.",
+      "Certificados": "Auditoría de certificados TLS/X.509, almacenes `.pfx`, claves privadas y plantillas de inscripción en ADCS.",
       "DNS y virtual hosts": "Registros DNS, transferencias de zona (`AXFR`), resolución interna y configuración de `/etc/hosts`.",
       "Subida de archivos": "Validación de extensiones, tipos MIME, magic bytes y aislamiento de directorios de carga.",
       "Contenedores": "Namespaces, cgroups, contenedores Docker/LXD, volúmenes montados y separación host-contenedor.",
       "FTP e IIS": "Protocolo FTP (acceso anónimo y modos) y relación con la raíz web en servidores IIS.",
       "NFS": "Protocolo NFS: revisión de `/etc/exports`, mapeo de UIDs y permisos en recursos montados.",
       "Port forwarding": "Reenvío de puertos local/remoto para inspeccionar servicios enlazados únicamente a `127.0.0.1`.",
+      "Proxies y servicios internos": "Pivoting, reenvío de puertos (`ssh -L`, `ligolo-ng`, `chisel`), SSRF y acceso a servicios enlazados a `127.0.0.1`.",
       "Active Directory": "Fundamentos de dominio: árbol LDAP, usuarios, grupos, unidades organizativas, SYSVOL y WinRM.",
       "Kerberos y LDAP": "Flujo Kerberos (TGT, TGS, SPNs, preautenticación) y consultas estructuradas en LDAP.",
+      "Kerberos": "Autenticación Kerberos: tickets TGT/TGS, cuentas con SPN, preautenticación, delegación y reloj del dominio.",
       "ACLs y GPO": "Listas de control de acceso (DACL/ACE), herencia de permisos en objetos de dominio y políticas GPO.",
+      "Permisos de dominio": "Auditoría de DACLs/ACEs (`GenericAll`, `WriteOwner`, `WriteDacl`), pertenencia a grupos y rutas de privilegio en AD.",
       "ADCS y certificados": "Servicios de certificados de Active Directory (ADCS), plantillas de certificados y autenticación con PKI.",
-      "Bases de datos": "Motores SQL (MSSQL/MySQL) y NoSQL (MongoDB): autenticación, consultas parametrizadas y esquemas internos.",
+      "Bases de datos": "Motores SQL (MSSQL/MySQL/PostgreSQL) y NoSQL (MongoDB): autenticación, consultas parametrizadas y esquemas internos.",
       "Servicios de correo": "Protocolos SMTP, IMAP y POP3, cuentas del sistema y flujos de entrega de correo.",
       "Inclusión de archivos": "Inclusión local/remota en PHP, normalización de rutas y revisión de registros del servidor.",
-      "Deserialización": "Serialización segura en Java (Jackson) y validación de estructuras JSON/YAML.",
+      "Inclusión y lectura de archivos": "Lectura de archivos del servidor (LFI/path traversal), normalización de rutas, wrappers y revisión de código fuente.",
+      "Deserialización": "Serialización segura en Java/PHP/.NET/Python y validación estricta de estructuras serializadas.",
       "SSRF y proxies": "Peticiones del lado del servidor (SSRF), proxies inversos (Nginx/Tomcat) y validación de URLs.",
       "Monitoreo y SNMP": "Protocolo SNMP (MIBs, OIDs, comunidades) y segregación de paneles de supervisión.",
       "Arquitectura de binarios": "Gestión de memoria en C/C++, registros x86-64 y protecciones modernas (ASLR, NX).",
-      "XML / XXE": "Procesamiento seguro de documentos XML y deshabilitación de entidades externas."
+      "Análisis de binarios": "Inspección estática y dinámica de ejecutables (`strings`, `objdump`, `gdb`), librerías compartidas y protecciones de memoria.",
+      "Auditoría de contraseñas": "Identificación de hashes, políticas de complejidad, reutilización de credenciales y análisis offline con `hashcat`/`john`.",
+      "XML / XXE": "Procesamiento seguro de documentos XML y deshabilitación de entidades externas.",
+      "Procesamiento XML": "Parsers XML, entidades externas (XXE), XPath y validación estricta de documentos recibidos por la aplicación."
     };
 
     const ICONS = {
       check: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`,
       chevronRight: `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`,
       chevronLeft: `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>`,
+      external: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
+      lock: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="10" x="5" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
+      unlock: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="10" x="5" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>`,
+      arrowUp: `<svg class="ui-icon-xs dir-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>`,
+      arrowDown: `<svg class="ui-icon-xs dir-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m18 13-6 6-6-6"/></svg>`,
+      note: `<svg class="ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
+      play: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
       linux: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>`,
       windows: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="12" x2="12" y1="3" y2="21"/></svg>`,
       ad: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4"/><path d="M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>`
@@ -319,12 +375,20 @@
     const validModuleKeys = new Set(PLAN_MONTHS.flatMap((month) =>
       month.modules.map((_, index) => `${month.id}:${index}`)));
     const scheduledMachines = MACHINES.filter((machine) => MONTH_BY_ID.has(machine.month));
+    const oscpOnlyMachines = MACHINES.filter((machine) => !MONTH_BY_ID.has(machine.month));
+    const domainTotals = {
+      linux: MACHINES.filter((m) => m.cat === "linux").length,
+      windows: MACHINES.filter((m) => m.cat === "windows").length,
+      ad: MACHINES.filter((m) => m.cat === "ad").length
+    };
 
     function loadInitialProgress() {
       const validNames = new Map(MACHINES.map((m) => [m.name.toLowerCase(), m.id]));
       const validIds = new Set(MACHINES.map((m) => m.id));
       const done = new Set();
       const modulesDone = new Set();
+      const hints = new Set();
+      const notes = {};
 
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -332,7 +396,13 @@
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed.done)) parsed.done.forEach((id) => { if (validIds.has(id)) done.add(id); });
           if (Array.isArray(parsed.modulesDone)) parsed.modulesDone.filter((k) => validModuleKeys.has(k)).forEach((k) => modulesDone.add(k));
-          return { done, modulesDone };
+          if (Array.isArray(parsed.hints)) parsed.hints.forEach((id) => { if (validIds.has(id) && done.has(id)) hints.add(id); });
+          if (parsed.notes && typeof parsed.notes === "object") {
+            Object.entries(parsed.notes).forEach(([id, txt]) => {
+              if (validIds.has(id) && typeof txt === "string" && txt.trim()) notes[id] = txt;
+            });
+          }
+          return { done, modulesDone, hints, notes };
         }
         // Migración automática si el usuario ya tenía progreso en Cuaderno CPTS
         const legacyRaw = localStorage.getItem(LEGACY_CPTS_KEY);
@@ -351,7 +421,7 @@
           }
         }
       } catch {}
-      return { done, modulesDone };
+      return { done, modulesDone, hints, notes };
     }
 
     const loaded = loadInitialProgress();
@@ -372,7 +442,12 @@
       view: "roadmap",
       menuOpen: false,
       search: "",
+      cat: "all",
+      level: "all",
+      origin: "all",
+      gateFilterId: null,
       pendingOnly: false,
+      mapPhase: null,
       page: Math.floor(Math.max(0, MACHINES.indexOf(firstPending)) / PAGE_SIZE),
       selectedId: firstPending ? firstPending.id : "",
       opener: "list",
@@ -381,7 +456,9 @@
       planMonth: getDefaultOpenMonthId(loaded.done, loaded.modulesDone),
       planDetail: null,
       done: loaded.done,
-      modulesDone: loaded.modulesDone
+      modulesDone: loaded.modulesDone,
+      hints: loaded.hints,
+      notes: loaded.notes
     };
 
     const viewRoadmapEl = document.getElementById("view-roadmap");
@@ -394,6 +471,10 @@
     const searchEl = document.getElementById("search");
     const searchBoxEl = document.getElementById("search-box");
     const clearSearchBtn = document.getElementById("clear-search");
+    const catFilterEl = document.getElementById("cat-filter");
+    const levelFilterEl = document.getElementById("level-filter");
+    const originFilterEl = document.getElementById("origin-filter");
+    const gateFilterBtn = document.getElementById("gate-filter-btn");
     const pendingBtn = document.getElementById("pending-only");
     const menuToggleBtn = document.getElementById("menu-toggle");
     const optionsMenuEl = document.getElementById("options-menu");
@@ -419,6 +500,31 @@
     let toastTimer = null;
     let toastActionHandler = null;
 
+    function getMachineUrl(m) {
+      return m.url || `${HTB_BASE}${encodeURIComponent(m.name)}`;
+    }
+
+    function getMachineDesc(m) {
+      if (m.desc) return m.desc;
+      const env = m.os || catMeta(m.cat).full;
+      const label = m.oscpLabels?.length ? m.oscpLabels.join(" · ") : "OSCP+";
+      const focus = m.skills.length
+        ? m.skills.slice(0, 3).join(", ").toLowerCase()
+        : "enumeración de servicios y escalada de privilegios";
+      return `Laboratorio complementario ${label} en ${env} (${m.difficulty}) enfocado en ${focus}.`;
+    }
+
+    function getMachineReport(m) {
+      if (m.report) return m.report;
+      if (m.cat === "ad") {
+        return "Documenta el inventario de identidades, relaciones y permisos de dominio verificados, la evidencia reproducible de cada salto y las acciones de remediación en GPO/ACLs.";
+      }
+      if (m.cat === "windows") {
+        return "Registra servicios y versiones identificadas, el vector de acceso inicial con evidencia y la revisión de privilegios locales en Windows junto con su remediación.";
+      }
+      return "Registra puertos y aplicaciones descubiertas, la evidencia reproducible del acceso inicial y las medidas concretas para cerrar la escalada de privilegios en Linux.";
+    }
+
     function setMenuOpen(open) {
       state.menuOpen = open;
       optionsMenuEl.hidden = !open;
@@ -427,9 +533,15 @@
     }
 
     function saveProgress() {
+      const cleanNotes = {};
+      Object.entries(state.notes).forEach(([id, txt]) => {
+        if (typeof txt === "string" && txt.trim()) cleanNotes[id] = txt;
+      });
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         done: [...state.done],
-        modulesDone: [...state.modulesDone]
+        modulesDone: [...state.modulesDone],
+        hints: [...state.hints].filter((id) => state.done.has(id)),
+        notes: cleanNotes
       }));
     }
 
@@ -469,13 +581,23 @@
     }
 
     function matches(m) {
+      if (state.cat !== "all" && m.cat !== state.cat) return false;
+      if (state.level !== "all" && m.difficulty !== state.level) return false;
+      if (state.origin === "cpts" && !MONTH_BY_ID.has(m.month)) return false;
+      if (state.origin === "oscp" && MONTH_BY_ID.has(m.month)) return false;
+      if (state.origin === "capstone" && !capstoneGateById.has(m.id)) return false;
+      if (state.gateFilterId) {
+        const g = gateById.get(state.gateFilterId);
+        if (g && !g.prereqs.includes(m.id) && !machineMatchesGateAccept(m, g)) return false;
+      }
       if (state.pendingOnly && state.done.has(m.id)) return false;
       if (state.search) {
         const q = normalizeSearch(state.search);
         const conceptsText = getStudyConcepts(m).join(" ");
         const meta = catMeta(m.cat);
         const monthObj = MONTH_BY_ID.get(m.month);
-        const hay = `${m.name} ${m.os || ""} ${m.desc || ""} ${m.skills.join(" ")} ${(m.relatedTopics || []).join(" ")} ${conceptsText} ${m.report || ""} ${m.difficulty} ${meta.full} ${monthObj ? monthObj.name : ""}`;
+        const userNote = state.notes[m.id] || "";
+        const hay = `${m.name} ${m.os || ""} ${getMachineDesc(m)} ${m.skills.join(" ")} ${(m.relatedTopics || []).join(" ")} ${conceptsText} ${m.report || ""} ${userNote} ${m.difficulty} ${meta.full} ${monthObj ? monthObj.name : ""}`;
         if (!normalizeSearch(hay).includes(q)) return false;
       }
       return true;
@@ -488,103 +610,474 @@
     function renderHeaderProgress() {
       const total = MACHINES.length;
       const completed = state.done.size;
-      overallProgressEl.textContent = `${completed} / ${total} máquinas`;
+      const cptsDone = scheduledMachines.filter((m) => state.done.has(m.id)).length;
+      overallProgressEl.textContent = `CPTS ${cptsDone}/${scheduledMachines.length} · Total ${completed}/${total}`;
       progressBarEl.setAttribute("aria-valuemax", String(total));
       progressBarEl.setAttribute("aria-valuenow", String(completed));
       progressFillEl.style.transform = `scaleX(${completed / total})`;
 
-      const hasAnyProgress = state.done.size > 0 || state.modulesDone.size > 0;
+      const hasNotes = Object.values(state.notes).some((v) => v && v.trim());
+      const hasAnyProgress = state.done.size > 0 || state.modulesDone.size > 0 || state.hints.size > 0 || hasNotes;
       resetBtn.disabled = !hasAnyProgress;
       if (!hasAnyProgress) clearResetConfirm();
     }
 
     function renderRoadmapFilters(filteredCount) {
       const hasFilter =
+        state.cat !== "all" ||
+        state.level !== "all" ||
+        state.origin !== "all" ||
+        Boolean(state.gateFilterId) ||
         state.pendingOnly ||
         state.search.length > 0;
 
+      catFilterEl.value = state.cat;
+      levelFilterEl.value = state.level;
+      originFilterEl.value = state.origin;
+      pendingBtn.setAttribute("aria-pressed", String(state.pendingOnly));
       searchBoxEl.classList.toggle("has-value", state.search.length > 0);
       clearAllFiltersBtn.hidden = !hasFilter;
+
+      const activeEval = getActiveGateEval();
+      const targetGate = state.gateFilterId
+        ? gateById.get(state.gateFilterId)
+        : (activeEval && !activeEval.unlocked && !activeEval.completed ? activeEval.gate : null);
+
+      if (targetGate) {
+        const capName = machinesById.get(targetGate.capstoneId)?.name || "reto";
+        const isActive = state.gateFilterId === targetGate.id;
+        gateFilterBtn.hidden = false;
+        gateFilterBtn.dataset.targetGate = targetGate.id;
+        gateFilterBtn.textContent = `Desbloquean ${capName}`;
+        gateFilterBtn.setAttribute("aria-pressed", String(isActive));
+      } else {
+        gateFilterBtn.hidden = true;
+        gateFilterBtn.dataset.targetGate = "";
+        gateFilterBtn.setAttribute("aria-pressed", "false");
+      }
 
       resultsCountEl.textContent = hasFilter
         ? `${filteredCount} de ${MACHINES.length}`
         : `${MACHINES.length} máquinas`;
     }
 
+    const MASTERY_STAGES = [
+      { id: "stage-1", label: "Etapa 1 · Easy → Medium", short: "Easy → Med" },
+      { id: "stage-2", label: "Etapa 2 · AD → Hard / Insane", short: "AD → Insane" }
+    ];
+
+    const MASTERY_GATES = [
+      {
+        id: "gate-linux-base",
+        stage: "stage-1",
+        capstoneId: "cronos",
+        title: "Linux: Servicios + DNS + SQL",
+        combines: "Reconocimiento de red, DNS interno, bases de datos SQL y tareas cron en Linux.",
+        required: 2,
+        prereqs: ["lame", "shocker", "bashed", "oscp-traverxec"],
+        accept: { cats: ["linux"], diffs: ["Easy"], skills: ["SMB / Samba", "Scripts CGI", "Ejecución de comandos", "Inyección de comandos", "Enumeración web", "DNS y virtual hosts", "Servicios y red"] }
+      },
+      {
+        id: "gate-web-files",
+        stage: "stage-1",
+        capstoneId: "seal",
+        title: "Web: Archivos + Proxies + Contenedores",
+        combines: "Subida y lectura de archivos, proxies inversos (Nginx/Tomcat) y automatización Linux.",
+        required: 2,
+        prereqs: ["nibbles", "networked", "tabby", "oscp-goodgames"],
+        accept: { cats: ["linux"], diffs: ["Easy"], skills: ["Subida de archivos", "Inclusión de archivos", "Inclusión y lectura de archivos", "Contenedores", "CMS y paneles", "Aplicaciones web"] }
+      },
+      {
+        id: "gate-windows-base",
+        stage: "stage-1",
+        capstoneId: "jeeves",
+        title: "Windows: IIS + SMB + Tokens",
+        combines: "Servicios web Windows, SMB/IIS, flujos NTFS, credenciales y privilegios de token.",
+        required: 2,
+        prereqs: ["blue", "devel", "bounty", "oscp-love"],
+        accept: { cats: ["windows"], diffs: ["Easy"] }
+      },
+      {
+        id: "gate-pivoting",
+        stage: "stage-1",
+        capstoneId: "forge",
+        title: "Pivoting: SSRF + Servicios internos",
+        combines: "Túneles SSH/port forwarding, SSRF hacia servicios locales y auditoría de código interno.",
+        required: 2,
+        prereqs: ["openadmin", "buff", "poison", "oscp-pandora"],
+        accept: { cats: ["linux", "windows"], diffs: ["Easy", "Medium"], skills: ["Port forwarding", "Proxies y servicios internos", "SSRF y proxies", "Inclusión de archivos", "Inclusión y lectura de archivos"] }
+      },
+      {
+        id: "gate-ad-base",
+        stage: "stage-2",
+        capstoneId: "cascade",
+        title: "AD Base: LDAP + Kerberos + SYSVOL",
+        combines: "Enumeración LDAP/SYSVOL, Kerberos, comparticiones SMB y objetos eliminados en dominio.",
+        required: 3,
+        prereqs: ["active", "forest", "sauna", "timelapse"],
+        accept: { cats: ["ad"], diffs: ["Easy"] }
+      },
+      {
+        id: "gate-ad-corp",
+        stage: "stage-2",
+        capstoneId: "administrator",
+        title: "AD Corporativo: MSSQL + ADCS + ACLs",
+        combines: "Cadenas assume-breach de ACLs, Kerberos, MSSQL y plantillas de certificados ADCS.",
+        required: 3,
+        prereqs: ["resolute", "escapetwo", "escape", "oscp-streamio"],
+        accept: { cats: ["ad"], diffs: ["Easy", "Medium"], skills: ["ADCS y certificados", "Certificados", "Bases de datos", "Permisos de dominio", "ACLs y GPO", "Kerberos"] }
+      },
+      {
+        id: "gate-ad-hard",
+        stage: "stage-2",
+        capstoneId: "blackfield",
+        title: "Simulacro Avanzado: Dominio Hard",
+        combines: "Correlación de múltiples vectores de dominio, auditoría forense de respaldos y privilegios AD.",
+        required: 3,
+        prereqs: ["manager", "certified", "overwatch", "puppy"],
+        accept: { cats: ["ad"], diffs: ["Medium"] }
+      },
+      {
+        id: "gate-final",
+        stage: "stage-2",
+        capstoneId: "oscp-multimaster",
+        title: "Maestría Final: Multi-Vector CPTS/OSCP+",
+        combines: "Integración total de aplicaciones web, SQL, Kerberos, proxies y escalada en dominio exigente.",
+        required: 2,
+        prereqs: ["haze", "mantis", "ellingson", "oscp-search"],
+        accept: { cats: ["ad", "linux", "windows"], diffs: ["Hard"] }
+      }
+    ];
+
+    const capstoneGateById = new Map(MASTERY_GATES.map((g) => [g.capstoneId, g]));
+    const gateById = new Map(MASTERY_GATES.map((g) => [g.id, g]));
+
+    function findBlindReinforcement(machine) {
+      if (!machine) return null;
+      for (const alt of machine.alternatives || []) {
+        const altId = machineIdsByName.get(alt.name.toLowerCase());
+        if (altId && altId !== machine.id && !state.done.has(altId)) {
+          return machinesById.get(altId);
+        }
+      }
+      return MACHINES.find((cand) =>
+        cand.id !== machine.id &&
+        !state.done.has(cand.id) &&
+        cand.cat === machine.cat &&
+        cand.difficulty === machine.difficulty
+      ) || null;
+    }
+
+    function machineMatchesGateAccept(m, gate) {
+      if (!m || m.id === gate.capstoneId) return false;
+      if (gate.prereqs.includes(m.id)) return false;
+      const { cats, diffs, skills } = gate.accept || {};
+      if (cats && !cats.includes(m.cat)) return false;
+      if (diffs && !diffs.includes(m.difficulty)) return false;
+      if (skills && skills.length) {
+        const allSkills = [...(m.skills || []), ...(m.relatedTopics || [])];
+        if (!allSkills.some((s) => skills.includes(s))) return false;
+      }
+      return true;
+    }
+
+    function evaluateGate(gate, doneSet = state.done) {
+      const capstone = machinesById.get(gate.capstoneId);
+      const directDone = gate.prereqs.filter((id) => doneSet.has(id));
+      const extraDone = [...doneSet].filter((id) => machineMatchesGateAccept(machinesById.get(id), gate));
+      const progress = Math.min(gate.required, directDone.length + extraDone.length);
+      const totalCredits = directDone.length + extraDone.length;
+      const completed = doneSet.has(gate.capstoneId);
+      const unlocked = completed || totalCredits >= gate.required;
+      const nextPrereqId = gate.prereqs.find((id) => !doneSet.has(id)) || null;
+      return {
+        gate,
+        capstone,
+        directDone,
+        extraDone,
+        progress,
+        totalCredits,
+        required: gate.required,
+        unlocked,
+        completed,
+        nextPrereq: nextPrereqId ? machinesById.get(nextPrereqId) : null
+      };
+    }
+
+    function getActiveGateEval() {
+      const evals = MASTERY_GATES.map((g) => evaluateGate(g));
+      // Prefer first unlocked-but-not-completed capstone, else first incomplete gate
+      return evals.find((e) => e.unlocked && !e.completed)
+        || evals.find((e) => !e.completed)
+        || evals.at(-1);
+    }
+
     function nextPractice() {
       const recentIds = [...state.done].slice(-2);
       const last = machinesById.get(recentIds.at(-1));
-      const preceding = machinesById.get(recentIds.at(-2));
+      const activeEval = getActiveGateEval();
+      if (activeEval && !activeEval.completed) {
+        if (activeEval.unlocked) {
+          return { last, alternative: null, next: activeEval.capstone, gateEval: activeEval };
+        }
+        if (activeEval.nextPrereq) {
+          return { last, alternative: null, next: activeEval.nextPrereq, gateEval: activeEval };
+        }
+      }
       const remaining = getNextMachine();
       if (!remaining) return null;
-
-      const wasReinforcement = preceding?.alternatives.some(({ name }) => name.toLowerCase() === last?.name.toLowerCase());
-      const alternative = !wasReinforcement && last?.alternatives.find(({ name, level }) => {
-        const id = machineIdsByName.get(name.toLowerCase());
-        return id && !state.done.has(id) && level === last.difficulty;
-      });
-      const next = alternative ? machinesById.get(machineIdsByName.get(alternative.name.toLowerCase())) : remaining;
-      return { last, alternative, next };
+      return { last, alternative: null, next: remaining, gateEval: activeEval };
     }
 
-    function renderBranches(machine, preview) {
-      const options = preview ? machine.alternatives.slice(0, 1) : machine.alternatives;
-      if (!options.length) return "";
-      const items = options.map(({ name, focus, level }) => {
-        const id = machineIdsByName.get(name.toLowerCase());
-        const title = escapeHtml(id ? focus : `${focus} · Fuera del catálogo`);
-        const text = `${escapeHtml(name)}<small>${escapeHtml(level)}${state.done.has(id) ? " · completada" : ""}</small>`;
-        return id
-          ? `<button type="button" data-map-machine="${id}" title="${title}">${text}</button>`
-          : `<span title="${title}">${text}</span>`;
+    function renderGateBranch(ev, position, isWorkingGate) {
+      const { gate, extraDone, progress, required, nextPrereq, unlocked, completed } = ev;
+      const isActionBranch = isWorkingGate && !unlocked && !completed;
+      const items = gate.prereqs.map((id) => {
+        const m = machinesById.get(id);
+        if (!m) return "";
+        const isDone = state.done.has(id);
+        const isRec = isActionBranch && nextPrereq?.id === id;
+        const isChoice = isActionBranch && !isDone && !isRec;
+        const cls = [
+          "branch-node",
+          isDone ? "is-done" : "",
+          isRec ? "is-recommended" : "",
+          isChoice ? "is-action-choice" : ""
+        ].filter(Boolean).join(" ");
+        const roleHint = isRec
+          ? "Siguiente base recomendada para desbloquear"
+          : isChoice
+            ? "Opción activa para desbloquear"
+            : "Base/complemento para desbloquear";
+        const title = escapeHtml(`${m.name} (${m.difficulty}) · ${roleHint} ${ev.capstone.name}`);
+        return `<button type="button" class="${cls}" data-map-machine="${id}" title="${title}">
+          ${isDone ? ICONS.check : ""}<span>${escapeHtml(m.name)}</span><small>${escapeHtml(m.difficulty)}</small>
+        </button>`;
       }).join("");
-      return `<div class="branches"><span class="branch-label">${preview ? "Refuerzo" : "Alternativas"} de ${escapeHtml(machine.name)}</span><div class="branch-options">${items}</div></div>`;
+
+      const extraNote = extraDone.length ? ` (+${extraDone.length} extra)` : "";
+      const remaining = Math.max(0, required - progress);
+      let labelHtml;
+      let labelCls = "branch-label";
+
+      if (isActionBranch) {
+        const dirIcon = position === "bottom" ? ICONS.arrowUp : ICONS.arrowDown;
+        labelCls += " is-action";
+        labelHtml = `${dirIcon}<span>Haz ${remaining} para desbloquear (${progress}/${required}${extraNote})</span>`;
+      } else if (unlocked && !completed) {
+        labelCls += " is-ready";
+        labelHtml = `${ICONS.check}<span>Bases listas (${progress}/${required}${extraNote})</span>`;
+      } else if (completed) {
+        labelHtml = `${ICONS.check}<span>Bases completadas (${progress}/${required}${extraNote})</span>`;
+      } else {
+        labelHtml = `<span>Requiere ${required} bases (${progress}/${required})</span>`;
+      }
+
+      return `<div class="fish-branch is-${position}${isActionBranch ? " is-action-branch" : ""}">
+        <span class="${labelCls}">${labelHtml}</span>
+        <div class="branch-options">${items}</div>
+      </div>`;
     }
 
     function renderNextPractice() {
-      const practice = nextPractice();
-      if (!practice) {
-        nextPracticeEl.innerHTML = "<div><h2>Ruta terminada</h2><p>Completaste todas las máquinas del catálogo.</p></div>";
+      const evals = MASTERY_GATES.map((g) => evaluateGate(g));
+      const completedGates = evals.filter((e) => e.completed).length;
+      const activeEval = getActiveGateEval();
+      const allDone = state.done.size >= MACHINES.length;
+
+      if (allDone) {
+        nextPracticeEl.innerHTML = `<div class="map-heading-title"><h2>Ruta terminada</h2><p class="map-subtitle">Completaste las ${MACHINES.length} máquinas y los ${MASTERY_GATES.length} retos integradores CPTS + OSCP+.</p></div>`;
         return;
       }
-      const { last, alternative, next } = practice;
-      const upcoming = MACHINES.filter((m) => !state.done.has(m.id) && m.id !== next.id);
-      const stops = [
-        ...(last ? [{ machine: last, label: "Completada", kind: "past" }] : []),
-        { machine: next, label: alternative ? "Siguiente · refuerzo" : "Siguiente práctica", kind: "current" },
-        ...upcoming.slice(0, last ? 1 : 2).map((machine) => ({ machine, label: "En la ruta", kind: "future" }))
-      ];
+
+      const defaultStage = activeEval?.gate.stage || "stage-1";
+      const currentStage = state.mapPhase && MASTERY_STAGES.some((s) => s.id === state.mapPhase)
+        ? state.mapPhase
+        : defaultStage;
+
+      const stage1DoneCount = evals.filter((e) => e.gate.stage === "stage-1" && e.completed).length;
+      const stage2AnyProgress = evals.some((e) => e.gate.stage === "stage-2" && (e.totalCredits > 0 || e.completed));
+
+      const railHtml = MASTERY_STAGES.map((st, idx) => {
+        const stEvals = evals.filter((e) => e.gate.stage === st.id);
+        const stDone = stEvals.filter((e) => e.completed).length;
+        const isViewing = st.id === currentStage;
+        const isDone = stDone === stEvals.length;
+        const isLocked = idx === 1 && stage1DoneCount === 0 && !stage2AnyProgress;
+        const icon = isDone ? ICONS.check : isLocked ? ICONS.lock : "";
+        const cls = [
+          "phase-pill",
+          isViewing ? "is-viewing" : "",
+          isDone ? "is-done" : "",
+          isLocked ? "is-locked" : ""
+        ].filter(Boolean).join(" ");
+        return `<button type="button" class="${cls}" data-map-phase="${st.id}" aria-pressed="${isViewing}">
+          ${icon}<span>${st.label}</span><small>${stDone}/${stEvals.length}</small>
+        </button>`;
+      }).join("");
+
+      const stageEvals = evals.filter((e) => e.gate.stage === currentStage);
+      const workingEval = activeEval;
+      const actionTarget = workingEval && !workingEval.completed
+        ? (workingEval.unlocked ? workingEval.capstone : (workingEval.nextPrereq || workingEval.capstone))
+        : getNextMachine();
+
+      const subtitle = workingEval && !workingEval.completed
+        ? (workingEval.unlocked
+          ? `¡Reto desbloqueado! ${workingEval.capstone.name} (${workingEval.capstone.difficulty}) integra: ${workingEval.gate.combines}`
+          : `Siguiente paso: haz ${workingEval.required - workingEval.progress} base(s) resaltada(s) (o complemento equivalente) para desbloquear ${workingEval.capstone.name} (${workingEval.capstone.difficulty}).`)
+        : "Todos los retos integradores dominados · continúa con los complementos restantes del catálogo.";
 
       const previous = nextPracticeEl.querySelector("[data-next-machine]")?.dataset.nextMachine;
-      const advanced = previous && previous !== next.id;
+      const advanced = previous && actionTarget && previous !== actionTarget.id;
+
       nextPracticeEl.innerHTML = `
-        <div class="map-heading"><h2>Tu recorrido</h2><span>${escapeHtml(alternative?.focus || next.skills.slice(0, 2).join(" · "))}</span></div>
-        <ol class="spine${advanced ? " advanced" : ""}">
-          ${stops.map(({ machine, label, kind }) => `
-            <li class="station ${kind}">
-              <button type="button" class="station-stop" ${kind === "current" ? "data-next-machine" : "data-map-machine"}="${machine.id}">
-                <span class="station-label">${label}</span>
-                <strong>${escapeHtml(machine.name)}</strong>
-                <span class="station-meta">${escapeHtml(machine.os || catMeta(machine.cat).full)} · ${machine.difficulty}</span>
-              </button>
-              ${renderBranches(machine, kind === "future")}
-            </li>`).join("")}
-        </ol>`;
+        <div class="map-heading">
+          <div class="map-heading-title">
+            <h2>Tu recorrido · Retos integradores</h2>
+            <p class="map-subtitle">${escapeHtml(subtitle)}</p>
+          </div>
+          <div class="map-rail-row">
+            <div class="phase-rail" role="group" aria-label="Etapas de desbloqueo">
+              ${railHtml}
+            </div>
+            <div class="map-legend" aria-label="Estados del mapa">
+              <span class="legend-item"><i class="legend-swatch is-do" aria-hidden="true"></i>Hacer ahora</span>
+              <span class="legend-item"><i class="legend-swatch is-choice" aria-hidden="true"></i>Opción base</span>
+              <span class="legend-item"><i class="legend-swatch is-locked" aria-hidden="true"></i>Bloqueado</span>
+              <span class="legend-item"><i class="legend-swatch is-done" aria-hidden="true"></i>Dominado</span>
+            </div>
+          </div>
+        </div>
+
+        <ol class="fishbone${advanced ? " advanced" : ""}" aria-label="Espina de retos integradores">
+          ${(() => {
+            const stageWorkingEval = (workingEval && workingEval.gate.stage === currentStage && !workingEval.completed)
+              ? workingEval
+              : (stageEvals.find((e) => e.unlocked && !e.completed) || stageEvals.find((e) => !e.completed) || null);
+            return stageEvals.map((ev, index) => {
+            const { gate, capstone, unlocked, completed, progress, required } = ev;
+            const isWorking = stageWorkingEval && stageWorkingEval.gate.id === gate.id && !completed;
+            const remaining = Math.max(0, required - progress);
+            let stateClass = "is-locked";
+            let label = `Bloqueado · ${progress}/${required}`;
+            let icon = ICONS.lock;
+            let showMeter = false;
+
+            if (completed) {
+              stateClass = "is-past";
+              label = "Reto dominado";
+              icon = ICONS.check;
+            } else if (unlocked) {
+              stateClass = "is-current";
+              label = "Desbloqueado · Hazlo";
+              icon = ICONS.unlock;
+            } else if (isWorking) {
+              stateClass = "is-unlockable";
+              label = remaining === 1 ? `Bloqueado · falta 1` : `Bloqueado · faltan ${remaining}`;
+              icon = ICONS.lock;
+              showMeter = true;
+            }
+
+            const ribTop = index % 2 === 1;
+            const branchHtml = renderGateBranch(ev, ribTop ? "top" : "bottom", isWorking);
+            const btnAttr = stateClass === "is-current" ? "data-next-machine" : "data-map-machine";
+
+            return `
+              <li class="fish-col ${stateClass}">
+                <div class="fish-slot is-top">${ribTop ? branchHtml : ""}</div>
+                <div class="fish-backbone">
+                  <button type="button" class="station-stop" ${btnAttr}="${capstone.id}" title="${escapeHtml(gate.combines)}">
+                    <span class="station-label">${icon}<span>${label}</span></span>
+                    <strong>${escapeHtml(capstone.name)}</strong>
+                    <span class="station-meta">${escapeHtml(capstone.os || catMeta(capstone.cat).full)} · ${capstone.difficulty}</span>
+                    ${showMeter ? `<span class="station-meter" aria-hidden="true"><i style="transform:scaleX(${progress / required})"></i></span>` : ""}
+                  </button>
+                </div>
+                <div class="fish-slot is-bottom">${!ribTop ? branchHtml : ""}</div>
+              </li>
+            `;
+            }).join("");
+          })()}
+        </ol>
+
+        <div class="map-footer">
+          <div class="map-footer-top">
+            <div class="map-phase-stat">
+              <span>Retos dominados: ${completedGates} / ${MASTERY_GATES.length}</span>
+              <div class="map-phase-bar" aria-hidden="true">
+                <div class="map-phase-fill" style="transform: scaleX(${completedGates / MASTERY_GATES.length})"></div>
+              </div>
+            </div>
+            <div class="map-actions">
+              ${currentStage !== defaultStage ? `<button type="button" class="map-cta" data-reset-phase>Ir a mi etapa actual</button>` : ""}
+              ${actionTarget ? `<button type="button" class="map-cta" data-quick-done="${actionTarget.id}">
+                ${ICONS.check}<span>${!workingEval || workingEval.completed ? `Completar ${escapeHtml(actionTarget.name)}` : workingEval.unlocked ? `Completar reto ${escapeHtml(actionTarget.name)}` : `Completar base ${escapeHtml(actionTarget.name)}`}</span>
+              </button>` : ""}
+            </div>
+          </div>
+          ${(() => {
+            const cptsDone = scheduledMachines.filter((m) => state.done.has(m.id)).length;
+            const oscpDone = oscpOnlyMachines.filter((m) => state.done.has(m.id)).length;
+            const linuxDone = MACHINES.filter((m) => m.cat === "linux" && state.done.has(m.id)).length;
+            const winDone = MACHINES.filter((m) => m.cat === "windows" && state.done.has(m.id)).length;
+            const adDone = MACHINES.filter((m) => m.cat === "ad" && state.done.has(m.id)).length;
+            const blindDone = [...state.done].filter((id) => !state.hints.has(id)).length;
+            const hintDone = state.hints.size;
+            return `<div class="domain-strip" aria-label="Progreso por objetivo y dominio">
+              <span><strong>CPTS Core</strong> ${cptsDone}/${scheduledMachines.length}</span>
+              <span><strong>OSCP+</strong> ${oscpDone}/${oscpOnlyMachines.length}</span>
+              <span class="domain-sep" aria-hidden="true">·</span>
+              <span>Linux ${linuxDone}/${domainTotals.linux}</span>
+              <span>Windows ${winDone}/${domainTotals.windows}</span>
+              <span>AD ${adDone}/${domainTotals.ad}</span>
+              ${state.done.size ? `<span class="domain-sep" aria-hidden="true">·</span><span>A ciegas ${blindDone}${hintDone ? ` · Con pista ${hintDone}` : ""}</span>` : ""}
+            </div>`;
+          })()}
+        </div>
+      `;
     }
 
-    function setMachineDone(id, completed) {
-      if (completed) state.done.add(id);
-      else state.done.delete(id);
+    function setMachineDone(id, completed, source = "detail") {
+      const lockedBefore = completed
+        ? new Set(MASTERY_GATES.filter((g) => !evaluateGate(g, state.done).unlocked).map((g) => g.id))
+        : null;
+
+      if (completed) {
+        state.done.add(id);
+      } else {
+        state.done.delete(id);
+        state.hints.delete(id);
+      }
+
+      let newlyUnlocked = null;
+      if (completed && lockedBefore) {
+        const hit = MASTERY_GATES.find((g) => lockedBefore.has(g.id) && evaluateGate(g, state.done).unlocked && !state.done.has(g.capstoneId));
+        if (hit) newlyUnlocked = evaluateGate(hit, state.done);
+      }
+
+      if (newlyUnlocked && state.gateFilterId === newlyUnlocked.gate.id) {
+        state.gateFilterId = null;
+      }
 
       if (state.view === "plan") {
         saveProgress();
-        returnToMonth(id);
-        return;
+        render();
+        if (newlyUnlocked) {
+          const cap = newlyUnlocked.capstone;
+          showToast(`¡Reto desbloqueado! ${cap.name} (${cap.difficulty}) ya está lista.`, "Abrir reto", () => {
+            state.view = "roadmap";
+            state.planDetail = null;
+            openMachine(cap.id, "map");
+          });
+        }
+        return newlyUnlocked;
       }
 
-      if (completed) {
-        state.inspecting = false;
-        if (!state.search) {
+      const stayedInDetail = state.inspecting;
+      if (completed && source === "map" && !stayedInDetail) {
+        state.mapPhase = null;
+        if (!state.search && state.cat === "all" && state.level === "all" && state.origin === "all" && !state.gateFilterId) {
           const next = nextPractice()?.next;
           const index = next ? MACHINES.filter(matches).findIndex((m) => m.id === next.id) : -1;
           if (index >= 0) state.page = Math.floor(index / PAGE_SIZE);
@@ -593,25 +1086,117 @@
       saveProgress();
       render();
 
-      if (completed) {
-        (nextPracticeEl.querySelector("[data-next-machine]") || nextPracticeEl).focus();
+      if (newlyUnlocked) {
+        const cap = newlyUnlocked.capstone;
+        showToast(`¡Reto desbloqueado! ${cap.name} (${cap.difficulty}) ya está lista.`, "Abrir reto", () => {
+          openMachine(cap.id, "map");
+        });
+      }
+
+      if (completed && source === "map" && !stayedInDetail) {
+        (nextPracticeEl.querySelector("[data-next-machine]") || nextPracticeEl.querySelector(".branch-node.is-recommended") || nextPracticeEl).focus({ preventScroll: true });
       } else {
         const detailButton = document.querySelector(`[data-toggle-done][data-id="${id}"]`);
         const rowCheckbox = document.getElementById(`chk-${id}`);
-        (detailButton?.getClientRects().length ? detailButton : rowCheckbox)?.focus();
+        (detailButton?.getClientRects().length ? detailButton : rowCheckbox)?.focus({ preventScroll: true });
       }
+      return newlyUnlocked;
+    }
+
+    function renderGateCallout(m) {
+      const ownGate = capstoneGateById.get(m.id);
+      if (ownGate) {
+        const ev = evaluateGate(ownGate);
+        const statusText = ev.completed
+          ? "Reto integrador dominado"
+          : ev.unlocked
+            ? `Reto desbloqueado (${ev.totalCredits}/${ev.required} bases o complementos)`
+            : `Reto bloqueado · completa ${ev.required - ev.progress} base(s) o complemento(s) equivalente(s)`;
+        const extraTxt = ev.extraDone.length
+          ? ` También cuentan ${ev.extraDone.length} complemento(s) extra del catálogo que ya resolviste.`
+          : "";
+        return `
+          <div class="detail-gate-box${ev.unlocked ? " is-unlocked" : ""}">
+            <div class="detail-gate-head">
+              <span>${ev.completed ? ICONS.check : ev.unlocked ? ICONS.unlock : ICONS.lock} ${escapeHtml(statusText)}</span>
+              <span>${escapeHtml(ownGate.title)}</span>
+            </div>
+            <p class="detail-gate-copy"><strong>Integra:</strong> ${escapeHtml(ownGate.combines)}${escapeHtml(extraTxt)}</p>
+            <div class="gate-chip-list">
+              ${ownGate.prereqs.map((pid) => {
+                const pm = machinesById.get(pid);
+                if (!pm) return "";
+                const pdone = state.done.has(pid);
+                return `<button type="button" class="gate-chip${pdone ? " is-done" : ""}" data-open-alt="${pid}">
+                  ${pdone ? ICONS.check : ""}<span>${escapeHtml(pm.name)}</span><small>${pm.difficulty}</small>
+                </button>`;
+              }).join("")}
+            </div>
+            ${!ev.completed ? `<div class="detail-gate-footer">
+              <button type="button" class="gate-filter-link" data-filter-gate="${ownGate.id}">
+                <span>Ver todos los complementos que desbloquean ${escapeHtml(m.name)}</span>${ICONS.chevronRight}
+              </button>
+            </div>` : ""}
+          </div>
+        `;
+      }
+
+      const feedsGates = MASTERY_GATES.filter((g) => g.prereqs.includes(m.id) || machineMatchesGateAccept(m, g));
+      if (!feedsGates.length) return "";
+      return `
+        <div class="detail-gate-box">
+          <div class="detail-gate-head">
+            <span>Aporta a desbloquear reto integrador</span>
+          </div>
+          <div class="gate-chip-list">
+            ${feedsGates.slice(0, 2).map((g) => {
+              const ev = evaluateGate(g);
+              const cap = ev.capstone;
+              const badge = ev.completed ? "Dominada" : ev.unlocked ? "Desbloqueada" : `${ev.progress}/${ev.required}`;
+              return `<button type="button" class="gate-chip${ev.unlocked ? " is-done" : ""}" data-open-alt="${cap.id}">
+                ${ev.completed ? ICONS.check : ev.unlocked ? ICONS.unlock : ICONS.lock}<span>${escapeHtml(cap.name)} (${cap.difficulty}) · ${badge}</span>
+              </button>`;
+            }).join("")}
+          </div>
+        </div>
+      `;
     }
 
     function renderDetail(m, host, fromPlan = false) {
-
+      if (!m) {
+        host.replaceChildren();
+        return;
+      }
       const isDone = state.done.has(m.id);
+      const isHint = isDone && state.hints.has(m.id);
+      const reinforcement = isHint ? findBlindReinforcement(m) : null;
+      const savedNote = state.notes[m.id] || "";
       const meta = catMeta(m.cat);
       const concepts = getStudyConcepts(m);
+      const desc = getMachineDesc(m);
+      const report = getMachineReport(m);
+      const htbUrl = getMachineUrl(m);
+      const monthObj = MONTH_BY_ID.get(m.month);
+      const originLabel = capstoneGateById.has(m.id)
+        ? `Reto integrador · ${monthObj ? monthObj.short : "OSCP+"}`
+        : monthObj
+          ? `Ruta CPTS · ${monthObj.short}`
+          : (m.oscpLabels?.length ? `Complemento ${m.oscpLabels.join(" · ")}` : "Complemento OSCP+");
+      const alts = m.alternatives || [];
+
       host.innerHTML = `
         <div class="detail-sheet-bar">
           <button type="button" class="btn-secondary" data-close-detail>
             ${ICONS.chevronLeft} ${fromPlan ? "Volver a " + MONTH_BY_ID.get(state.planMonth).name : "Volver a máquinas"}
           </button>
+          <div class="detail-ext-links">
+            <a class="btn-secondary" href="${escapeHtml(htbUrl)}" target="_blank" rel="noopener noreferrer">
+              <span>Abrir en HTB</span>${ICONS.external}
+            </a>
+            ${m.writeup ? `<a class="btn-secondary" href="${escapeHtml(m.writeup)}" target="_blank" rel="noopener noreferrer" title="Referencia en video si te atoras">
+              ${ICONS.play}<span>Guía video</span>
+            </a>` : ""}
+          </div>
         </div>
 
         <div class="detail-top-meta">
@@ -619,21 +1204,40 @@
             <span class="os-meta">${meta.icon}<span>${escapeHtml(m.os || meta.full)}</span></span>
             <span class="detail-sep">·</span>
             <span class="os-meta"><i aria-hidden="true" class="level-dot diff-${m.difficulty.toLowerCase()}"></i><span>${m.difficulty}</span></span>
+            <span class="detail-sep">·</span>
+            <span class="origin-tag">${escapeHtml(originLabel)}</span>
           </div>
-
         </div>
 
         <div class="detail-header">
           <h2 class="detail-title">${escapeHtml(m.name)}</h2>
-          ${m.desc ? `<p class="detail-desc">${escapeHtml(m.desc)}</p>` : ""}
+          <p class="detail-desc">${escapeHtml(desc)}</p>
           <div class="detail-actions">
-            <button type="button" class="btn-secondary" data-toggle-done data-id="${m.id}" aria-pressed="${isDone}">
-              ${isDone ? "Desmarcar completada" : "Marcar completada"}
+            <button type="button" class="btn-primary${isDone ? " is-completed" : ""}" data-toggle-done data-id="${m.id}" aria-pressed="${isDone}">
+              ${isDone ? ICONS.check : ""}<span>${isDone ? "Completada (desmarcar)" : "Marcar completada"}</span>
             </button>
+            ${isDone ? `
+              <div class="solve-mode-group" role="group" aria-label="Cómo la resolviste">
+                <button type="button" class="solve-mode-btn${!isHint ? " is-active" : ""}" data-solve-mode="blind" data-id="${m.id}" aria-pressed="${!isHint}">A ciegas</button>
+                <button type="button" class="solve-mode-btn is-hint${isHint ? " is-active" : ""}" data-solve-mode="hint" data-id="${m.id}" aria-pressed="${isHint}">Con pista</button>
+              </div>
+            ` : ""}
           </div>
+          ${reinforcement ? `
+            <div class="hint-reinforce-bar">
+              <span>Resuelta con pista · refuerza la técnica a ciegas en:</span>
+              <button type="button" class="gate-chip" data-open-alt="${reinforcement.id}">
+                <span>${escapeHtml(reinforcement.name)}</span><small>${reinforcement.difficulty}</small>${ICONS.chevronRight}
+              </button>
+            </div>
+          ` : ""}
         </div>
 
-        <p class="detail-topics">${escapeHtml(m.skills.join(" · "))}</p>
+        ${m.skills.length ? `<ul class="detail-topics-list" aria-label="Temas clave">
+          ${m.skills.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
+        </ul>` : ""}
+
+        ${renderGateCallout(m)}
 
         <div class="study-notes">
           ${concepts.length ? `<section>
@@ -642,7 +1246,47 @@
               ${concepts.map((c) => `<li>${formatInlineCode(c)}</li>`).join("")}
             </ul>
           </section>` : ""}
-          ${m.report ? `<section><h3>Qué documentar</h3><p>${escapeHtml(m.report)}</p></section>` : ""}
+
+          <section>
+            <h3>Qué documentar (criterio CPTS / OSCP+)</h3>
+            <p class="study-report-text">${escapeHtml(report)}</p>
+          </section>
+
+          <section class="personal-notes-section">
+            <div class="personal-notes-head">
+              <h3><label for="note-${m.id}">Mis notas y hallazgos</label></h3>
+              <span class="note-status" data-note-status aria-live="polite">${savedNote ? "Guardado localmente" : ""}</span>
+            </div>
+            <textarea
+              id="note-${m.id}"
+              class="detail-notes-input"
+              data-note-id="${m.id}"
+              rows="3"
+              placeholder="Anota vector inicial, comandos clave, qué faltó enumerar o la ruta a tu nota en Obsidian..."
+            >${escapeHtml(savedNote)}</textarea>
+          </section>
+
+          ${alts.length ? `<section>
+            <h3>Ramas y refuerzo a ciegas</h3>
+            <div class="detail-alts">
+              ${alts.map(({ name, focus, level, os, url }) => {
+                const altId = machineIdsByName.get(name.toLowerCase());
+                const altDone = altId ? state.done.has(altId) : false;
+                const altMeta = `${os ? os + " · " : ""}${level}${altDone ? " · completada" : ""}`;
+                if (altId) {
+                  return `<button type="button" class="detail-alt-row" data-open-alt="${altId}">
+                    <span class="detail-alt-main"><strong>${escapeHtml(name)}</strong><span>${escapeHtml(focus)}</span></span>
+                    <span class="detail-alt-meta"><span>${escapeHtml(altMeta)}</span>${ICONS.chevronRight}</span>
+                  </button>`;
+                }
+                const altHref = url || `${HTB_BASE}${encodeURIComponent(name)}`;
+                return `<a class="detail-alt-row" href="${escapeHtml(altHref)}" target="_blank" rel="noopener noreferrer">
+                  <span class="detail-alt-main"><strong>${escapeHtml(name)}</strong><span>${escapeHtml(focus)}</span></span>
+                  <span class="detail-alt-meta"><span>${escapeHtml(altMeta)}</span>${ICONS.external}</span>
+                </a>`;
+              }).join("")}
+            </div>
+          </section>` : ""}
         </div>
       `;
     }
@@ -681,7 +1325,15 @@
           ${pageItems.map((machine) => {
             const { id, name, cat, difficulty } = machine;
             const checked = state.done.has(id);
+            const isHint = checked && state.hints.has(id);
+            const hasNote = Boolean(state.notes[id]?.trim());
             const environment = machine.os || catMeta(cat).label;
+            const trackLabel = capstoneGateById.has(id)
+              ? "Reto"
+              : MONTH_BY_ID.has(machine.month)
+                ? "CPTS"
+                : "OSCP+";
+            const trackCls = capstoneGateById.has(id) ? "row-track is-capstone" : "row-track";
             return `
               <li class="machine-row ${checked ? "is-done" : ""}" id="row-${id}" data-row-id="${id}">
                 <label class="step-node" data-stop-select>
@@ -690,7 +1342,12 @@
                   <span class="sr-only">Marcar ${escapeHtml(name)} como completada</span>
                 </label>
                 <button class="machine-open" type="button" data-machine="${id}">
-                  <span class="row-name">${escapeHtml(name)}</span>
+                  <span class="row-title-wrap">
+                    <span class="row-name">${escapeHtml(name)}</span>
+                    <span class="${trackCls}">${trackLabel}</span>
+                    ${isHint ? `<span class="row-hint-tag">Con pista</span>` : ""}
+                    ${hasNote ? `<span class="row-note-icon" title="Tiene notas guardadas">${ICONS.note}</span>` : ""}
+                  </span>
                   <span class="machine-environment">${escapeHtml(environment)}${cat === "ad" && environment !== "AD" ? " · AD" : ""}</span>
                   <span class="machine-level diff-${difficulty.toLowerCase()}">${difficulty}</span>
                   <span class="row-chevron" aria-hidden="true">${ICONS.chevronRight}</span>
@@ -714,8 +1371,9 @@
       const doneBoxes = monthBoxes.filter((m) => state.done.has(m.id)).length;
       const doneModules = month.modules.filter((_, i) => state.modulesDone.has(`${month.id}:${i}`)).length;
       const doneScheduled = scheduledMachines.filter((m) => state.done.has(m.id)).length;
-      const practice = nextPractice();
-      const showReinforcement = practice?.alternative && practice.last.month === month.id && practice.next.id !== nextBox?.id;
+
+      const hintedBox = monthBoxes.find((m) => state.done.has(m.id) && state.hints.has(m.id) && findBlindReinforcement(m));
+      const blindTarget = hintedBox ? findBlindReinforcement(hintedBox) : null;
 
       viewPlanEl.innerHTML = `
         <div class="plan-workspace">
@@ -730,15 +1388,19 @@
             </label>
             <h3 class="agenda-title">${escapeHtml(month.title)}</h3>
             <p class="month-goal">${escapeHtml(month.goal)}</p>
-            ${showReinforcement ? `<button class="btn-secondary reinforcement" data-open-machine="${practice.next.id}">Reforzar ${escapeHtml(practice.last.name)} con ${escapeHtml(practice.next.name)}</button>` : ""}
+            ${blindTarget ? `<button type="button" class="btn-secondary reinforcement" data-open-machine="${blindTarget.id}">Reforzar ${escapeHtml(hintedBox.name)} a ciegas con ${escapeHtml(blindTarget.name)}</button>` : ""}
             ${monthBoxes.length ? `
               <h4>Máquinas <small>${doneBoxes}/${monthBoxes.length}</small></h4>
               <ul class="agenda-machines">${monthBoxes.map((m) => {
-                const status = state.done.has(m.id) ? "Completada" : nextBox === m ? "Siguiente del mes" : "";
+                const status = state.done.has(m.id)
+                  ? (state.hints.has(m.id) ? "Con pista" : "A ciegas")
+                  : nextBox === m
+                    ? "Siguiente del mes"
+                    : "";
                 return `<li><button type="button" data-open-machine="${m.id}" class="agenda-machine ${nextBox === m ? "next" : ""}">
                   <strong>${escapeHtml(m.name)}</strong>
                   <span>${escapeHtml(m.os || catMeta(m.cat).label)} · <span class="diff-${m.difficulty.toLowerCase()}">${m.difficulty}</span></span>
-                  <small>${status}</small>
+                  <small class="${state.hints.has(m.id) ? "is-hint-text" : ""}">${status}</small>
                 </button></li>`;
               }).join("")}</ul>` : ""}
             ${month.modules.length ? `
@@ -754,8 +1416,6 @@
                   </label></li>`;
                 }).join("")}
               </ul>` : ""}
-
-
           </section>
           <aside class="plan-aside" aria-label="Rutina de estudio">
             <div>
@@ -772,7 +1432,6 @@
               <h3>Regla al atorarse</h3>
               <p class="aside-copy">Tras dos sesiones sin evidencia nueva, consulta una pista mínima, identifica qué faltó enumerar y repite la técnica en una máquina similar a ciegas.</p>
             </div>
-
           </aside>
         </div>
       `;
@@ -795,12 +1454,13 @@
     }
 
     function openMachine(id, opener) {
+      if (!machinesById.has(id)) return;
       state.selectedId = id;
       state.opener = opener;
       state.inspecting = true;
       render();
       window.scrollTo(0, 0);
-      detailPaneEl.querySelector("[data-close-detail]").focus({ preventScroll: true });
+      detailPaneEl.querySelector("[data-close-detail]")?.focus({ preventScroll: true });
     }
 
     function closeMachine() {
@@ -816,11 +1476,57 @@
     function resetAllFilters() {
       state.page = 0;
       state.search = "";
+      state.cat = "all";
+      state.level = "all";
+      state.origin = "all";
+      state.gateFilterId = null;
       state.pendingOnly = false;
       searchEl.value = "";
-
+      catFilterEl.value = "all";
+      levelFilterEl.value = "all";
+      originFilterEl.value = "all";
       pendingBtn.setAttribute("aria-pressed", "false");
+      gateFilterBtn.setAttribute("aria-pressed", "false");
       render();
+    }
+
+    function openCatalogForGate(gateId) {
+      if (!gateById.has(gateId)) return;
+      state.view = "roadmap";
+      state.planDetail = null;
+      state.inspecting = false;
+      state.page = 0;
+      state.search = "";
+      state.cat = "all";
+      state.level = "all";
+      state.origin = "all";
+      state.pendingOnly = false;
+      state.gateFilterId = gateId;
+      searchEl.value = "";
+      render();
+      document.querySelector(".catalog-tools")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function setSolveMode(id, mode) {
+      if (!state.done.has(id)) return;
+      if (mode === "hint") state.hints.add(id);
+      else state.hints.delete(id);
+      saveProgress();
+      render();
+      document.querySelector(`[data-solve-mode="${mode}"][data-id="${id}"]`)?.focus({ preventScroll: true });
+    }
+
+    function handleNoteInput(e) {
+      const ta = e.target.closest?.("[data-note-id]");
+      if (!ta) return;
+      const id = ta.dataset.noteId;
+      const val = ta.value;
+      if (val.trim()) state.notes[id] = val;
+      else delete state.notes[id];
+      saveProgress();
+      renderHeaderProgress();
+      const statusEl = ta.closest(".personal-notes-section")?.querySelector("[data-note-status]");
+      if (statusEl) statusEl.textContent = val.trim() ? "Guardado localmente" : "";
     }
 
     // Header view tabs
@@ -855,7 +1561,31 @@
       }
     });
 
+    // Fishbone map interactions
     nextPracticeEl.addEventListener("click", (event) => {
+      const phaseBtn = event.target.closest("[data-map-phase]");
+      if (phaseBtn) {
+        state.mapPhase = phaseBtn.dataset.mapPhase;
+        renderNextPractice();
+        return;
+      }
+      if (event.target.closest("[data-reset-phase]")) {
+        state.mapPhase = null;
+        renderNextPractice();
+        return;
+      }
+      const quickDone = event.target.closest("[data-quick-done]");
+      if (quickDone) {
+        const id = quickDone.dataset.quickDone;
+        const unlocked = setMachineDone(id, true, "map");
+        if (!unlocked) {
+          const name = machinesById.get(id)?.name || "Máquina";
+          showToast(`${name} completada · avance registrado.`, "Deshacer", () => {
+            setMachineDone(id, false, "map");
+          });
+        }
+        return;
+      }
       const button = event.target.closest("[data-next-machine], [data-map-machine]");
       if (button) openMachine(button.dataset.nextMachine || button.dataset.mapMachine, "map");
     });
@@ -863,7 +1593,7 @@
     // Roadmap list interactions
     roadmapEl.addEventListener("change", (e) => {
       if (!e.target.matches(".machine-check")) return;
-      setMachineDone(e.target.dataset.id, e.target.checked);
+      setMachineDone(e.target.dataset.id, e.target.checked, "list");
     });
 
     roadmapEl.addEventListener("click", (e) => {
@@ -883,28 +1613,45 @@
         return;
       }
 
+      const gateFilterLink = e.target.closest("[data-filter-gate]");
+      if (gateFilterLink) {
+        openCatalogForGate(gateFilterLink.dataset.filterGate);
+        return;
+      }
+
+      const altBtn = e.target.closest("[data-open-alt]");
+      if (altBtn) {
+        openMachine(altBtn.dataset.openAlt, state.opener);
+        return;
+      }
+
+      const solveBtn = e.target.closest("[data-solve-mode]");
+      if (solveBtn) {
+        setSolveMode(solveBtn.dataset.id, solveBtn.dataset.solveMode);
+        return;
+      }
+
       const toggleDoneBtn = e.target.closest("[data-toggle-done]");
       if (toggleDoneBtn) {
         const id = toggleDoneBtn.dataset.id;
         setMachineDone(id, !state.done.has(id));
-        return;
       }
-
     });
+    detailPaneEl.addEventListener("input", handleNoteInput);
 
     // Plan view interactions
     function returnToMonth(id) {
       state.planDetail = null;
       render();
       const button = viewPlanEl.querySelector(`[data-open-machine="${id}"]`);
-      (button || viewPlanEl.querySelector("#plan-month")).focus();
+      (button || viewPlanEl.querySelector("#plan-month"))?.focus();
     }
 
     viewPlanEl.addEventListener("change", (e) => {
       if (e.target.id === "plan-month") {
         state.planMonth = e.target.value;
         renderPlan();
-        viewPlanEl.querySelector("#plan-month").focus();
+        viewPlanEl.querySelector("#plan-month")?.focus();
         return;
       }
       if (!e.target.matches(".module-input")) return;
@@ -922,6 +1669,23 @@
         returnToMonth(state.planDetail);
         return;
       }
+      const gateFilterLink = e.target.closest("[data-filter-gate]");
+      if (gateFilterLink) {
+        openCatalogForGate(gateFilterLink.dataset.filterGate);
+        return;
+      }
+      const altBtn = e.target.closest("[data-open-alt]");
+      if (altBtn) {
+        state.planDetail = altBtn.dataset.openAlt;
+        renderPlan();
+        viewPlanEl.querySelector("[data-close-detail]")?.focus();
+        return;
+      }
+      const solveBtn = e.target.closest("[data-solve-mode]");
+      if (solveBtn) {
+        setSolveMode(solveBtn.dataset.id, solveBtn.dataset.solveMode);
+        return;
+      }
       if (e.target.closest("[data-toggle-done]")) {
         const id = state.planDetail;
         setMachineDone(id, !state.done.has(id));
@@ -931,10 +1695,11 @@
       if (!chip) return;
       state.planDetail = chip.dataset.openMachine;
       renderPlan();
-      viewPlanEl.querySelector("[data-close-detail]").focus();
+      viewPlanEl.querySelector("[data-close-detail]")?.focus();
     });
+    viewPlanEl.addEventListener("input", handleNoteInput);
 
-    // Filters
+    // Filters & Pagination
     function goToPage(page) {
       const filtered = MACHINES.filter(matches);
       state.page = Math.max(0, Math.min(page, Math.ceil(filtered.length / PAGE_SIZE) - 1));
@@ -944,6 +1709,7 @@
     }
     pagePrevEl.addEventListener("click", () => goToPage(state.page - 1));
     pageNextEl.addEventListener("click", () => goToPage(state.page + 1));
+
     searchEl.addEventListener("input", (e) => {
       state.page = 0;
       state.search = e.target.value.trim();
@@ -958,6 +1724,32 @@
       render();
     });
 
+    catFilterEl.addEventListener("change", (e) => {
+      state.page = 0;
+      state.cat = e.target.value;
+      render();
+    });
+
+    levelFilterEl.addEventListener("change", (e) => {
+      state.page = 0;
+      state.level = e.target.value;
+      render();
+    });
+
+    originFilterEl.addEventListener("change", (e) => {
+      state.page = 0;
+      state.origin = e.target.value;
+      render();
+    });
+
+    gateFilterBtn.addEventListener("click", () => {
+      const targetId = gateFilterBtn.dataset.targetGate;
+      if (!targetId) return;
+      state.page = 0;
+      state.gateFilterId = state.gateFilterId === targetId ? null : targetId;
+      render();
+    });
+
     pendingBtn.addEventListener("click", () => {
       state.page = 0;
       state.pendingOnly = !state.pendingOnly;
@@ -967,13 +1759,19 @@
 
     clearAllFiltersBtn.addEventListener("click", resetAllFilters);
 
-    // Export / Import JSON
+    // Export / Import JSON (v3 incluye hints y notas personales, compatible con v2)
     exportBtn.addEventListener("click", () => {
+      const cleanNotes = {};
+      Object.entries(state.notes).forEach(([id, txt]) => {
+        if (typeof txt === "string" && txt.trim()) cleanNotes[id] = txt;
+      });
       const payload = {
-        version: 2,
+        version: 3,
         exportedAt: new Date().toISOString(),
         done: [...state.done],
-        modulesDone: [...state.modulesDone]
+        modulesDone: [...state.modulesDone],
+        hints: [...state.hints].filter((id) => state.done.has(id)),
+        notes: cleanNotes
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -983,7 +1781,7 @@
       a.click();
       URL.revokeObjectURL(url);
       setMenuOpen(false);
-      showToast("Progreso exportado en JSON.");
+      showToast("Progreso y notas exportados en JSON.");
     });
 
     importBtn.addEventListener("click", () => {
@@ -1003,11 +1801,25 @@
         }
         if (data.done) state.done = new Set(data.done.filter((id) => machinesById.has(id)));
         if (data.modulesDone) state.modulesDone = new Set(data.modulesDone.filter((key) => validModuleKeys.has(key)));
+        state.hints = new Set(
+          Array.isArray(data.hints)
+            ? data.hints.filter((id) => machinesById.has(id) && state.done.has(id))
+            : []
+        );
+        const restoredNotes = {};
+        if (data.notes && typeof data.notes === "object") {
+          Object.entries(data.notes).forEach(([id, txt]) => {
+            if (machinesById.has(id) && typeof txt === "string" && txt.trim()) restoredNotes[id] = txt;
+          });
+        }
+        state.notes = restoredNotes;
         state.planMonth = getDefaultOpenMonthId(state.done, state.modulesDone);
         state.planDetail = null;
+        state.mapPhase = null;
+        state.gateFilterId = null;
         saveProgress();
         render();
-        showToast("Progreso restaurado correctamente.");
+        showToast("Progreso y notas restaurados correctamente.");
       } catch {
         showToast("Selecciona un respaldo de progreso válido.");
       } finally {
@@ -1017,7 +1829,8 @@
 
     // Safe two-step reset with Undo
     resetBtn.addEventListener("click", () => {
-      if (state.done.size === 0 && state.modulesDone.size === 0) return;
+      const hasNotes = Object.values(state.notes).some((v) => v && v.trim());
+      if (state.done.size === 0 && state.modulesDone.size === 0 && state.hints.size === 0 && !hasNotes) return;
       if (!state.confirmReset) {
         state.confirmReset = true;
         resetLabel.textContent = "Confirmar reinicio";
@@ -1026,14 +1839,22 @@
       }
       const prevDone = [...state.done];
       const prevMods = [...state.modulesDone];
+      const prevHints = [...state.hints];
+      const prevNotes = { ...state.notes };
       state.done.clear();
       state.modulesDone.clear();
+      state.hints.clear();
+      state.notes = {};
+      state.mapPhase = null;
+      state.gateFilterId = null;
       saveProgress();
       setMenuOpen(false);
       render();
       showToast("Progreso reiniciado.", "Deshacer", () => {
         state.done = new Set(prevDone);
         state.modulesDone = new Set(prevMods);
+        state.hints = new Set(prevHints);
+        state.notes = prevNotes;
         saveProgress();
         render();
       });
@@ -1042,9 +1863,10 @@
     // Keyboard shortcuts
     document.addEventListener("keydown", (e) => {
       const tag = document.activeElement?.tagName;
-      const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+      const isTextInput = tag === "INPUT" || tag === "TEXTAREA";
 
-      if (e.key === "/" && !isTyping && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      if (e.key === "/" && !isTextInput && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        setMenuOpen(false);
         state.view = "roadmap";
         state.planDetail = null;
         state.inspecting = false;
@@ -1055,6 +1877,10 @@
       }
 
       if (e.key === "Escape") {
+        if (tag === "TEXTAREA") {
+          document.activeElement.blur();
+          return;
+        }
         if (state.menuOpen) {
           setMenuOpen(false);
           menuToggleBtn.focus();
@@ -1070,6 +1896,7 @@
         }
         if (document.activeElement === searchEl) {
           if (state.search) {
+            state.page = 0;
             state.search = "";
             searchEl.value = "";
             render();
@@ -1080,11 +1907,13 @@
         return;
       }
 
-      if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !isTyping && e.target.closest?.(".machine-open")) {
+      if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !isTextInput && tag !== "SELECT") {
+        const openBtn = document.activeElement?.closest?.(".machine-open") || e.target?.closest?.(".machine-open");
+        if (!openBtn) return;
         const filtered = MACHINES.filter(matches);
         if (!filtered.length) return;
         e.preventDefault();
-        const idx = filtered.findIndex((m) => m.id === e.target.closest(".machine-open").dataset.machine);
+        const idx = filtered.findIndex((m) => m.id === openBtn.dataset.machine);
         const nextIdx = e.key === "ArrowDown"
           ? Math.min(filtered.length - 1, idx + 1)
           : Math.max(0, idx - 1);
@@ -1100,10 +1929,10 @@
     // Navigation belongs to the current tab. Progress stays in the original local backup format.
     const navigationKey = `${STORAGE_KEY}:navigation:${location.pathname}`;
     window.addEventListener("pagehide", () => {
-      const { view, planMonth, planDetail, search, pendingOnly, page, inspecting, selectedId, opener } = state;
+      const { view, planMonth, planDetail, search, cat, level, origin, gateFilterId, pendingOnly, mapPhase, page, inspecting, selectedId, opener } = state;
       try {
         sessionStorage.setItem(navigationKey, JSON.stringify({
-          view, planMonth, planDetail, search, pendingOnly, page, inspecting, selectedId, opener
+          view, planMonth, planDetail, search, cat, level, origin, gateFilterId, pendingOnly, mapPhase, page, inspecting, selectedId, opener
         }));
       } catch { /* Storage can be unavailable in private browsing. */ }
     });
@@ -1114,6 +1943,11 @@
       if (MONTH_BY_ID.has(nav.planMonth)) state.planMonth = nav.planMonth;
       if (machinesById.has(nav.planDetail)) state.planDetail = nav.planDetail;
       if (typeof nav.search === "string") state.search = nav.search;
+      if (["all", "linux", "windows", "ad"].includes(nav.cat)) state.cat = nav.cat;
+      if (["all", ...difficultyOrder].includes(nav.level)) state.level = nav.level;
+      if (["all", "cpts", "oscp", "capstone"].includes(nav.origin)) state.origin = nav.origin;
+      if (gateById.has(nav.gateFilterId)) state.gateFilterId = nav.gateFilterId;
+      if (MASTERY_STAGES.some((s) => s.id === nav.mapPhase)) state.mapPhase = nav.mapPhase;
       if (Number.isSafeInteger(nav.page) && nav.page >= 0) state.page = nav.page;
       state.pendingOnly = nav.pendingOnly === true;
       if (machinesById.has(nav.selectedId)) {
@@ -1123,6 +1957,9 @@
       }
     } catch { /* Start at the next pending machine if navigation data is unreadable. */ }
     searchEl.value = state.search;
+    catFilterEl.value = state.cat;
+    levelFilterEl.value = state.level;
+    originFilterEl.value = state.origin;
     pendingBtn.setAttribute("aria-pressed", String(state.pendingOnly));
 
     render();

@@ -1,0 +1,108 @@
+# Nmap 7.95 scan initiated Mon Dec  7 19:54:31 2026 as: nmap -p445 --script=smb* -Pn -n -sS -sCV --min-rate=10000 -oN InformationGathering/445_SMB.txt 10.129.111.121
+Nmap scan report for 10.129.111.121
+Host is up (0.17s latency).
+
+PORT    STATE SERVICE      VERSION
+445/tcp open  microsoft-ds Windows 7 Professional 7601 Service Pack 1 microsoft-ds (workgroup: WORKGROUP)
+Service Info: Host: HARIS-PC; OS: Windows; CPE: cpe:/o:microsoft:windows
+
+Host script results:
+| smb-ls: Volume \\10.129.111.121\Share
+| SIZE   TIME                 FILENAME
+| <DIR>  2017-07-14T13:48:44  .
+| <DIR>  2017-07-14T13:48:44  ..
+| 
+| 
+| Volume \\10.129.111.121\Users
+| SIZE   TIME                 FILENAME
+| <DIR>  2009-07-14T03:20:08  .
+| <DIR>  2009-07-14T03:20:08  ..
+| <DIR>  2009-07-14T03:20:08  Public
+| <DIR>  2009-07-14T03:20:08  Public\Documents
+| <DIR>  2009-07-14T03:20:08  Public\Downloads
+| <DIR>  2009-07-14T03:20:08  Public\Music
+| <DIR>  2009-07-14T03:20:08  Public\Pictures
+| <DIR>  2011-04-12T07:51:29  Public\Recorded TV
+| <DIR>  2009-07-14T03:20:08  Public\Videos
+|_
+|_smb-vuln-ms10-061: NT_STATUS_OBJECT_NAME_NOT_FOUND
+| smb-brute: 
+|_  guest:<blank> => Valid credentials
+|_smb-print-text: false
+| smb-vuln-ms17-010: 
+|   VULNERABLE:
+|   Remote Code Execution vulnerability in Microsoft SMBv1 servers (ms17-010)
+|     State: VULNERABLE
+|     IDs:  CVE:CVE-2017-0143
+|     Risk factor: HIGH
+|       A critical remote code execution vulnerability exists in Microsoft SMBv1
+|        servers (ms17-010).
+|           
+|     Disclosure date: 2017-03-14
+|     References:
+|       https://blogs.technet.microsoft.com/msrc/2017/05/12/customer-guidance-for-wannacrypt-attacks/
+|       https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-0143
+|_      https://technet.microsoft.com/en-us/library/security/ms17-010.aspx
+|_smb-vuln-ms10-054: false
+| smb-security-mode: 
+|   account_used: guest
+|   authentication_level: user
+|   challenge_response: supported
+|_  message_signing: disabled (dangerous, but default)
+| smb-protocols: 
+|   dialects: 
+|     NT LM 0.12 (SMBv1) [dangerous, but default]
+|     2:0:2
+|_    2:1:0
+| smb2-time: 
+|   date: 2026-12-08T03:54:11
+|_  start_date: 2026-12-08T03:24:06
+| smb-enum-shares: 
+|   account_used: guest
+|   \\10.129.111.121\ADMIN$: 
+|     Type: STYPE_DISKTREE_HIDDEN
+|     Comment: Remote Admin
+|     Anonymous access: <none>
+|     Current user access: <none>
+|   \\10.129.111.121\C$: 
+|     Type: STYPE_DISKTREE_HIDDEN
+|     Comment: Default share
+|     Anonymous access: <none>
+|     Current user access: <none>
+|   \\10.129.111.121\IPC$: 
+|     Type: STYPE_IPC_HIDDEN
+|     Comment: Remote IPC
+|     Anonymous access: READ
+|     Current user access: READ/WRITE
+|   \\10.129.111.121\Share: 
+|     Type: STYPE_DISKTREE
+|     Comment: 
+|     Anonymous access: <none>
+|     Current user access: READ
+|   \\10.129.111.121\Users: 
+|     Type: STYPE_DISKTREE
+|     Comment: 
+|     Anonymous access: <none>
+|_    Current user access: READ
+|_smb-flood: ERROR: Script execution failed (use -d to debug)
+| smb2-security-mode: 
+|   2:1:0: 
+|_    Message signing enabled but not required
+|_smb-mbenum: Not a master or backup browser
+| smb2-capabilities: 
+|   2:0:2: 
+|     Distributed File System
+|   2:1:0: 
+|     Distributed File System
+|     Leasing
+|_    Multi-credit operations
+| smb-os-discovery: 
+|   OS: Windows 7 Professional 7601 Service Pack 1 (Windows 7 Professional 6.1)
+|   OS CPE: cpe:/o:microsoft:windows_7::sp1:professional
+|   Computer name: haris-PC
+|   NetBIOS computer name: HARIS-PC\x00
+|   Workgroup: WORKGROUP\x00
+|_  System time: 2026-12-08T04:04:37+00:00
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Mon Dec  7 20:06:43 2026 -- 1 IP address (1 host up) scanned in 731.95 seconds
