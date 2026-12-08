@@ -1,0 +1,372 @@
+ALTERNATIVAS DE PRÁCTICA PARA CPTS Y OSCP+
+Revisión del 7 de diciembre de 2026.
+
+Dos máquinas de HTB por ficha, fuera de la ruta principal.
+El nivel y el entorno se muestran incluso cuando difieren de la máquina original.
+La disponibilidad de máquinas retiradas depende del plan y de la rotación de HTB.
+
+Lame
+  Irked · Easy · Linux — Servicio de red heredado
+    https://app.hackthebox.com/machines/163
+  Traverxec · Easy · Linux — Inventario de versiones de servicios
+    https://app.hackthebox.com/machines/217
+
+Beep
+  Backdoor · Easy · Linux — Lectura de archivos en aplicación web
+    https://app.hackthebox.com/machines/416
+  Pandora · Easy · Linux — Correlación de servicios y credenciales
+    https://app.hackthebox.com/machines/423
+
+Enigma
+  Squashed · Easy · Linux — Enumeración de recursos NFS
+    https://app.hackthebox.com/machines/514
+  Horizontall · Easy · Linux — Servicios internos y aplicación web
+    https://app.hackthebox.com/machines/374
+
+Shocker
+  Previse · Easy · Linux — Inyección de comandos en web
+    https://app.hackthebox.com/machines/373
+  Knife · Easy · Linux — Ejecución de comandos y permisos sudo
+    https://app.hackthebox.com/machines/347
+
+Bashed
+  Traceback · Easy · Linux — Descubrimiento de utilidades web expuestas
+    https://app.hackthebox.com/machines/233
+  Headless · Easy · Linux — Enumeración web e inyección de comandos
+    https://app.hackthebox.com/machines/594
+
+Nibbles
+  Blunder · Easy · Linux — Enumeración de CMS y sudo
+    https://app.hackthebox.com/machines/254
+  SwagShop · Easy · Linux — Panel CMS y permisos sudo
+    https://app.hackthebox.com/machines/188
+
+Sense
+  Sau · Easy · Linux — Panel de monitoreo y enumeración HTTP
+    https://app.hackthebox.com/machines/551
+  Netmon · Easy · Windows — Panel de monitoreo y archivos de configuración
+    https://app.hackthebox.com/machines/177
+
+Valentine
+  LaCasaDePapel · Easy · Linux — Certificados TLS y servicios expuestos
+    https://app.hackthebox.com/machines/181
+  Traverxec · Easy · Linux — Credenciales de archivos y acceso SSH
+    https://app.hackthebox.com/machines/217
+
+FriendZone
+  Trick · Easy · Linux — DNS y rutas web
+    https://app.hackthebox.com/machines/477
+  Bank · Easy · Linux — Virtual hosts y manejo de archivos
+    https://app.hackthebox.com/machines/26
+
+Networked
+  Bank · Easy · Linux — Validación de subidas
+    https://app.hackthebox.com/machines/26
+  Usage · Easy · Linux — Subida de archivos en un panel web
+    https://app.hackthebox.com/machines/597
+
+OpenAdmin
+  Horizontall · Easy · Linux — Servicios internos y reenvío de puertos
+    https://app.hackthebox.com/machines/374
+  Pandora · Easy · Linux — Aplicación de administración accesible internamente
+    https://app.hackthebox.com/machines/423
+
+Tabby
+  Backdoor · Easy · Linux — Lectura de archivos en aplicación web
+    https://app.hackthebox.com/machines/416
+  MonitorsTwo · Easy · Linux — Aplicaciones web en contenedores
+    https://app.hackthebox.com/machines/539
+
+Academy
+  CozyHosting · Easy · Linux — Información de depuración y credenciales
+    https://app.hackthebox.com/machines/559
+  Devvortex · Easy · Linux — Exposición de configuración y credenciales web
+    https://app.hackthebox.com/machines/577
+
+Blue
+  Legacy · Easy · Windows — Enumeración de SMB en Windows heredado
+    https://app.hackthebox.com/machines/2
+  Bastion · Easy · Windows — Enumeración SMB y acceso a archivos
+    https://app.hackthebox.com/machines/186
+
+Devel
+  Grandpa · Easy · Windows — IIS heredado
+    https://app.hackthebox.com/machines/13
+  Jerry · Easy · Windows — Despliegue de archivos en servidor web Windows
+    https://app.hackthebox.com/machines/144
+
+Optimum
+  Netmon · Easy · Windows — Inventario de versión y panel web Windows
+    https://app.hackthebox.com/machines/177
+  Jerry · Easy · Windows — Servicio web Windows y configuración de administración
+    https://app.hackthebox.com/machines/144
+
+Bounty
+  Grandpa · Easy · Windows — IIS y métodos WebDAV
+    https://app.hackthebox.com/machines/13
+  Love · Easy · Windows — Validación de subidas en aplicación Windows
+    https://app.hackthebox.com/machines/344
+
+Granny
+  Grandpa · Easy · Windows — IIS y WebDAV
+    https://app.hackthebox.com/machines/13
+  Jerry · Easy · Windows — Administración y despliegue web en Windows
+    https://app.hackthebox.com/machines/144
+
+Arctic
+  Jerry · Easy · Windows — Panel de aplicaciones Java en Windows
+    https://app.hackthebox.com/machines/144
+  ServMon · Easy · Windows — Inventario de software y servicios web Windows
+    https://app.hackthebox.com/machines/240
+
+Remote
+  Driver · Easy · Windows — Panel web Windows y archivos compartidos
+    https://app.hackthebox.com/machines/387
+  Netmon · Easy · Windows — Aplicación administrativa Windows y recuperación de configuración
+    https://app.hackthebox.com/machines/177
+
+Buff
+  ServMon · Easy · Windows — Servicio Windows accesible localmente
+    https://app.hackthebox.com/machines/240
+  Netmon · Easy · Windows — Aplicación Windows y configuración de servicios
+    https://app.hackthebox.com/machines/177
+
+Active
+  Cicada · Easy · Windows AD — Recursos SMB y cuentas de dominio
+    https://app.hackthebox.com/machines/627
+  Retro · Easy · Windows AD — Comparticiones SMB e identidades de dominio
+    https://app.hackthebox.com/machines/671
+
+Forest
+  Cicada · Easy · Windows AD — Enumeración de usuarios y recursos del dominio
+    https://app.hackthebox.com/machines/627
+  Fluffy · Easy · Windows AD — Inventario de relaciones y permisos de AD
+    https://app.hackthebox.com/machines/662
+
+Sauna
+  Baby · Easy · Windows AD — Enumeración LDAP y cuentas del dominio
+    https://app.hackthebox.com/machines/739
+  Cicada · Easy · Windows AD — Descubrimiento de cuentas y credenciales en AD
+    https://app.hackthebox.com/machines/627
+
+Return
+  Baby · Easy · Windows AD — Credenciales de dominio y privilegios Windows
+    https://app.hackthebox.com/machines/739
+  Cicada · Easy · Windows AD — Grupos y privilegios del sistema en un dominio
+    https://app.hackthebox.com/machines/627
+
+Support
+  Fluffy · Easy · Windows AD — Permisos de objetos del dominio
+    https://app.hackthebox.com/machines/662
+  Retro · Easy · Windows AD — Enumeración SMB en un dominio
+    https://app.hackthebox.com/machines/671
+
+Timelapse
+  Fluffy · Easy · Windows AD — Certificados y permisos de dominio
+    https://app.hackthebox.com/machines/662
+  Retro · Easy · Windows AD — SMB y certificados de dominio
+    https://app.hackthebox.com/machines/671
+
+Cronos
+  Europa · Medium · Linux — Inyección SQL y tareas programadas
+    https://app.hackthebox.com/machines/27
+  Jupiter · Medium · Linux — Inyección SQL y revisión de tareas locales
+    https://app.hackthebox.com/machines/545
+
+Jarvis
+  Magic · Medium · Linux — Inyección SQL y ejecutables privilegiados
+    https://app.hackthebox.com/machines/241
+  Jupiter · Medium · Linux — Consultas SQL y permisos locales
+    https://app.hackthebox.com/machines/545
+
+SolidState
+  RedCross · Medium · Linux — Servicios de correo y permisos locales
+    https://app.hackthebox.com/machines/162
+  Passage · Medium · Linux — Credenciales a partir de mensajes y servicios locales
+    https://app.hackthebox.com/machines/275
+
+SneakyMailer
+  RedCross · Medium · Linux — Correo y correlación de servicios
+    https://app.hackthebox.com/machines/162
+  Trickster · Medium · Linux — Reutilización de credenciales y permisos sudo
+    https://app.hackthebox.com/machines/626
+
+Poison
+  Nineveh · Medium · Linux — Inclusión de archivos y servicios web
+    https://app.hackthebox.com/machines/54
+  Timing · Medium · Linux — Inclusión de archivos y revisión de fuentes
+    https://app.hackthebox.com/machines/421
+
+Tartarsauce
+  Tenten · Medium · Linux — WordPress y manejo de archivos
+    https://app.hackthebox.com/machines/8
+  Surveillance · Medium · Linux — CMS y herramientas administrativas locales
+    https://app.hackthebox.com/machines/580
+
+Popcorn
+  Magic · Medium · Linux — Validación de archivos subidos
+    https://app.hackthebox.com/machines/241
+  Haircut · Medium · Linux — Descubrimiento de rutas y acceso a archivos web
+    https://app.hackthebox.com/machines/21
+
+Mango
+  Node · Medium · Linux — MongoDB y análisis de credenciales
+    https://app.hackthebox.com/machines/110
+  Health · Medium · Linux — Bases de datos y reutilización de credenciales
+    https://app.hackthebox.com/machines/491
+
+Time
+  Ophiuchi · Medium · Linux — Deserialización en Java
+    https://app.hackthebox.com/machines/315
+  Tenet · Medium · Linux — Deserialización del lado del servidor
+    https://app.hackthebox.com/machines/309
+
+Pit
+  Monitored · Medium · Linux — SNMP y panel de monitoreo
+    https://app.hackthebox.com/machines/583
+  Mentor · Medium · Linux — SNMP, credenciales y servicios web
+    https://app.hackthebox.com/machines/518
+
+Ready
+  Builder · Medium · Linux — Servicio de desarrollo en contenedores
+    https://app.hackthebox.com/machines/591
+  Trickster · Medium · Linux — Aplicación web, credenciales y contenedores
+    https://app.hackthebox.com/machines/626
+
+Seal
+  LogForge · Medium · Linux — Tomcat y enumeración de la aplicación
+    https://app.hackthebox.com/machines/428
+  Retired · Medium · Linux — NGINX y manejo de enlaces simbólicos
+    https://app.hackthebox.com/machines/456
+
+Forge
+  OnlyForYou · Medium · Linux — SSRF y revisión de código Python
+    https://app.hackthebox.com/machines/540
+  Health · Medium · Linux — SSRF y aplicación interna
+    https://app.hackthebox.com/machines/491
+
+Clicker
+  Slonik · Medium · Linux — NFS, bases de datos y tareas locales
+    https://www.hackthebox.com/machines/slonik
+  Magic · Medium · Linux — Aplicación SQL y privilegios locales
+    https://app.hackthebox.com/machines/241
+
+Bastard
+  Bart · Medium · Windows — Aplicaciones web y permisos Windows
+    https://app.hackthebox.com/machines/128
+  Sniper · Medium · Windows — Aplicación PHP y privilegios Windows
+    https://app.hackthebox.com/machines/211
+
+Jeeves
+  Atom · Medium · Windows — Infraestructura de desarrollo y credenciales
+    https://app.hackthebox.com/machines/340
+  Worker · Medium · Windows — Automatización de desarrollo en Windows
+    https://app.hackthebox.com/machines/270
+
+Aragog
+  DevOops · Medium · Linux — Procesamiento de XML en aplicaciones web
+    https://app.hackthebox.com/machines/140
+  BountyHunter · Easy · Linux — Revisión de entradas XML y XXE
+    https://app.hackthebox.com/machines/359
+
+Silo
+  Giddy · Medium · Windows — Enumeración de bases de datos en Windows
+    https://app.hackthebox.com/machines/153
+  Signed · Medium · Windows AD — MSSQL y permisos de servicio Windows
+    https://app.hackthebox.com/machines/775
+
+Resolute
+  StreamIO · Medium · Windows AD — Enumeración de dominio y permisos de grupos
+    https://app.hackthebox.com/machines/474
+  Intelligence · Medium · Windows AD — Cuentas de dominio y permisos delegados
+    https://app.hackthebox.com/machines/357
+
+Cascade
+  Voleur · Medium · Windows AD — Archivos y credenciales de dominio
+    https://app.hackthebox.com/machines/670
+  TombWatcher · Medium · Windows AD — Permisos y objetos de directorio
+    https://app.hackthebox.com/machines/664
+
+Monteverde
+  Voleur · Medium · Windows AD — Recursos compartidos e identidades de dominio
+    https://app.hackthebox.com/machines/670
+  Intelligence · Medium · Windows AD — Recursos y cuentas de servicio
+    https://app.hackthebox.com/machines/357
+
+EscapeTwo
+  Eighteen · Easy · Windows AD — MSSQL e identidades del dominio
+    https://app.hackthebox.com/machines/805
+  Fluffy · Easy · Windows AD — Permisos de Active Directory y certificados
+    https://app.hackthebox.com/machines/662
+
+Querier
+  Signed · Medium · Windows AD — Enumeración de MSSQL
+    https://app.hackthebox.com/machines/775
+  Giddy · Medium · Windows — SQL Server y autenticación Windows
+    https://app.hackthebox.com/machines/153
+
+Escape
+  Signed · Medium · Windows AD — MSSQL y autenticación de dominio
+    https://app.hackthebox.com/machines/775
+  Authority · Medium · Windows AD — Configuración de AD CS y certificados
+    https://app.hackthebox.com/machines/553
+
+Manager
+  Authority · Medium · Windows AD — Certificados y configuración de dominio
+    https://app.hackthebox.com/machines/553
+  TombWatcher · Medium · Windows AD — Permisos de dominio y AD CS
+    https://app.hackthebox.com/machines/664
+
+Administrator
+  TombWatcher · Medium · Windows AD — Relaciones de permisos e identidades
+    https://app.hackthebox.com/machines/664
+  Delegate · Medium · Windows AD — Permisos delegados en Active Directory
+    https://app.hackthebox.com/machines/724
+
+Certified
+  TombWatcher · Medium · Windows AD — Permisos de objetos y certificados
+    https://app.hackthebox.com/machines/664
+  Authority · Medium · Windows AD — Configuración de certificados de dominio
+    https://app.hackthebox.com/machines/553
+
+Overwatch
+  Intelligence · Medium · Windows AD — DNS integrado en AD y servicios internos
+    https://app.hackthebox.com/machines/357
+  TheFrizz · Medium · Windows AD — Servicios empresariales y dominio
+    https://app.hackthebox.com/machines/652
+
+Puppy
+  Voleur · Medium · Windows AD — Archivos y credenciales en el dominio
+    https://app.hackthebox.com/machines/670
+  TombWatcher · Medium · Windows AD — Permisos sobre objetos e identidades
+    https://app.hackthebox.com/machines/664
+
+Blackfield
+  Search · Hard · Windows AD — Enumeración SMB y relaciones de dominio
+    https://app.hackthebox.com/machines/422
+  Garfield · Hard · Windows AD — Permisos de dominio y SYSVOL
+    https://app.hackthebox.com/machines/862
+
+Haze
+  Vintage · Hard · Windows AD — Cuentas de servicio administradas y permisos AD
+    https://app.hackthebox.com/machines/637
+  Mirage · Hard · Windows AD — Identidades y certificados de dominio
+    https://app.hackthebox.com/machines/682
+
+Mantis
+  Blazorized · Hard · Windows — MSSQL y Kerberos en Windows
+    https://app.hackthebox.com/machines/614
+  Vintage · Hard · Windows AD — Servicios de dominio y Kerberos
+    https://app.hackthebox.com/machines/637
+
+Ellingson
+  Patents · Hard · Linux — Aplicación web y análisis de binarios
+    https://app.hackthebox.com/machines/224
+  Intense · Hard · Linux — Servicios web y análisis de binarios
+    https://app.hackthebox.com/machines/261
+
+Fuentes de contraste
+https://htb-box-search.pages.dev/
+https://ippsec.rocks/
+https://github.com/seriotonctf/HackTheBox-AD-Machines
+https://help.hackthebox.com/en/articles/5185338-how-to-play-machines-on-hack-the-box

@@ -3,13 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#080A0A" />
-  <meta name="description" content="Roadmap unificado CPTS y OSCP+: 60 laboratorios curados en HackTheBox y plan anual Academy + Labs (2026–2028)." />
+  <meta name="theme-color" content="#f5f4ec" />
+  <meta name="description" content="Catálogo de Hack The Box y calendario de preparación para CPTS y OSCP+." />
   <title>Ruta CPTS + OSCP+ · HackTheBox</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080A0A'/%3E%3Cpath d='M9 22 15 16 9 10' stroke='%2314B8A6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cline x1='16' y1='22' x2='23' y2='22' stroke='%23FFFFFF' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Lora:wght@500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -20,21 +17,21 @@
       <div class="brand">
         <h1>Ruta CPTS + OSCP+</h1>
         <div class="brand-progress" aria-live="polite">
-          <span class="progress-numbers" id="overall-progress">0 / 60<span class="progress-pct">(0%)</span></span>
-          <div class="progress-track" role="progressbar" aria-label="Progreso total" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" id="progress-bar">
+          <span class="progress-numbers" id="overall-progress"></span>
+          <div class="progress-track" role="progressbar" aria-label="Máquinas completadas" aria-valuemin="0" aria-valuemax="185" aria-valuenow="0" id="progress-bar">
             <div class="progress-fill" id="progress-fill"></div>
           </div>
         </div>
       </div>
 
       <div class="view-tabs" role="tablist" aria-label="Vista principal">
-        <button type="button" class="view-tab" role="tab" id="tab-roadmap" data-view="roadmap" aria-selected="true">
+        <button type="button" class="view-tab" role="tab" id="tab-roadmap" aria-controls="view-roadmap" data-view="roadmap" aria-selected="true">
           <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18h7a3 3 0 0 0 0-6h-5a3 3 0 1 1 0-6h7"/></svg>
-          <span>Máquinas</span>
+          <span>Ruta</span>
         </button>
-        <button type="button" class="view-tab" role="tab" id="tab-plan" data-view="plan" aria-selected="false">
+        <button type="button" class="view-tab" role="tab" id="tab-plan" aria-controls="view-plan" data-view="plan" aria-selected="false">
           <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>
-          <span>Plan anual</span>
+          <span>Calendario</span>
         </button>
       </div>
 
@@ -57,15 +54,14 @@
             <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
             <span id="reset-label">Reiniciar progreso</span>
           </button>
-          <div class="menu-sep" role="separator"></div>
-          <p class="menu-note">60 laboratorios curados (28 Linux, 12 Windows, 20 AD) + 28 módulos oficiales del path CPTS. Complementa, no sustituye, los labs oficiales.</p>
         </div>
       </div>
     </header>
 
-    <div id="main-workspace" tabindex="-1">
-      <!-- VISTA 1: ROADMAP MASTER-DETAIL -->
-      <div id="view-roadmap">
+    <main id="main-workspace" tabindex="-1">
+      <div id="view-roadmap" role="tabpanel" aria-labelledby="tab-roadmap">
+        <section id="next-practice" class="next-practice" tabindex="-1" aria-label="Mapa de práctica" aria-live="polite"></section>
+        <div class="catalog-tools"><h2>Catálogo</h2>
         <div class="filter-bar" role="region" aria-label="Filtros del roadmap">
           <div class="search-box" id="search-box">
             <svg class="ui-icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -73,7 +69,7 @@
               type="search"
               id="search"
               class="search-input"
-              placeholder="Buscar máquina, skill o concepto..."
+              placeholder="Buscar máquina o tema"
               aria-label="Buscar máquina, skill o concepto"
               autocomplete="off"
             />
@@ -83,51 +79,34 @@
             </button>
           </div>
 
-          <div class="segmented" role="group" aria-label="Filtrar por categoría">
-            <button type="button" class="seg-btn" data-cat="all" aria-pressed="true">Todas</button>
-            <button type="button" class="seg-btn" data-cat="linux" aria-pressed="false">Linux</button>
-            <button type="button" class="seg-btn" data-cat="windows" aria-pressed="false">Windows</button>
-            <button type="button" class="seg-btn" data-cat="ad" aria-pressed="false">AD</button>
+          <div class="route-options" role="group" aria-label="Filtros de práctica">
+            <button type="button" class="seg-btn" id="pending-only" aria-pressed="false">Pendientes</button>
           </div>
-
-          <select id="difficulty-filter" class="select-control" aria-label="Filtrar por dificultad">
-            <option value="all">Dificultad: Todas</option>
-            <option value="Easy">Easy</option>
-            <option value="Medium">Medium</option>
-            <option value="Hard">Hard</option>
-          </select>
-
-          <button type="button" class="toggle-btn" id="pending-only" aria-pressed="false">
-            <span>Pendientes</span>
-          </button>
         </div>
 
+        </div>
         <div class="split">
-          <main class="list-pane" aria-label="Lista de máquinas del roadmap">
+          <section class="list-pane" aria-label="Máquinas de la ruta">
             <div class="list-status">
               <div class="list-status-left" aria-live="polite">
-                <span id="results-count">60 máquinas</span>
-                <button type="button" class="active-chip" id="month-chip" hidden></button>
+                <span id="results-count"></span>
                 <button type="button" class="clear-filters-btn" id="clear-all-filters" hidden>Limpiar</button>
               </div>
-              <span class="kbd-nav-hint" aria-hidden="true">
-                <span class="keycap"><svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></span>
-                <span class="keycap"><svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-                <span>recorrer</span>
-              </span>
+              <nav class="list-pagination" id="list-pagination" aria-label="Páginas de máquinas" hidden>
+                <button type="button" class="pager-button" id="page-prev" aria-label="Página anterior">‹</button>
+                <span id="page-label" aria-live="polite"></span>
+                <button type="button" class="pager-button" id="page-next" aria-label="Página siguiente">›</button>
+              </nav>
             </div>
             <div id="roadmap"></div>
-          </main>
-
-          <div class="sheet-backdrop" id="sheet-backdrop"></div>
+          </section>
 
           <aside class="detail-pane" id="detail-pane" aria-label="Detalle de la máquina seleccionada"></aside>
         </div>
       </div>
 
-      <!-- VISTA 2: PLAN ANUAL CPTS (2026-2028) -->
-      <div id="view-plan" hidden></div>
-    </div>
+      <div id="view-plan" role="tabpanel" aria-labelledby="tab-plan" hidden></div>
+    </main>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite">
@@ -135,10 +114,8 @@
     <button type="button" class="toast-action" id="toast-action" hidden></button>
   </div>
 
+  <script src="./oscp-catalog.js"></script>
   <script>
-    const HTB_BASE = "https://app.hackthebox.com/machines/";
-    const ACADEMY_URL = "https://academy.hackthebox.com/path/preview/penetration-tester";
-    const EXAM_URL = "https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist";
 
     const PLAN_MONTHS = [
       { id: "2026-12", short: "Dic 26", name: "Diciembre 2026", kind: "Labs", title: "Enumeración y servicios base", goal: "Construye una metodología sólida en Linux y Windows clásicos antes de pasar a escenarios encadenados.", modules: [] },
@@ -159,101 +136,104 @@
 
     const MONTH_BY_ID = new Map(PLAN_MONTHS.map((m) => [m.id, m]));
 
-    const PHASES = [
-      {
-        key: "Easy",
-        title: "Easy",
-        subtitle: "Fundamentos, Windows y bases de AD",
-        foundation: "Reconocimiento de puertos y versiones, protocolo HTTP, SMB/FTP/NFS, permisos POSIX/NTFS y fundamentos de Active Directory (LDAP, Kerberos, SYSVOL)."
-      },
-      {
-        key: "Medium",
-        title: "Medium",
-        subtitle: "Encadenamiento, web y movimiento en dominio",
-        foundation: "Virtual hosts y DNS, bases de datos SQL/NoSQL, túneles y port forwarding, deserialización, contenedores, ADCS y relaciones de ACLs/grupos en AD."
-      },
-      {
-        key: "Hard",
-        title: "Hard",
-        subtitle: "Simulación avanzada previa al examen",
-        foundation: "Correlación de múltiples hallazgos, análisis forense de respaldos, privilegios avanzados de dominio y arquitectura de binarios."
-      }
-    ];
-
-    const MACHINES = [
+    const CPTS_MACHINES = [
       // === FASE 1: EASY · LINUX (13) ===
-      { id: "lame", cat: "linux", month: "2026-12", name: "Lame", difficulty: "Easy", desc: "Laboratorio introductorio en Linux enfocado en reconocimiento de red y servicios SMB clásicos.", skills: ["Enumeración Linux", "SMB / Samba", "Privilegios Linux"], study: ["Compara versiones de Samba y el riesgo operativo de servicios sin parchear."], report: "Redacta una ficha técnica del servicio SMB, la evidencia que identifica su versión y una medida de mantenimiento.", similar: ["Valentine", "Curling", "DevVortex"] },
-      { id: "beep", cat: "linux", month: "2026-12", name: "Beep", difficulty: "Easy", desc: "Entorno con múltiples servicios de red que enseña a priorizar hallazgos y revisar configuraciones heredadas.", skills: ["Enumeración de servicios", "Permisos de archivos", "Privilegios Linux"], study: ["Enumera cada servicio por separado antes de priorizar el punto de entrada."], report: "Ordena tres observaciones por prioridad de negocio y justifica el orden con evidencias.", similar: ["Broker", "Validation", "Admirer"] },
-      { id: "enigma", cat: "linux", month: "2026-12", name: "Enigma", difficulty: "Easy", desc: "Entorno Linux moderno con recursos compartidos NFS, reutilización de credenciales y revisión de comandos.", skills: ["NFS", "Enumeración Linux", "Ejecución de comandos"], study: ["Revisa exportaciones NFS y cómo la reutilización de credenciales amplía el alcance."], report: "Documenta los servicios identificados, cómo los relacionaste y qué revisarías primero en un sistema similar.", similar: ["Sea", "Shoppy", "Silentium"] },
-      { id: "shocker", cat: "linux", month: "2026-12", name: "Shocker", difficulty: "Easy", desc: "Servidor web Linux con scripts CGI para practicar descubrimiento de rutas y permisos administrativos.", skills: ["Web / HTTP", "Scripts CGI", "Privilegios Linux"], study: ["Estudia cómo los servidores Apache ejecutan scripts en `/cgi-bin` y el historial de la falla Shellshock."], report: "Documenta componente afectado, impacto observable y verificación posterior a la actualización.", similar: ["Knife", "Previse", "Curling"] },
-      { id: "bashed", cat: "linux", month: "2026-12", name: "Bashed", difficulty: "Easy", desc: "Aplicación web de desarrollo que enseña a separar recursos de pruebas y revisar tareas programadas locales.", skills: ["Web / HTTP", "Ejecución de comandos", "Sesiones remotas"], study: ["Analiza el riesgo de dejar utilidades de desarrollo publicadas en servidores web."], report: "Separa exposición web y permisos locales en dos hallazgos distintos con su evidencia.", similar: ["Networked", "Knife", "Previse"] },
-      { id: "nibbles", cat: "linux", month: "2026-12", name: "Nibbles", difficulty: "Easy", desc: "Gestor de contenido ligero en PHP para practicar auditoría de paneles administrativos y permisos sudo.", skills: ["Web / HTTP", "CMS y paneles", "Privilegios Linux"], study: ["Revisa cómo se separan permisos entre la aplicación web y las cuentas del sistema."], report: "Redacta un hallazgo comprensible para un cliente web y una acción concreta para su administrador.", similar: ["Curling", "MetaTwo", "SwagShop"] },
-      { id: "sense", cat: "linux", month: "2027-01", name: "Sense", difficulty: "Easy", desc: "Interfaz administrativa de firewall para practicar descubrimiento de archivos de texto y análisis de versiones.", skills: ["Web / HTTP", "Enumeración de servicios", "Configuración segura"], study: ["Evalúa la importancia de listas de extensiones al auditar aplicaciones web."], report: "Presenta el inventario del servicio, el impacto del hallazgo y el control correctivo.", similar: ["Paper", "OpenAdmin", "Blunder"] },
-      { id: "valentine", cat: "linux", month: "2027-01", name: "Valentine", difficulty: "Easy", desc: "Entorno orientado a revisar configuración TLS/OpenSSL, manejo de claves SSH y sesiones locales.", skills: ["Criptografía y certificados", "Enumeración de servicios", "Privilegios Linux"], study: ["Revisa el funcionamiento de TLS/OpenSSL (extensión Heartbeat) y sesiones persistentes con `tmux`."], report: "Documenta la gestión de claves privadas y la protección de sesiones compartidas.", similar: ["Shocker", "Beep", "Traverxec"] },
-      { id: "friendzone", cat: "linux", month: "2027-02", name: "FriendZone", difficulty: "Easy", desc: "Servidor multipropósito que combina DNS interno, recursos SMB y orden de carga de módulos Python.", skills: ["DNS y virtual hosts", "SMB / Samba", "Configuración segura"], study: ["Revisa transferencias de zona DNS local y el orden de búsqueda de módulos en `sys.path`."], report: "Resume qué servicios identificaste, cómo se relacionaron y cuál corregirías primero.", similar: ["Blunder", "Broker", "Busqueda"] },
-      { id: "networked", cat: "linux", month: "2027-02", name: "Networked", difficulty: "Easy", desc: "Aplicación web con subida de imágenes para analizar validaciones de archivo y tareas programadas.", skills: ["Subida de archivos", "Permisos de archivos", "Privilegios Linux"], study: ["Analiza cómo se validan magic bytes y extensiones en formularios de carga de archivos."], report: "Define un control en la aplicación y otro en las tareas del sistema operativo.", similar: ["Bashed", "Popcorn", "Editorial"] },
-      { id: "openadmin", cat: "linux", month: "2027-02", name: "OpenAdmin", difficulty: "Easy", desc: "Aplicación de gestión de red enfocada en servicios internos, port forwarding local y permisos de usuario.", skills: ["Web / HTTP", "Port forwarding", "Privilegios Linux"], study: ["Comprende cómo acceder de forma controlada a paneles enlazados solo a `127.0.0.1`."], report: "Entrega una matriz de componente, cuenta y permiso observado con dos correcciones priorizadas.", similar: ["Usage", "Tabby", "Admirer"] },
-      { id: "tabby", cat: "linux", month: "2027-02", name: "Tabby", difficulty: "Easy", desc: "Servidor web con Apache Tomcat para estudiar lectura de archivos, despliegue `.war` y grupos de contenedores.", skills: ["Inclusión de archivos", "Contenedores", "Privilegios Linux"], study: ["Estudia la estructura de Apache Tomcat (`tomcat-users.xml`) y permisos del grupo `lxd`."], report: "Diferencia el riesgo de la aplicación web del alcance administrativo del grupo de contenedores.", similar: ["OpenAdmin", "Doctor", "MonitorsTwo"] },
-      { id: "academy", cat: "linux", month: "2027-02", name: "Academy", difficulty: "Easy", desc: "Aplicación web moderna en Laravel enfocada en control de acceso, subdominios y registros de auditoría.", skills: ["Web / HTTP", "Configuración segura", "Privilegios Linux"], study: ["Revisa asignación masiva de parámetros, gestión de claves de sesión en Laravel y logs `auditd`."], report: "Documenta un control para desarrollo (roles) y otro para infraestructura (auditoría y permisos).", similar: ["Editorial", "Headless", "BoardLight"] },
+      { id: "lame", cat: "linux", month: "2026-12", name: "Lame", difficulty: "Easy", desc: "Laboratorio introductorio en Linux enfocado en reconocimiento de red y servicios SMB clásicos.", skills: ["Enumeración Linux", "SMB / Samba", "Privilegios Linux"], study: ["Compara versiones de Samba y el riesgo operativo de servicios sin parchear."], report: "Redacta una ficha técnica del servicio SMB, la evidencia que identifica su versión y una medida de mantenimiento.", alternatives: [{"name": "Irked", "level": "Easy", "os": "Linux", "focus": "Servicio de red heredado", "url": "https://app.hackthebox.com/machines/163"}, {"name": "Traverxec", "level": "Easy", "os": "Linux", "focus": "Inventario de versiones de servicios", "url": "https://app.hackthebox.com/machines/217"}] },
+      { id: "beep", cat: "linux", month: "2026-12", name: "Beep", difficulty: "Easy", desc: "Entorno con múltiples servicios de red que enseña a priorizar hallazgos y revisar configuraciones heredadas.", skills: ["Enumeración de servicios", "Permisos de archivos", "Privilegios Linux"], study: ["Enumera cada servicio por separado antes de priorizar el punto de entrada."], report: "Ordena tres observaciones por prioridad de negocio y justifica el orden con evidencias.", alternatives: [{"name": "Backdoor", "level": "Easy", "os": "Linux", "focus": "Lectura de archivos en aplicación web", "url": "https://app.hackthebox.com/machines/416"}, {"name": "Pandora", "level": "Easy", "os": "Linux", "focus": "Correlación de servicios y credenciales", "url": "https://app.hackthebox.com/machines/423"}] },
+      { id: "enigma", cat: "linux", month: "2026-12", name: "Enigma", difficulty: "Easy", desc: "Entorno Linux moderno con recursos compartidos NFS, reutilización de credenciales y revisión de comandos.", skills: ["NFS", "Enumeración Linux", "Ejecución de comandos"], study: ["Revisa exportaciones NFS y cómo la reutilización de credenciales amplía el alcance."], report: "Documenta los servicios identificados, cómo los relacionaste y qué revisarías primero en un sistema similar.", alternatives: [{"name": "Squashed", "level": "Easy", "os": "Linux", "focus": "Enumeración de recursos NFS", "url": "https://app.hackthebox.com/machines/514"}, {"name": "Horizontall", "level": "Easy", "os": "Linux", "focus": "Servicios internos y aplicación web", "url": "https://app.hackthebox.com/machines/374"}] },
+      { id: "shocker", cat: "linux", month: "2026-12", name: "Shocker", difficulty: "Easy", desc: "Servidor web Linux con scripts CGI para practicar descubrimiento de rutas y permisos administrativos.", skills: ["Web / HTTP", "Scripts CGI", "Privilegios Linux"], study: ["Estudia cómo los servidores Apache ejecutan scripts en `/cgi-bin` y el historial de la falla Shellshock."], report: "Documenta componente afectado, impacto observable y verificación posterior a la actualización.", alternatives: [{"name": "Previse", "level": "Easy", "os": "Linux", "focus": "Inyección de comandos en web", "url": "https://app.hackthebox.com/machines/373"}, {"name": "Knife", "level": "Easy", "os": "Linux", "focus": "Ejecución de comandos y permisos sudo", "url": "https://app.hackthebox.com/machines/347"}] },
+      { id: "bashed", cat: "linux", month: "2026-12", name: "Bashed", difficulty: "Easy", desc: "Aplicación web de desarrollo que enseña a separar recursos de pruebas y revisar tareas programadas locales.", skills: ["Web / HTTP", "Ejecución de comandos", "Sesiones remotas"], study: ["Analiza el riesgo de dejar utilidades de desarrollo publicadas en servidores web."], report: "Separa exposición web y permisos locales en dos hallazgos distintos con su evidencia.", alternatives: [{"name": "Traceback", "level": "Easy", "os": "Linux", "focus": "Descubrimiento de utilidades web expuestas", "url": "https://app.hackthebox.com/machines/233"}, {"name": "Headless", "level": "Easy", "os": "Linux", "focus": "Enumeración web e inyección de comandos", "url": "https://app.hackthebox.com/machines/594"}] },
+      { id: "nibbles", cat: "linux", month: "2026-12", name: "Nibbles", difficulty: "Easy", desc: "Gestor de contenido ligero en PHP para practicar auditoría de paneles administrativos y permisos sudo.", skills: ["Web / HTTP", "CMS y paneles", "Privilegios Linux"], study: ["Revisa cómo se separan permisos entre la aplicación web y las cuentas del sistema."], report: "Redacta un hallazgo comprensible para un cliente web y una acción concreta para su administrador.", alternatives: [{"name": "Blunder", "level": "Easy", "os": "Linux", "focus": "Enumeración de CMS y sudo", "url": "https://app.hackthebox.com/machines/254"}, {"name": "SwagShop", "level": "Easy", "os": "Linux", "focus": "Panel CMS y permisos sudo", "url": "https://app.hackthebox.com/machines/188"}] },
+      { id: "sense", cat: "linux", os: "FreeBSD", month: "2027-01", name: "Sense", difficulty: "Easy", desc: "Interfaz administrativa de firewall para practicar descubrimiento de archivos de texto y análisis de versiones.", skills: ["Web / HTTP", "Enumeración de servicios", "Configuración segura"], study: ["Evalúa la importancia de listas de extensiones al auditar aplicaciones web."], report: "Presenta el inventario del servicio, el impacto del hallazgo y el control correctivo.", alternatives: [{"name": "Sau", "level": "Easy", "os": "Linux", "focus": "Panel de monitoreo y enumeración HTTP", "url": "https://app.hackthebox.com/machines/551"}, {"name": "Netmon", "level": "Easy", "os": "Windows", "focus": "Panel de monitoreo y archivos de configuración", "url": "https://app.hackthebox.com/machines/177"}] },
+      { id: "valentine", cat: "linux", month: "2027-01", name: "Valentine", difficulty: "Easy", desc: "Entorno orientado a revisar configuración TLS/OpenSSL, manejo de claves SSH y sesiones locales.", skills: ["Criptografía y certificados", "Enumeración de servicios", "Privilegios Linux"], study: ["Revisa el funcionamiento de TLS/OpenSSL (extensión Heartbeat) y sesiones persistentes con `tmux`."], report: "Documenta la gestión de claves privadas y la protección de sesiones compartidas.", alternatives: [{"name": "LaCasaDePapel", "level": "Easy", "os": "Linux", "focus": "Certificados TLS y servicios expuestos", "url": "https://app.hackthebox.com/machines/181"}, {"name": "Traverxec", "level": "Easy", "os": "Linux", "focus": "Credenciales de archivos y acceso SSH", "url": "https://app.hackthebox.com/machines/217"}] },
+      { id: "friendzone", cat: "linux", month: "2027-02", name: "FriendZone", difficulty: "Easy", desc: "Servidor multipropósito que combina DNS interno, recursos SMB y orden de carga de módulos Python.", skills: ["DNS y virtual hosts", "SMB / Samba", "Configuración segura"], study: ["Revisa transferencias de zona DNS local y el orden de búsqueda de módulos en `sys.path`."], report: "Resume qué servicios identificaste, cómo se relacionaron y cuál corregirías primero.", alternatives: [{"name": "Trick", "level": "Easy", "os": "Linux", "focus": "DNS y rutas web", "url": "https://app.hackthebox.com/machines/477"}, {"name": "Bank", "level": "Easy", "os": "Linux", "focus": "Virtual hosts y manejo de archivos", "url": "https://app.hackthebox.com/machines/26"}] },
+      { id: "networked", cat: "linux", month: "2027-02", name: "Networked", difficulty: "Easy", desc: "Aplicación web con subida de imágenes para analizar validaciones de archivo y tareas programadas.", skills: ["Subida de archivos", "Permisos de archivos", "Privilegios Linux"], study: ["Analiza cómo se validan magic bytes y extensiones en formularios de carga de archivos."], report: "Define un control en la aplicación y otro en las tareas del sistema operativo.", alternatives: [{"name": "Bank", "level": "Easy", "os": "Linux", "focus": "Validación de subidas", "url": "https://app.hackthebox.com/machines/26"}, {"name": "Usage", "level": "Easy", "os": "Linux", "focus": "Subida de archivos en un panel web", "url": "https://app.hackthebox.com/machines/597"}] },
+      { id: "openadmin", cat: "linux", month: "2027-02", name: "OpenAdmin", difficulty: "Easy", desc: "Aplicación de gestión de red enfocada en servicios internos, port forwarding local y permisos de usuario.", skills: ["Web / HTTP", "Port forwarding", "Privilegios Linux"], study: ["Comprende cómo acceder de forma controlada a paneles enlazados solo a `127.0.0.1`."], report: "Entrega una matriz de componente, cuenta y permiso observado con dos correcciones priorizadas.", alternatives: [{"name": "Horizontall", "level": "Easy", "os": "Linux", "focus": "Servicios internos y reenvío de puertos", "url": "https://app.hackthebox.com/machines/374"}, {"name": "Pandora", "level": "Easy", "os": "Linux", "focus": "Aplicación de administración accesible internamente", "url": "https://app.hackthebox.com/machines/423"}] },
+      { id: "tabby", cat: "linux", month: "2027-02", name: "Tabby", difficulty: "Easy", desc: "Servidor web con Apache Tomcat para estudiar lectura de archivos, despliegue `.war` y grupos de contenedores.", skills: ["Inclusión de archivos", "Contenedores", "Privilegios Linux"], study: ["Estudia la estructura de Apache Tomcat (`tomcat-users.xml`) y permisos del grupo `lxd`."], report: "Diferencia el riesgo de la aplicación web del alcance administrativo del grupo de contenedores.", alternatives: [{"name": "Backdoor", "level": "Easy", "os": "Linux", "focus": "Lectura de archivos en aplicación web", "url": "https://app.hackthebox.com/machines/416"}, {"name": "MonitorsTwo", "level": "Easy", "os": "Linux", "focus": "Aplicaciones web en contenedores", "url": "https://app.hackthebox.com/machines/539"}] },
+      { id: "academy", cat: "linux", month: "2027-02", name: "Academy", difficulty: "Easy", desc: "Aplicación web moderna en Laravel enfocada en control de acceso, subdominios y registros de auditoría.", skills: ["Web / HTTP", "Configuración segura", "Privilegios Linux"], study: ["Revisa asignación masiva de parámetros, gestión de claves de sesión en Laravel y logs `auditd`."], report: "Documenta un control para desarrollo (roles) y otro para infraestructura (auditoría y permisos).", alternatives: [{"name": "CozyHosting", "level": "Easy", "os": "Linux", "focus": "Información de depuración y credenciales", "url": "https://app.hackthebox.com/machines/559"}, {"name": "Devvortex", "level": "Easy", "os": "Linux", "focus": "Exposición de configuración y credenciales web", "url": "https://app.hackthebox.com/machines/577"}] },
 
       // === FASE 1: EASY · WINDOWS (8) ===
-      { id: "blue", cat: "windows", month: "2026-12", name: "Blue", difficulty: "Easy", desc: "Entorno Windows introductorio centrado en protocolos SMB heredados e importancia de la gestión de parches.", skills: ["SMB / Samba", "Enumeración de servicios", "Privilegios Windows"], study: ["Revisa los riesgos de mantener SMBv1 habilitado en sistemas sin soporte."], report: "Describe qué activo quedó expuesto, qué control faltó y cómo verificarías el parcheo.", similar: ["Legacy", "RetroTwo", "Nest"] },
-      { id: "devel", cat: "windows", month: "2026-12", name: "Devel", difficulty: "Easy", desc: "Servidor Windows que integra FTP e IIS para comprender la relación entre almacenamiento compartido y ejecución web.", skills: ["FTP e IIS", "Permisos de archivos", "Privilegios Windows"], study: ["Comprende cómo IIS procesa páginas `.aspx` cuando comparte carpeta raíz con FTP."], report: "Crea una tabla de servicio, recurso y permiso esperado indicando qué cambio aplicar primero.", similar: ["Bounty", "Driver", "Omni"] },
-      { id: "optimum", cat: "windows", month: "2026-12", name: "Optimum", difficulty: "Easy", desc: "Servidor de archivos HTTP en Windows enfocado en identificación de versiones y análisis de privilegios locales.", skills: ["Enumeración de servicios", "Web / HTTP", "Privilegios Windows"], study: ["Practica el inventario de parches instalados (`systeminfo`) y arquitectura del sistema."], report: "Entrega un hallazgo con impacto, evidencia y comprobación posterior a la corrección.", similar: ["Buff", "Omni", "Netmon"] },
-      { id: "bounty", cat: "windows", month: "2027-01", name: "Bounty", difficulty: "Easy", desc: "Servidor IIS enfocado en validación de archivos cargados (`web.config`) y privilegios de token en Windows.", skills: ["Subida de archivos", "FTP e IIS", "Privilegios Windows"], study: ["Estudia el rol de `web.config` en IIS y el privilegio `SeImpersonatePrivilege`."], report: "Documenta un control en la aplicación y otro en el servidor con pruebas de aceptación.", similar: ["Devel", "Eighteen", "Omni"] },
-      { id: "granny", cat: "windows", month: "2027-02", name: "Granny", difficulty: "Easy", desc: "Servidor IIS con WebDAV para estudiar métodos HTTP extendidos y arquitectura de tokens en Windows.", skills: ["Web / HTTP", "Configuración segura", "Privilegios Windows"], study: ["Analiza la extensión WebDAV (`PUT`, `MOVE`) y la segregación de cuentas de servicio IIS."], report: "Entrega una ficha concisa con evidencia, riesgo de software sin soporte y verificación.", similar: ["Grandpa", "Eighteen", "Buff"] },
-      { id: "arctic", cat: "windows", month: "2027-02", name: "Arctic", difficulty: "Easy", desc: "Servidor Windows standalone con Adobe ColdFusion enfocado en inventario de aplicaciones y versiones.", skills: ["Web / HTTP", "Enumeración de servicios", "Privilegios Windows"], study: ["Revisa la arquitectura de Adobe ColdFusion y la importancia de restringir paneles internos."], report: "Prepara una tabla de componente, evidencia, certeza y recomendación priorizada.", similar: ["Jerry", "Optimum", "Buff"] },
-      { id: "remote", cat: "windows", month: "2027-02", name: "Remote", difficulty: "Easy", desc: "Entorno Windows moderno con recursos NFS, CMS Umbraco y revisión de permisos en servicios del sistema.", skills: ["NFS", "CMS y paneles", "Privilegios Windows"], study: ["Analiza el montaje de recursos NFS en Windows y la auditoría de servicios locales."], report: "Integra evidencias del recurso compartido y de la aplicación en dos recomendaciones priorizadas.", similar: ["Baby", "Omni", "Buff"] },
-      { id: "buff", cat: "windows", month: "2027-03", name: "Buff", difficulty: "Easy", desc: "Aplicación web en Windows orientada a port forwarding hacia servicios internos y auditoría de software local.", skills: ["Web / HTTP", "Port forwarding", "Privilegios Windows"], study: ["Practica túneles de red para inspeccionar servicios locales enlazados a `127.0.0.1`."], report: "Explica por qué los servicios internos locales también requieren actualización y mínimo privilegio.", similar: ["Optimum", "Remote", "Driver"] },
+      { id: "blue", cat: "windows", month: "2026-12", name: "Blue", difficulty: "Easy", desc: "Entorno Windows introductorio centrado en protocolos SMB heredados e importancia de la gestión de parches.", skills: ["SMB / Samba", "Enumeración de servicios", "Privilegios Windows"], study: ["Revisa los riesgos de mantener SMBv1 habilitado en sistemas sin soporte."], report: "Describe qué activo quedó expuesto, qué control faltó y cómo verificarías el parcheo.", alternatives: [{"name": "Legacy", "level": "Easy", "os": "Windows", "focus": "Enumeración de SMB en Windows heredado", "url": "https://app.hackthebox.com/machines/2"}, {"name": "Bastion", "level": "Easy", "os": "Windows", "focus": "Enumeración SMB y acceso a archivos", "url": "https://app.hackthebox.com/machines/186"}] },
+      { id: "devel", cat: "windows", month: "2026-12", name: "Devel", difficulty: "Easy", desc: "Servidor Windows que integra FTP e IIS para comprender la relación entre almacenamiento compartido y ejecución web.", skills: ["FTP e IIS", "Permisos de archivos", "Privilegios Windows"], study: ["Comprende cómo IIS procesa páginas `.aspx` cuando comparte carpeta raíz con FTP."], report: "Crea una tabla de servicio, recurso y permiso esperado indicando qué cambio aplicar primero.", alternatives: [{"name": "Grandpa", "level": "Easy", "os": "Windows", "focus": "IIS heredado", "url": "https://app.hackthebox.com/machines/13"}, {"name": "Jerry", "level": "Easy", "os": "Windows", "focus": "Despliegue de archivos en servidor web Windows", "url": "https://app.hackthebox.com/machines/144"}] },
+      { id: "optimum", cat: "windows", month: "2026-12", name: "Optimum", difficulty: "Easy", desc: "Servidor de archivos HTTP en Windows enfocado en identificación de versiones y análisis de privilegios locales.", skills: ["Enumeración de servicios", "Web / HTTP", "Privilegios Windows"], study: ["Practica el inventario de parches instalados (`systeminfo`) y arquitectura del sistema."], report: "Entrega un hallazgo con impacto, evidencia y comprobación posterior a la corrección.", alternatives: [{"name": "Netmon", "level": "Easy", "os": "Windows", "focus": "Inventario de versión y panel web Windows", "url": "https://app.hackthebox.com/machines/177"}, {"name": "Jerry", "level": "Easy", "os": "Windows", "focus": "Servicio web Windows y configuración de administración", "url": "https://app.hackthebox.com/machines/144"}] },
+      { id: "bounty", cat: "windows", month: "2027-01", name: "Bounty", difficulty: "Easy", desc: "Servidor IIS enfocado en validación de archivos cargados (`web.config`) y privilegios de token en Windows.", skills: ["Subida de archivos", "FTP e IIS", "Privilegios Windows"], study: ["Estudia el rol de `web.config` en IIS y el privilegio `SeImpersonatePrivilege`."], report: "Documenta un control en la aplicación y otro en el servidor con pruebas de aceptación.", alternatives: [{"name": "Grandpa", "level": "Easy", "os": "Windows", "focus": "IIS y métodos WebDAV", "url": "https://app.hackthebox.com/machines/13"}, {"name": "Love", "level": "Easy", "os": "Windows", "focus": "Validación de subidas en aplicación Windows", "url": "https://app.hackthebox.com/machines/344"}] },
+      { id: "granny", cat: "windows", month: "2027-02", name: "Granny", difficulty: "Easy", desc: "Servidor IIS con WebDAV para estudiar métodos HTTP extendidos y arquitectura de tokens en Windows.", skills: ["Web / HTTP", "Configuración segura", "Privilegios Windows"], study: ["Analiza la extensión WebDAV (`PUT`, `MOVE`) y la segregación de cuentas de servicio IIS."], report: "Entrega una ficha concisa con evidencia, riesgo de software sin soporte y verificación.", alternatives: [{"name": "Grandpa", "level": "Easy", "os": "Windows", "focus": "IIS y WebDAV", "url": "https://app.hackthebox.com/machines/13"}, {"name": "Jerry", "level": "Easy", "os": "Windows", "focus": "Administración y despliegue web en Windows", "url": "https://app.hackthebox.com/machines/144"}] },
+      { id: "arctic", cat: "windows", month: "2027-02", name: "Arctic", difficulty: "Easy", desc: "Servidor Windows standalone con Adobe ColdFusion enfocado en inventario de aplicaciones y versiones.", skills: ["Web / HTTP", "Enumeración de servicios", "Privilegios Windows"], study: ["Revisa la arquitectura de Adobe ColdFusion y la importancia de restringir paneles internos."], report: "Prepara una tabla de componente, evidencia, certeza y recomendación priorizada.", alternatives: [{"name": "Jerry", "level": "Easy", "os": "Windows", "focus": "Panel de aplicaciones Java en Windows", "url": "https://app.hackthebox.com/machines/144"}, {"name": "ServMon", "level": "Easy", "os": "Windows", "focus": "Inventario de software y servicios web Windows", "url": "https://app.hackthebox.com/machines/240"}] },
+      { id: "remote", cat: "windows", month: "2027-02", name: "Remote", difficulty: "Easy", desc: "Entorno Windows moderno con recursos NFS, CMS Umbraco y revisión de permisos en servicios del sistema.", skills: ["NFS", "CMS y paneles", "Privilegios Windows"], study: ["Analiza el montaje de recursos NFS en Windows y la auditoría de servicios locales."], report: "Integra evidencias del recurso compartido y de la aplicación en dos recomendaciones priorizadas.", alternatives: [{"name": "Driver", "level": "Easy", "os": "Windows", "focus": "Panel web Windows y archivos compartidos", "url": "https://app.hackthebox.com/machines/387"}, {"name": "Netmon", "level": "Easy", "os": "Windows", "focus": "Aplicación administrativa Windows y recuperación de configuración", "url": "https://app.hackthebox.com/machines/177"}] },
+      { id: "buff", cat: "windows", month: "2027-03", name: "Buff", difficulty: "Easy", desc: "Aplicación web en Windows orientada a port forwarding hacia servicios internos y auditoría de software local.", skills: ["Web / HTTP", "Port forwarding", "Privilegios Windows"], study: ["Practica túneles de red para inspeccionar servicios locales enlazados a `127.0.0.1`."], report: "Explica por qué los servicios internos locales también requieren actualización y mínimo privilegio.", alternatives: [{"name": "ServMon", "level": "Easy", "os": "Windows", "focus": "Servicio Windows accesible localmente", "url": "https://app.hackthebox.com/machines/240"}, {"name": "Netmon", "level": "Easy", "os": "Windows", "focus": "Aplicación Windows y configuración de servicios", "url": "https://app.hackthebox.com/machines/177"}] },
 
       // === FASE 1: EASY · ACTIVE DIRECTORY (6) ===
-      { id: "active", cat: "ad", month: "2027-06", name: "Active", difficulty: "Easy", desc: "Laboratorio clásico de Active Directory centrado en recursos SYSVOL, Group Policy Preferences y cuentas de servicio.", skills: ["Active Directory", "SMB / Samba", "Kerberos y LDAP"], study: ["Estudia la carpeta `SYSVOL`, políticas heredadas (`Groups.xml`) y cuentas con SPN."], report: "Resume los recursos compartidos identificados, su impacto en dominio y la remediación en GPO.", similar: ["Forest", "Sauna", "Fluffy"] },
-      { id: "forest", cat: "ad", month: "2027-06", name: "Forest", difficulty: "Easy", desc: "Controlador de dominio ideal para iniciar en Active Directory: enumeración LDAP/RPC, Kerberos y delegación de grupos.", skills: ["Active Directory", "Kerberos y LDAP", "ACLs y GPO"], study: ["Practica enumeración RPC/LDAP, lectura de grafos de relaciones y permisos de replicación."], report: "Documenta una relación de confianza en el directorio y traduce su impacto para dirección.", similar: ["Sauna", "Fluffy", "RetroTwo"] },
-      { id: "sauna", cat: "ad", month: "2027-06", name: "Sauna", difficulty: "Easy", desc: "Entorno de dominio enfocado en enumeración de usuarios, políticas de preautenticación Kerberos y acceso WinRM.", skills: ["Active Directory", "Kerberos y LDAP", "Privilegios Windows"], study: ["Comprende la preautenticación Kerberos, la gestión de nombres de usuario y el acceso WinRM."], report: "Construye un inventario mínimo de identidades diferenciando usuarios, equipos y cuentas de servicio.", similar: ["Forest", "Baby", "Driver"] },
-      { id: "return", cat: "ad", month: "2027-06", name: "Return", difficulty: "Easy", desc: "Entorno de dominio que ilustra el manejo de credenciales en servicios de red corporativos y grupos privilegiados.", skills: ["Active Directory", "Enumeración de servicios", "Privilegios Windows"], study: ["Analiza la seguridad de paneles de periféricos con autenticación LDAP y el grupo `Server Operators`."], report: "Explica el riesgo de credenciales almacenadas en dispositivos de red y grupos operativos.", similar: ["Support", "Baby", "Fluffy"] },
-      { id: "support", cat: "ad", month: "2027-06", name: "Support", difficulty: "Easy", desc: "Laboratorio de soporte corporativo enfocado en análisis de recursos compartidos, consultas LDAP y delegaciones.", skills: ["Active Directory", "SMB / Samba", "ACLs y GPO"], study: ["Revisa metadatos en comparticiones SMB, atributos personalizados en LDAP y delegación basada en recursos."], report: "Entrega un mapa de servicios relacionando dos fuentes distintas de información del dominio.", similar: ["Return", "Timelapse", "Fluffy"] },
-      { id: "timelapse", cat: "ad", month: "2027-06", name: "Timelapse", difficulty: "Easy", desc: "Entorno moderno de Active Directory que introduce certificados PKCS#12, historial de PowerShell y gestión LAPS.", skills: ["Active Directory", "Criptografía y certificados", "ACLs y GPO"], study: ["Estudia certificados `.pfx`, archivos `ConsoleHost_history.txt` y cómo protege LAPS las cuentas locales."], report: "Dibuja las relaciones entre recursos compartidos, certificados y permisos de lectura LAPS.", similar: ["Support", "Cicada", "RetroTwo"] },
+      { id: "active", cat: "ad", month: "2027-06", name: "Active", difficulty: "Easy", desc: "Laboratorio clásico de Active Directory centrado en recursos SYSVOL, Group Policy Preferences y cuentas de servicio.", skills: ["Active Directory", "SMB / Samba", "Kerberos y LDAP"], study: ["Estudia la carpeta `SYSVOL`, políticas heredadas (`Groups.xml`) y cuentas con SPN."], report: "Resume los recursos compartidos identificados, su impacto en dominio y la remediación en GPO.", alternatives: [{"name": "Cicada", "level": "Easy", "os": "Windows AD", "focus": "Recursos SMB y cuentas de dominio", "url": "https://app.hackthebox.com/machines/627"}, {"name": "Retro", "level": "Easy", "os": "Windows AD", "focus": "Comparticiones SMB e identidades de dominio", "url": "https://app.hackthebox.com/machines/671"}] },
+      { id: "forest", cat: "ad", month: "2027-06", name: "Forest", difficulty: "Easy", desc: "Controlador de dominio ideal para iniciar en Active Directory: enumeración LDAP/RPC, Kerberos y delegación de grupos.", skills: ["Active Directory", "Kerberos y LDAP", "ACLs y GPO"], study: ["Practica enumeración RPC/LDAP, lectura de grafos de relaciones y permisos de replicación."], report: "Documenta una relación de confianza en el directorio y traduce su impacto para dirección.", alternatives: [{"name": "Cicada", "level": "Easy", "os": "Windows AD", "focus": "Enumeración de usuarios y recursos del dominio", "url": "https://app.hackthebox.com/machines/627"}, {"name": "Fluffy", "level": "Easy", "os": "Windows AD", "focus": "Inventario de relaciones y permisos de AD", "url": "https://app.hackthebox.com/machines/662"}] },
+      { id: "sauna", cat: "ad", month: "2027-06", name: "Sauna", difficulty: "Easy", desc: "Entorno de dominio enfocado en enumeración de usuarios, políticas de preautenticación Kerberos y acceso WinRM.", skills: ["Active Directory", "Kerberos y LDAP", "Privilegios Windows"], study: ["Comprende la preautenticación Kerberos, la gestión de nombres de usuario y el acceso WinRM."], report: "Construye un inventario mínimo de identidades diferenciando usuarios, equipos y cuentas de servicio.", alternatives: [{"name": "Baby", "level": "Easy", "os": "Windows AD", "focus": "Enumeración LDAP y cuentas del dominio", "url": "https://app.hackthebox.com/machines/739"}, {"name": "Cicada", "level": "Easy", "os": "Windows AD", "focus": "Descubrimiento de cuentas y credenciales en AD", "url": "https://app.hackthebox.com/machines/627"}] },
+      { id: "return", cat: "ad", month: "2027-06", name: "Return", difficulty: "Easy", desc: "Entorno de dominio que ilustra el manejo de credenciales en servicios de red corporativos y grupos privilegiados.", skills: ["Active Directory", "Enumeración de servicios", "Privilegios Windows"], study: ["Analiza la seguridad de paneles de periféricos con autenticación LDAP y el grupo `Server Operators`."], report: "Explica el riesgo de credenciales almacenadas en dispositivos de red y grupos operativos.", alternatives: [{"name": "Baby", "level": "Easy", "os": "Windows AD", "focus": "Credenciales de dominio y privilegios Windows", "url": "https://app.hackthebox.com/machines/739"}, {"name": "Cicada", "level": "Easy", "os": "Windows AD", "focus": "Grupos y privilegios del sistema en un dominio", "url": "https://app.hackthebox.com/machines/627"}] },
+      { id: "support", cat: "ad", month: "2027-06", name: "Support", difficulty: "Easy", desc: "Laboratorio de soporte corporativo enfocado en análisis de recursos compartidos, consultas LDAP y delegaciones.", skills: ["Active Directory", "SMB / Samba", "ACLs y GPO"], study: ["Revisa metadatos en comparticiones SMB, atributos personalizados en LDAP y delegación basada en recursos."], report: "Entrega un mapa de servicios relacionando dos fuentes distintas de información del dominio.", alternatives: [{"name": "Fluffy", "level": "Easy", "os": "Windows AD", "focus": "Permisos de objetos del dominio", "url": "https://app.hackthebox.com/machines/662"}, {"name": "Retro", "level": "Easy", "os": "Windows AD", "focus": "Enumeración SMB en un dominio", "url": "https://app.hackthebox.com/machines/671"}] },
+      { id: "timelapse", cat: "ad", month: "2027-06", name: "Timelapse", difficulty: "Easy", desc: "Entorno moderno de Active Directory que introduce certificados PKCS#12, historial de PowerShell y gestión LAPS.", skills: ["Active Directory", "Criptografía y certificados", "ACLs y GPO"], study: ["Estudia certificados `.pfx`, archivos `ConsoleHost_history.txt` y cómo protege LAPS las cuentas locales."], report: "Dibuja las relaciones entre recursos compartidos, certificados y permisos de lectura LAPS.", alternatives: [{"name": "Fluffy", "level": "Easy", "os": "Windows AD", "focus": "Certificados y permisos de dominio", "url": "https://app.hackthebox.com/machines/662"}, {"name": "Retro", "level": "Easy", "os": "Windows AD", "focus": "SMB y certificados de dominio", "url": "https://app.hackthebox.com/machines/671"}] },
       // === FASE 2: MEDIUM · LINUX (14) ===
-      { id: "cronos", cat: "linux", month: "2027-03", name: "Cronos", difficulty: "Medium", desc: "Servidor Linux que combina resolución DNS interna, consultas SQL y auditoría de tareas programadas en Laravel.", skills: ["DNS y virtual hosts", "Bases de datos", "Privilegios Linux"], study: ["Conecta la enumeración de subdominios DNS con la revisión de `crontab` en entornos PHP/Laravel."], report: "Entrega un informe completo con alcance, evidencia, impacto y remediación por capa.", similar: ["Nineveh", "Stratosphere", "MakeSense"] },
-      { id: "jarvis", cat: "linux", month: "2027-03", name: "Jarvis", difficulty: "Medium", desc: "Aplicación web con base de datos relacional y revisión de unidades de servicio en systemd.", skills: ["Bases de datos", "Web / HTTP", "Privilegios Linux"], study: ["Analiza consultas parametrizadas frente a concatenación SQL y permisos de archivos `.service` en `systemd`."], report: "Separa el hallazgo de la capa de base de datos del riesgo de configuración en servicios del host.", similar: ["Cronos", "Popcorn", "Mango"] },
-      { id: "solidstate", cat: "linux", month: "2027-04", name: "SolidState", difficulty: "Medium", desc: "Servidor de correo Apache James enfocado en administración de cuentas, entornos restringidos y scripts periódicos.", skills: ["Servicios de correo", "Permisos de archivos", "Privilegios Linux"], study: ["Estudia la consola administrativa de Apache James, correos locales y scripts con permisos amplios."], report: "Construye una cronología clara que permita a terceros seguir la correlación entre servicios.", similar: ["SneakyMailer", "Passage", "Jupiter"] },
-      { id: "sneakymailer", cat: "linux", month: "2027-04", name: "SneakyMailer", difficulty: "Medium", desc: "Infraestructura de correo y repositorios Python internos enfocada en distribución de paquetes y permisos locales.", skills: ["Servicios de correo", "Configuración segura", "Privilegios Linux"], study: ["Comprende el flujo SMTP/IMAP corporativo y el riesgo de instalar paquetes desde índices no verificados."], report: "Entrega un mapa de servicios enlazando evidencias de correo, web y gestión de paquetes.", similar: ["SolidState", "Passage", "RedCross"] },
-      { id: "poison", cat: "linux", month: "2027-04", name: "Poison", difficulty: "Medium", desc: "Entorno Unix orientado a inclusión de archivos locales, análisis de registros HTTP y túneles SSH.", skills: ["Inclusión de archivos", "Port forwarding", "Privilegios Linux"], study: ["Repasa cómo los registros de acceso del servidor interactúan con inclusión local y reenvío de puertos SSH."], report: "Documenta la cadena desde lectura de archivos hasta exposición de servicios internos locales.", similar: ["Tabby", "Seal", "Forge"] },
-      { id: "tartarsauce", cat: "linux", month: "2027-04", name: "Tartarsauce", difficulty: "Medium", desc: "Entorno con WordPress y scripts de respaldo automáticos que enseña el comportamiento de comodines en Unix.", skills: ["CMS y paneles", "Permisos de archivos", "Privilegios Linux"], study: ["Analiza cómo los comodines (`*`) en utilidades como `tar` son interpretados por el shell."], report: "Distingue la remediación del CMS de las buenas prácticas en scripts de respaldo automatizados.", similar: ["Nibbles", "Magic", "Clicker"] },
-      { id: "popcorn", cat: "linux", month: "2027-04", name: "Popcorn", difficulty: "Medium", desc: "Plataforma web de intercambio de archivos centrada en validación de cargas y análisis de módulos del sistema.", skills: ["Subida de archivos", "Web / HTTP", "Privilegios Linux"], study: ["Evalúa la verificación en servidor de tipo de contenido frente a encabezados modificables."], report: "Propón controles verificables tanto para el formulario de subida como para la configuración local.", similar: ["Networked", "Magic", "Haircut"] },
-      { id: "mango", cat: "linux", month: "2027-05", name: "Mango", difficulty: "Medium", desc: "Entorno orientado a bases de datos NoSQL (MongoDB), subdominios virtuales y permisos especiales en binarios.", skills: ["Bases de datos", "DNS y virtual hosts", "Privilegios Linux"], study: ["Compara consultas SQL con operadores NoSQL en MongoDB y revisa binarios con bit SUID."], report: "Explica el riesgo de consultas NoSQL sin tipado estricto y cómo auditar binarios privilegiados.", similar: ["Lightweight", "Jarvis", "NodeBlog"] },
-      { id: "time", cat: "linux", month: "2027-05", name: "Time", difficulty: "Medium", desc: "Aplicación Java enfocada en librerías de serialización JSON (Jackson) y temporizadores de sistema.", skills: ["Deserialización", "Permisos de archivos", "Privilegios Linux"], study: ["Estudia la configuración segura de Jackson en Java y el funcionamiento de timers en `systemd`."], report: "Documenta el riesgo de deserialización polimórfica y la protección de scripts ejecutados periódicamente.", similar: ["Ophiuchi", "Ready", "Tenet"] },
-      { id: "pit", cat: "linux", month: "2027-08", name: "Pit", difficulty: "Medium", desc: "Infraestructura Linux con monitoreo SNMP, gestor documental SeedDMS y configuración avanzada de permisos.", skills: ["Monitoreo y SNMP", "CMS y paneles", "Permisos de archivos"], study: ["Estudia el protocolo SNMP (OIDs, MIBs, comunidades) y la segregación de servicios administrativos."], report: "Entrega un esquema de los datos expuestos por SNMP y su impacto en el inventario interno.", similar: ["Pandora", "Monitored", "Inception"] },
-      { id: "ready", cat: "linux", month: "2027-09", name: "Ready", difficulty: "Medium", desc: "Instancia de GitLab en contenedor enfocada en aislamiento de contenedores y análisis de configuración interna.", skills: ["CMS y paneles", "Contenedores", "Privilegios Linux"], study: ["Revisa los límites de aislamiento entre contenedores privilegiados y el sistema anfitrión."], report: "Dibuja la frontera de confianza entre la aplicación, el contenedor y el host Linux.", similar: ["MonitorsTwo", "Laboratory", "Builder"] },
-      { id: "seal", cat: "linux", month: "2027-09", name: "Seal", difficulty: "Medium", desc: "Arquitectura con proxy inverso Nginx, Apache Tomcat y automatización mediante playbooks de Ansible.", skills: ["SSRF y proxies", "Configuración segura", "Privilegios Linux"], study: ["Estudia la normalización de rutas entre Nginx y Tomcat (`..;/`) y el manejo seguro de enlaces simbólicos."], report: "Explica cómo las discrepancias de parseo entre proxy y backend generan brechas de acceso.", similar: ["Tabby", "Forge", "Editorial"] },
-      { id: "forge", cat: "linux", month: "2027-09", name: "Forge", difficulty: "Medium", desc: "Aplicación web enfocada en peticiones del lado del servidor (SSRF), servicios internos y depuración en Python.", skills: ["SSRF y proxies", "Configuración segura", "Privilegios Linux"], study: ["Analiza redirecciones HTTP frente a filtros SSRF y los riesgos de exponer depuradores interactivos (`pdb`)."], report: "Redacta controles de lista blanca para peticiones salientes y endurecimiento de scripts internos.", similar: ["Seal", "Sau", "Editorial"] },
-      { id: "clicker", cat: "linux", month: "2027-12", name: "Clicker", difficulty: "Medium", desc: "Simulacro Linux realista que integra recursos NFS, asignación masiva de roles y revisión de variables de entorno.", skills: ["NFS", "Bases de datos", "Privilegios Linux"], study: ["Trabaja a ciegas correlacionando código fuente obtenido vía NFS con permisos de ejecución locales."], report: "Entrega un informe cronometrado registrando en qué fase invertiste mayor tiempo.", similar: ["Noter", "Era", "HackNet"] },
+      { id: "cronos", cat: "linux", month: "2027-03", name: "Cronos", difficulty: "Medium", desc: "Servidor Linux que combina resolución DNS interna, consultas SQL y auditoría de tareas programadas en Laravel.", skills: ["DNS y virtual hosts", "Bases de datos", "Privilegios Linux"], study: ["Conecta la enumeración de subdominios DNS con la revisión de `crontab` en entornos PHP/Laravel."], report: "Entrega un informe completo con alcance, evidencia, impacto y remediación por capa.", alternatives: [{"name": "Europa", "level": "Medium", "os": "Linux", "focus": "Inyección SQL y tareas programadas", "url": "https://app.hackthebox.com/machines/27"}, {"name": "Jupiter", "level": "Medium", "os": "Linux", "focus": "Inyección SQL y revisión de tareas locales", "url": "https://app.hackthebox.com/machines/545"}] },
+      { id: "jarvis", cat: "linux", month: "2027-03", name: "Jarvis", difficulty: "Medium", desc: "Aplicación web con base de datos relacional y revisión de unidades de servicio en systemd.", skills: ["Bases de datos", "Web / HTTP", "Privilegios Linux"], study: ["Analiza consultas parametrizadas frente a concatenación SQL y permisos de archivos `.service` en `systemd`."], report: "Separa el hallazgo de la capa de base de datos del riesgo de configuración en servicios del host.", alternatives: [{"name": "Magic", "level": "Medium", "os": "Linux", "focus": "Inyección SQL y ejecutables privilegiados", "url": "https://app.hackthebox.com/machines/241"}, {"name": "Jupiter", "level": "Medium", "os": "Linux", "focus": "Consultas SQL y permisos locales", "url": "https://app.hackthebox.com/machines/545"}] },
+      { id: "solidstate", cat: "linux", month: "2027-04", name: "SolidState", difficulty: "Medium", desc: "Servidor de correo Apache James enfocado en administración de cuentas, entornos restringidos y scripts periódicos.", skills: ["Servicios de correo", "Permisos de archivos", "Privilegios Linux"], study: ["Estudia la consola administrativa de Apache James, correos locales y scripts con permisos amplios."], report: "Construye una cronología clara que permita a terceros seguir la correlación entre servicios.", alternatives: [{"name": "RedCross", "level": "Medium", "os": "Linux", "focus": "Servicios de correo y permisos locales", "url": "https://app.hackthebox.com/machines/162"}, {"name": "Passage", "level": "Medium", "os": "Linux", "focus": "Credenciales a partir de mensajes y servicios locales", "url": "https://app.hackthebox.com/machines/275"}] },
+      { id: "sneakymailer", cat: "linux", month: "2027-04", name: "SneakyMailer", difficulty: "Medium", desc: "Infraestructura de correo y repositorios Python internos enfocada en distribución de paquetes y permisos locales.", skills: ["Servicios de correo", "Configuración segura", "Privilegios Linux"], study: ["Comprende el flujo SMTP/IMAP corporativo y el riesgo de instalar paquetes desde índices no verificados."], report: "Entrega un mapa de servicios enlazando evidencias de correo, web y gestión de paquetes.", alternatives: [{"name": "RedCross", "level": "Medium", "os": "Linux", "focus": "Correo y correlación de servicios", "url": "https://app.hackthebox.com/machines/162"}, {"name": "Trickster", "level": "Medium", "os": "Linux", "focus": "Reutilización de credenciales y permisos sudo", "url": "https://app.hackthebox.com/machines/626"}] },
+      { id: "poison", cat: "linux", os: "FreeBSD", month: "2027-04", name: "Poison", difficulty: "Medium", desc: "Entorno Unix orientado a inclusión de archivos locales, análisis de registros HTTP y túneles SSH.", skills: ["Inclusión de archivos", "Port forwarding", "Privilegios Linux"], study: ["Repasa cómo los registros de acceso del servidor interactúan con inclusión local y reenvío de puertos SSH."], report: "Documenta la cadena desde lectura de archivos hasta exposición de servicios internos locales.", alternatives: [{"name": "Nineveh", "level": "Medium", "os": "Linux", "focus": "Inclusión de archivos y servicios web", "url": "https://app.hackthebox.com/machines/54"}, {"name": "Timing", "level": "Medium", "os": "Linux", "focus": "Inclusión de archivos y revisión de fuentes", "url": "https://app.hackthebox.com/machines/421"}] },
+      { id: "tartarsauce", cat: "linux", month: "2027-04", name: "Tartarsauce", difficulty: "Medium", desc: "Entorno con WordPress y scripts de respaldo automáticos que enseña el comportamiento de comodines en Unix.", skills: ["CMS y paneles", "Permisos de archivos", "Privilegios Linux"], study: ["Analiza cómo los comodines (`*`) en utilidades como `tar` son interpretados por el shell."], report: "Distingue la remediación del CMS de las buenas prácticas en scripts de respaldo automatizados.", alternatives: [{"name": "Tenten", "level": "Medium", "os": "Linux", "focus": "WordPress y manejo de archivos", "url": "https://app.hackthebox.com/machines/8"}, {"name": "Surveillance", "level": "Medium", "os": "Linux", "focus": "CMS y herramientas administrativas locales", "url": "https://app.hackthebox.com/machines/580"}] },
+      { id: "popcorn", cat: "linux", month: "2027-04", name: "Popcorn", difficulty: "Medium", desc: "Plataforma web de intercambio de archivos centrada en validación de cargas y análisis de módulos del sistema.", skills: ["Subida de archivos", "Web / HTTP", "Privilegios Linux"], study: ["Evalúa la verificación en servidor de tipo de contenido frente a encabezados modificables."], report: "Propón controles verificables tanto para el formulario de subida como para la configuración local.", alternatives: [{"name": "Magic", "level": "Medium", "os": "Linux", "focus": "Validación de archivos subidos", "url": "https://app.hackthebox.com/machines/241"}, {"name": "Haircut", "level": "Medium", "os": "Linux", "focus": "Descubrimiento de rutas y acceso a archivos web", "url": "https://app.hackthebox.com/machines/21"}] },
+      { id: "mango", cat: "linux", month: "2027-05", name: "Mango", difficulty: "Medium", desc: "Entorno orientado a bases de datos NoSQL (MongoDB), subdominios virtuales y permisos especiales en binarios.", skills: ["Bases de datos", "DNS y virtual hosts", "Privilegios Linux"], study: ["Compara consultas SQL con operadores NoSQL en MongoDB y revisa binarios con bit SUID."], report: "Explica el riesgo de consultas NoSQL sin tipado estricto y cómo auditar binarios privilegiados.", alternatives: [{"name": "Node", "level": "Medium", "os": "Linux", "focus": "MongoDB y análisis de credenciales", "url": "https://app.hackthebox.com/machines/110"}, {"name": "Health", "level": "Medium", "os": "Linux", "focus": "Bases de datos y reutilización de credenciales", "url": "https://app.hackthebox.com/machines/491"}] },
+      { id: "time", cat: "linux", month: "2027-05", name: "Time", difficulty: "Medium", desc: "Aplicación Java enfocada en librerías de serialización JSON (Jackson) y temporizadores de sistema.", skills: ["Deserialización", "Permisos de archivos", "Privilegios Linux"], study: ["Estudia la configuración segura de Jackson en Java y el funcionamiento de timers en `systemd`."], report: "Documenta el riesgo de deserialización polimórfica y la protección de scripts ejecutados periódicamente.", alternatives: [{"name": "Ophiuchi", "level": "Medium", "os": "Linux", "focus": "Deserialización en Java", "url": "https://app.hackthebox.com/machines/315"}, {"name": "Tenet", "level": "Medium", "os": "Linux", "focus": "Deserialización del lado del servidor", "url": "https://app.hackthebox.com/machines/309"}] },
+      { id: "pit", cat: "linux", month: "2027-08", name: "Pit", difficulty: "Medium", desc: "Infraestructura Linux con monitoreo SNMP, gestor documental SeedDMS y configuración avanzada de permisos.", skills: ["Monitoreo y SNMP", "CMS y paneles", "Permisos de archivos"], study: ["Estudia el protocolo SNMP (OIDs, MIBs, comunidades) y la segregación de servicios administrativos."], report: "Entrega un esquema de los datos expuestos por SNMP y su impacto en el inventario interno.", alternatives: [{"name": "Monitored", "level": "Medium", "os": "Linux", "focus": "SNMP y panel de monitoreo", "url": "https://app.hackthebox.com/machines/583"}, {"name": "Mentor", "level": "Medium", "os": "Linux", "focus": "SNMP, credenciales y servicios web", "url": "https://app.hackthebox.com/machines/518"}] },
+      { id: "ready", cat: "linux", month: "2027-09", name: "Ready", difficulty: "Medium", desc: "Instancia de GitLab en contenedor enfocada en aislamiento de contenedores y análisis de configuración interna.", skills: ["CMS y paneles", "Contenedores", "Privilegios Linux"], study: ["Revisa los límites de aislamiento entre contenedores privilegiados y el sistema anfitrión."], report: "Dibuja la frontera de confianza entre la aplicación, el contenedor y el host Linux.", alternatives: [{"name": "Builder", "level": "Medium", "os": "Linux", "focus": "Servicio de desarrollo en contenedores", "url": "https://app.hackthebox.com/machines/591"}, {"name": "Trickster", "level": "Medium", "os": "Linux", "focus": "Aplicación web, credenciales y contenedores", "url": "https://app.hackthebox.com/machines/626"}] },
+      { id: "seal", cat: "linux", month: "2027-09", name: "Seal", difficulty: "Medium", desc: "Arquitectura con proxy inverso Nginx, Apache Tomcat y automatización mediante playbooks de Ansible.", skills: ["SSRF y proxies", "Configuración segura", "Privilegios Linux"], study: ["Estudia la normalización de rutas entre Nginx y Tomcat (`..;/`) y el manejo seguro de enlaces simbólicos."], report: "Explica cómo las discrepancias de parseo entre proxy y backend generan brechas de acceso.", alternatives: [{"name": "LogForge", "level": "Medium", "os": "Linux", "focus": "Tomcat y enumeración de la aplicación", "url": "https://app.hackthebox.com/machines/428"}, {"name": "Retired", "level": "Medium", "os": "Linux", "focus": "NGINX y manejo de enlaces simbólicos", "url": "https://app.hackthebox.com/machines/456"}] },
+      { id: "forge", cat: "linux", month: "2027-09", name: "Forge", difficulty: "Medium", desc: "Aplicación web enfocada en peticiones del lado del servidor (SSRF), servicios internos y depuración en Python.", skills: ["SSRF y proxies", "Configuración segura", "Privilegios Linux"], study: ["Analiza redirecciones HTTP frente a filtros SSRF y los riesgos de exponer depuradores interactivos (`pdb`)."], report: "Redacta controles de lista blanca para peticiones salientes y endurecimiento de scripts internos.", alternatives: [{"name": "OnlyForYou", "level": "Medium", "os": "Linux", "focus": "SSRF y revisión de código Python", "url": "https://app.hackthebox.com/machines/540"}, {"name": "Health", "level": "Medium", "os": "Linux", "focus": "SSRF y aplicación interna", "url": "https://app.hackthebox.com/machines/491"}] },
+      { id: "clicker", cat: "linux", month: "2027-12", name: "Clicker", difficulty: "Medium", desc: "Simulacro Linux realista que integra recursos NFS, asignación masiva de roles y revisión de variables de entorno.", skills: ["NFS", "Bases de datos", "Privilegios Linux"], study: ["Trabaja a ciegas correlacionando código fuente obtenido vía NFS con permisos de ejecución locales."], report: "Entrega un informe cronometrado registrando en qué fase invertiste mayor tiempo.", alternatives: [{"name": "Slonik", "level": "Medium", "os": "Linux", "focus": "NFS, bases de datos y tareas locales", "url": "https://www.hackthebox.com/machines/slonik"}, {"name": "Magic", "level": "Medium", "os": "Linux", "focus": "Aplicación SQL y privilegios locales", "url": "https://app.hackthebox.com/machines/241"}] },
 
       // === FASE 2: MEDIUM · WINDOWS (4) ===
-      { id: "bastard", cat: "windows", month: "2027-04", name: "Bastard", difficulty: "Medium", desc: "Servidor Windows con CMS Drupal enfocado en enumeración precisa de servicios web y revisión de parches del sistema.", skills: ["CMS y paneles", "Enumeración de servicios", "Privilegios Windows"], study: ["Correlaciona versiones exactas de Drupal con la arquitectura del sistema operativo Windows."], report: "Prioriza las actualizaciones del CMS y del sistema operativo justificando su impacto.", similar: ["Sniper", "Optimum", "Bart"] },
-      { id: "jeeves", cat: "windows", month: "2027-04", name: "Jeeves", difficulty: "Medium", desc: "Entorno Windows con servidor de automatización Jenkins, flujos alternativos NTFS y gestión de almacenes de claves.", skills: ["Web / HTTP", "Permisos de archivos", "Privilegios Windows"], study: ["Estudia la seguridad de consolas Jenkins, flujos alternativos NTFS (ADS) y archivos KeePass."], report: "Registra servicio, identidad y evidencia para cada activo verificado en el equipo.", similar: ["Worker", "Atom", "Chatterbox"] },
-      { id: "aragog", cat: "windows", month: "2027-05", name: "Aragog", difficulty: "Medium", desc: "Entorno Windows que cubre procesamiento de archivos XML (XXE) y correlación de credenciales entre servicios.", skills: ["XML / XXE", "Configuración segura", "Privilegios Windows"], study: ["Revisa cómo deshabilitar entidades externas en parsers XML y la segregación de credenciales."], report: "Redacta una corrección para desarrollo (parser XML) y otra para administración del servidor.", similar: ["Sniper", "Bastard", "Bounty"] },
-      { id: "silo", cat: "windows", month: "2027-08", name: "Silo", difficulty: "Medium", desc: "Servidor Windows con base de datos Oracle enfocado en enumeración de SIDs, privilegios de BD y servicios locales.", skills: ["Bases de datos", "Enumeración de servicios", "Privilegios Windows"], study: ["Investiga la arquitectura de Oracle TNS Listener, cuentas por defecto y separación de roles de BD."], report: "Entrega un mapa de servicios vinculando el motor de base de datos con el acceso al sistema operativo.", similar: ["Querier", "Signed", "SecNotes"] },
+      { id: "bastard", cat: "windows", month: "2027-04", name: "Bastard", difficulty: "Medium", desc: "Servidor Windows con CMS Drupal enfocado en enumeración precisa de servicios web y revisión de parches del sistema.", skills: ["CMS y paneles", "Enumeración de servicios", "Privilegios Windows"], study: ["Correlaciona versiones exactas de Drupal con la arquitectura del sistema operativo Windows."], report: "Prioriza las actualizaciones del CMS y del sistema operativo justificando su impacto.", alternatives: [{"name": "Bart", "level": "Medium", "os": "Windows", "focus": "Aplicaciones web y permisos Windows", "url": "https://app.hackthebox.com/machines/128"}, {"name": "Sniper", "level": "Medium", "os": "Windows", "focus": "Aplicación PHP y privilegios Windows", "url": "https://app.hackthebox.com/machines/211"}] },
+      { id: "jeeves", cat: "windows", month: "2027-04", name: "Jeeves", difficulty: "Medium", desc: "Entorno Windows con servidor de automatización Jenkins, flujos alternativos NTFS y gestión de almacenes de claves.", skills: ["Web / HTTP", "Permisos de archivos", "Privilegios Windows"], study: ["Estudia la seguridad de consolas Jenkins, flujos alternativos NTFS (ADS) y archivos KeePass."], report: "Registra servicio, identidad y evidencia para cada activo verificado en el equipo.", alternatives: [{"name": "Atom", "level": "Medium", "os": "Windows", "focus": "Infraestructura de desarrollo y credenciales", "url": "https://app.hackthebox.com/machines/340"}, {"name": "Worker", "level": "Medium", "os": "Windows", "focus": "Automatización de desarrollo en Windows", "url": "https://app.hackthebox.com/machines/270"}] },
+      { id: "aragog", cat: "linux", month: "2027-05", name: "Aragog", difficulty: "Medium", desc: "Entorno Linux que cubre procesamiento de archivos XML (XXE) y correlación de credenciales entre servicios.", skills: ["XML / XXE", "Configuración segura", "Privilegios Linux"], study: ["Revisa cómo deshabilitar entidades externas en parsers XML y la segregación de credenciales."], report: "Redacta una corrección para desarrollo (parser XML) y otra para administración del servidor.", alternatives: [{"name": "DevOops", "level": "Medium", "os": "Linux", "focus": "Procesamiento de XML en aplicaciones web", "url": "https://app.hackthebox.com/machines/140"}, {"name": "BountyHunter", "level": "Easy", "os": "Linux", "focus": "Revisión de entradas XML y XXE", "url": "https://app.hackthebox.com/machines/359"}] },
+      { id: "silo", cat: "windows", month: "2027-08", name: "Silo", difficulty: "Medium", desc: "Servidor Windows con base de datos Oracle enfocado en enumeración de SIDs, privilegios de BD y servicios locales.", skills: ["Bases de datos", "Enumeración de servicios", "Privilegios Windows"], study: ["Investiga la arquitectura de Oracle TNS Listener, cuentas por defecto y separación de roles de BD."], report: "Entrega un mapa de servicios vinculando el motor de base de datos con el acceso al sistema operativo.", alternatives: [{"name": "Giddy", "level": "Medium", "os": "Windows", "focus": "Enumeración de bases de datos en Windows", "url": "https://app.hackthebox.com/machines/153"}, {"name": "Signed", "level": "Medium", "os": "Windows AD", "focus": "MSSQL y permisos de servicio Windows", "url": "https://app.hackthebox.com/machines/775"}] },
 
       // === FASE 2: MEDIUM · ACTIVE DIRECTORY (11) ===
-      { id: "resolute", cat: "ad", month: "2027-07", name: "Resolute", difficulty: "Medium", desc: "Entorno de dominio enfocado en auditoría de atributos de usuario en LDAP, WinRM y permisos del grupo DNSAdmins.", skills: ["Active Directory", "ACLs y GPO", "Privilegios Windows"], study: ["Audita campos de descripción en LDAP, historial de comandos y alcance del grupo `DNSAdmins`."], report: "Entrega una matriz breve de pertenencia a grupos y dos recomendaciones priorizadas.", similar: ["Cascade", "Monteverde", "Checkpoint"] },
-      { id: "cascade", cat: "ad", month: "2027-07", name: "Cascade", difficulty: "Medium", desc: "Laboratorio realista de dominio con recursos heredados, papelera de reciclaje de AD y análisis de configuraciones.", skills: ["Active Directory", "SMB / Samba", "ACLs y GPO"], study: ["Estudia la Papelera de Reciclaje de AD (objetos eliminados en LDAP) y registros heredados en red."], report: "Construye una cronología de evidencias marcando qué hechos verificaste directamente.", similar: ["Resolute", "TombWatcher", "BabyTwo"] },
-      { id: "monteverde", cat: "ad", month: "2027-07", name: "Monteverde", difficulty: "Medium", desc: "Entorno corporativo con comparticiones SMB, cuentas de sincronización Azure AD Connect y bases de datos internas.", skills: ["Active Directory", "Bases de datos", "SMB / Samba"], study: ["Comprende la arquitectura de sincronización híbrida Azure AD Connect y la protección de SQL Server."], report: "Dibuja el límite entre sistemas y explica qué equipo debe revisar los permisos de sincronización.", similar: ["Querier", "Sendai", "Atom"] },
-      { id: "escapetwo", cat: "ad", month: "2027-08", name: "EscapeTwo", difficulty: "Medium", desc: "Dominio moderno orientado a SQL Server, revisión de ACLs sobre objetos de dominio y plantillas de certificados ADCS.", skills: ["Active Directory", "Bases de datos", "ADCS y certificados"], study: ["Estudia la interacción entre MSSQL y servicios de dominio, además de permisos en plantillas ADCS."], report: "Documenta la cadena entre la base de datos y las plantillas de certificados con medidas correctivas.", similar: ["Escape", "Certified", "Manager"] },
-      { id: "querier", cat: "ad", month: "2027-08", name: "Querier", difficulty: "Medium", desc: "Entorno Windows enfocado en documentos corporativos en SMB, instancias MSSQL y permisos de servicios locales.", skills: ["Active Directory", "Bases de datos", "SMB / Samba"], study: ["Analiza la protección de archivos compartidos y cómo los servicios de bases de datos gestionan credenciales."], report: "Describe el propietario del documento, el sistema afectado y la revisión de accesos propuesta.", similar: ["Monteverde", "Silo", "Signed"] },
-      { id: "escape", cat: "ad", month: "2027-08", name: "Escape", difficulty: "Medium", desc: "Entorno empresarial con MSSQL, servicios de certificados de Active Directory (ADCS) y análisis de registros.", skills: ["Active Directory", "Bases de datos", "ADCS y certificados"], study: ["Profundiza en cómo funciona PKI en Active Directory (ESC1) y la auditoría de plantillas de certificados."], report: "Entrega un diagrama del dominio y explica qué revisión de plantillas solicitarías a infraestructura.", similar: ["EscapeTwo", "Manager", "Certified"] },
-      { id: "manager", cat: "ad", month: "2027-08", name: "Manager", difficulty: "Medium", desc: "Dominio Windows enfocado en servicios de certificados (ADCS), respaldos de aplicaciones web y permisos de dominio.", skills: ["Active Directory", "ADCS y certificados", "ACLs y GPO"], study: ["Incorpora los servicios de certificados al inventario del dominio y revisa controles de inscripción."], report: "Explica la relación de confianza en ADCS y la política de corrección verificable.", similar: ["Escape", "Administrator", "Sendai"] },
-      { id: "administrator", cat: "ad", month: "2027-08", name: "Administrator", difficulty: "Medium", desc: "Laboratorio assume-breach de Active Directory enfocado en cadenas de ACLs, contraseñas almacenadas y grupos de dominio.", skills: ["Active Directory", "ACLs y GPO", "Kerberos y LDAP"], study: ["Practica el enfoque assume-breach del OSCP+/CPTS mapeando rutas de privilegios sobre objetos LDAP."], report: "Entrega una matriz de cuentas y un resumen ejecutivo de las relaciones de mayor impacto.", similar: ["Certified", "Puppy", "TombWatcher"] },
-      { id: "certified", cat: "ad", month: "2027-10", name: "Certified", difficulty: "Medium", desc: "Escenario assume-breach centrado en propiedad de grupos (`WriteOwner`/`GenericAll`) y certificados ADCS.", skills: ["Active Directory", "ACLs y GPO", "ADCS y certificados"], study: ["Analiza el impacto de permisos `WriteOwner` sobre grupos y las configuraciones seguras en ADCS (ESC9)."], report: "Justifica el orden de remediación entre permisos de directorio y plantillas de certificados.", similar: ["Administrator", "EscapeTwo", "Authority"] },
-      { id: "overwatch", cat: "ad", month: "2027-10", name: "Overwatch", difficulty: "Medium", desc: "Entorno corporativo complejo con servicios de red internos, DNS integrado en AD y aplicaciones empresariales.", skills: ["Active Directory", "DNS y virtual hosts", "Enumeración de servicios"], study: ["Revisa la seguridad de ADIDNS y la inspección de binarios/servicios internos en redes corporativas."], report: "Documenta los servicios internos descubiertos y cómo restringir su superficie de exposición.", similar: ["Authority", "Hospital", "Intelligence"] },
-      { id: "puppy", cat: "ad", month: "2027-12", name: "Puppy", difficulty: "Medium", desc: "Simulacro final de Active Directory con comparticiones SMB, almacenes KeePass, DACLs y protección DPAPI.", skills: ["Active Directory", "ACLs y GPO", "Criptografía y certificados"], study: ["Evalúa sin pistas la cadena completa: comparticiones, almacenes de claves, DACLs y secretos DPAPI."], report: "Cierra con un resumen ejecutivo y una lista de correcciones ordenada por impacto empresarial.", similar: ["Administrator", "Certified", "TombWatcher"] },
+      { id: "resolute", cat: "ad", month: "2027-07", name: "Resolute", difficulty: "Medium", desc: "Entorno de dominio enfocado en auditoría de atributos de usuario en LDAP, WinRM y permisos del grupo DNSAdmins.", skills: ["Active Directory", "ACLs y GPO", "Privilegios Windows"], study: ["Audita campos de descripción en LDAP, historial de comandos y alcance del grupo `DNSAdmins`."], report: "Entrega una matriz breve de pertenencia a grupos y dos recomendaciones priorizadas.", alternatives: [{"name": "StreamIO", "level": "Medium", "os": "Windows AD", "focus": "Enumeración de dominio y permisos de grupos", "url": "https://app.hackthebox.com/machines/474"}, {"name": "Intelligence", "level": "Medium", "os": "Windows AD", "focus": "Cuentas de dominio y permisos delegados", "url": "https://app.hackthebox.com/machines/357"}] },
+      { id: "cascade", cat: "ad", month: "2027-07", name: "Cascade", difficulty: "Medium", desc: "Laboratorio realista de dominio con recursos heredados, papelera de reciclaje de AD y análisis de configuraciones.", skills: ["Active Directory", "SMB / Samba", "ACLs y GPO"], study: ["Estudia la Papelera de Reciclaje de AD (objetos eliminados en LDAP) y registros heredados en red."], report: "Construye una cronología de evidencias marcando qué hechos verificaste directamente.", alternatives: [{"name": "Voleur", "level": "Medium", "os": "Windows AD", "focus": "Archivos y credenciales de dominio", "url": "https://app.hackthebox.com/machines/670"}, {"name": "TombWatcher", "level": "Medium", "os": "Windows AD", "focus": "Permisos y objetos de directorio", "url": "https://app.hackthebox.com/machines/664"}] },
+      { id: "monteverde", cat: "ad", month: "2027-07", name: "Monteverde", difficulty: "Medium", desc: "Entorno corporativo con comparticiones SMB, cuentas de sincronización Azure AD Connect y bases de datos internas.", skills: ["Active Directory", "Bases de datos", "SMB / Samba"], study: ["Comprende la arquitectura de sincronización híbrida Azure AD Connect y la protección de SQL Server."], report: "Dibuja el límite entre sistemas y explica qué equipo debe revisar los permisos de sincronización.", alternatives: [{"name": "Voleur", "level": "Medium", "os": "Windows AD", "focus": "Recursos compartidos e identidades de dominio", "url": "https://app.hackthebox.com/machines/670"}, {"name": "Intelligence", "level": "Medium", "os": "Windows AD", "focus": "Recursos y cuentas de servicio", "url": "https://app.hackthebox.com/machines/357"}] },
+      { id: "escapetwo", cat: "ad", month: "2027-08", name: "EscapeTwo", difficulty: "Easy", desc: "Dominio moderno orientado a SQL Server, revisión de ACLs sobre objetos de dominio y plantillas de certificados ADCS.", skills: ["Active Directory", "Bases de datos", "ADCS y certificados"], study: ["Estudia la interacción entre MSSQL y servicios de dominio, además de permisos en plantillas ADCS."], report: "Documenta la cadena entre la base de datos y las plantillas de certificados con medidas correctivas.", alternatives: [{"name": "Eighteen", "level": "Easy", "os": "Windows AD", "focus": "MSSQL e identidades del dominio", "url": "https://app.hackthebox.com/machines/805"}, {"name": "Fluffy", "level": "Easy", "os": "Windows AD", "focus": "Permisos de Active Directory y certificados", "url": "https://app.hackthebox.com/machines/662"}] },
+      { id: "querier", cat: "ad", month: "2027-08", name: "Querier", difficulty: "Medium", desc: "Entorno Windows enfocado en documentos corporativos en SMB, instancias MSSQL y permisos de servicios locales.", skills: ["Active Directory", "Bases de datos", "SMB / Samba"], study: ["Analiza la protección de archivos compartidos y cómo los servicios de bases de datos gestionan credenciales."], report: "Describe el propietario del documento, el sistema afectado y la revisión de accesos propuesta.", alternatives: [{"name": "Signed", "level": "Medium", "os": "Windows AD", "focus": "Enumeración de MSSQL", "url": "https://app.hackthebox.com/machines/775"}, {"name": "Giddy", "level": "Medium", "os": "Windows", "focus": "SQL Server y autenticación Windows", "url": "https://app.hackthebox.com/machines/153"}] },
+      { id: "escape", cat: "ad", month: "2027-08", name: "Escape", difficulty: "Medium", desc: "Entorno empresarial con MSSQL, servicios de certificados de Active Directory (ADCS) y análisis de registros.", skills: ["Active Directory", "Bases de datos", "ADCS y certificados"], study: ["Profundiza en cómo funciona PKI en Active Directory (ESC1) y la auditoría de plantillas de certificados."], report: "Entrega un diagrama del dominio y explica qué revisión de plantillas solicitarías a infraestructura.", alternatives: [{"name": "Signed", "level": "Medium", "os": "Windows AD", "focus": "MSSQL y autenticación de dominio", "url": "https://app.hackthebox.com/machines/775"}, {"name": "Authority", "level": "Medium", "os": "Windows AD", "focus": "Configuración de AD CS y certificados", "url": "https://app.hackthebox.com/machines/553"}] },
+      { id: "manager", cat: "ad", month: "2027-08", name: "Manager", difficulty: "Medium", desc: "Dominio Windows enfocado en servicios de certificados (ADCS), respaldos de aplicaciones web y permisos de dominio.", skills: ["Active Directory", "ADCS y certificados", "ACLs y GPO"], study: ["Incorpora los servicios de certificados al inventario del dominio y revisa controles de inscripción."], report: "Explica la relación de confianza en ADCS y la política de corrección verificable.", alternatives: [{"name": "Authority", "level": "Medium", "os": "Windows AD", "focus": "Certificados y configuración de dominio", "url": "https://app.hackthebox.com/machines/553"}, {"name": "TombWatcher", "level": "Medium", "os": "Windows AD", "focus": "Permisos de dominio y AD CS", "url": "https://app.hackthebox.com/machines/664"}] },
+      { id: "administrator", cat: "ad", month: "2027-08", name: "Administrator", difficulty: "Medium", desc: "Laboratorio assume-breach de Active Directory enfocado en cadenas de ACLs, contraseñas almacenadas y grupos de dominio.", skills: ["Active Directory", "ACLs y GPO", "Kerberos y LDAP"], study: ["Practica el enfoque assume-breach del OSCP+/CPTS mapeando rutas de privilegios sobre objetos LDAP."], report: "Entrega una matriz de cuentas y un resumen ejecutivo de las relaciones de mayor impacto.", alternatives: [{"name": "TombWatcher", "level": "Medium", "os": "Windows AD", "focus": "Relaciones de permisos e identidades", "url": "https://app.hackthebox.com/machines/664"}, {"name": "Delegate", "level": "Medium", "os": "Windows AD", "focus": "Permisos delegados en Active Directory", "url": "https://app.hackthebox.com/machines/724"}] },
+      { id: "certified", cat: "ad", month: "2027-10", name: "Certified", difficulty: "Medium", desc: "Escenario assume-breach centrado en propiedad de grupos (`WriteOwner`/`GenericAll`) y certificados ADCS.", skills: ["Active Directory", "ACLs y GPO", "ADCS y certificados"], study: ["Analiza el impacto de permisos `WriteOwner` sobre grupos y las configuraciones seguras en ADCS (ESC9)."], report: "Justifica el orden de remediación entre permisos de directorio y plantillas de certificados.", alternatives: [{"name": "TombWatcher", "level": "Medium", "os": "Windows AD", "focus": "Permisos de objetos y certificados", "url": "https://app.hackthebox.com/machines/664"}, {"name": "Authority", "level": "Medium", "os": "Windows AD", "focus": "Configuración de certificados de dominio", "url": "https://app.hackthebox.com/machines/553"}] },
+      { id: "overwatch", cat: "ad", month: "2027-10", name: "Overwatch", difficulty: "Medium", desc: "Entorno corporativo complejo con servicios de red internos, DNS integrado en AD y aplicaciones empresariales.", skills: ["Active Directory", "DNS y virtual hosts", "Enumeración de servicios"], study: ["Revisa la seguridad de ADIDNS y la inspección de binarios/servicios internos en redes corporativas."], report: "Documenta los servicios internos descubiertos y cómo restringir su superficie de exposición.", alternatives: [{"name": "Intelligence", "level": "Medium", "os": "Windows AD", "focus": "DNS integrado en AD y servicios internos", "url": "https://app.hackthebox.com/machines/357"}, {"name": "TheFrizz", "level": "Medium", "os": "Windows AD", "focus": "Servicios empresariales y dominio", "url": "https://app.hackthebox.com/machines/652"}] },
+      { id: "puppy", cat: "ad", month: "2027-12", name: "Puppy", difficulty: "Medium", desc: "Simulacro final de Active Directory con comparticiones SMB, almacenes KeePass, DACLs y protección DPAPI.", skills: ["Active Directory", "ACLs y GPO", "Criptografía y certificados"], study: ["Evalúa sin pistas la cadena completa: comparticiones, almacenes de claves, DACLs y secretos DPAPI."], report: "Cierra con un resumen ejecutivo y una lista de correcciones ordenada por impacto empresarial.", alternatives: [{"name": "Voleur", "level": "Medium", "os": "Windows AD", "focus": "Archivos y credenciales en el dominio", "url": "https://app.hackthebox.com/machines/670"}, {"name": "TombWatcher", "level": "Medium", "os": "Windows AD", "focus": "Permisos sobre objetos e identidades", "url": "https://app.hackthebox.com/machines/664"}] },
 
       // === FASE 3: HARD · LINUX & ACTIVE DIRECTORY (4) ===
-      { id: "blackfield", cat: "ad", month: "2027-10", name: "Blackfield", difficulty: "Hard", desc: "Escenario avanzado de Active Directory que integra auditoría forense de respaldos, Kerberos y `SeBackupPrivilege`.", skills: ["Active Directory", "Kerberos y LDAP", "ACLs y GPO"], study: ["Estudia el alcance de `SeBackupPrivilege`, auditoría de respaldos del sistema y análisis de memoria."], report: "Entrega un diagrama del dominio y un informe estructurado que pueda retomarse en varias sesiones.", similar: ["Haze", "Mantis", "Garfield"] },
-      { id: "haze", cat: "ad", month: "2027-10", name: "Haze", difficulty: "Hard", desc: "Entorno Windows/AD exigente con Splunk Enterprise, cuentas gMSA, Shadow Credentials y privilegios locales.", skills: ["Active Directory", "Monitoreo y SNMP", "Criptografía y certificados"], study: ["Investiga cómo funcionan las cuentas gMSA, el atributo `msDS-KeyCredentialLink` y el endurecimiento de Splunk."], report: "Separa hechos verificados de hipótesis y documenta el impacto de exponer cuentas de servicio administradas.", similar: ["Blackfield", "Overwatch", "Breadcrumbs"] },
-      { id: "mantis", cat: "ad", month: "2027-10", name: "Mantis", difficulty: "Hard", desc: "Controlador de dominio clásico avanzado con múltiples servicios web, MSSQL y revisión profunda de Kerberos.", skills: ["Active Directory", "Bases de datos", "Kerberos y LDAP"], study: ["Correlaciona múltiples puertos y servicios de datos antes de analizar la validación de tickets Kerberos."], report: "Redacta un informe técnico completo separando hallazgos de aplicación, base de datos y dominio.", similar: ["Blackfield", "Control", "Reel"] },
-      { id: "ellingson", cat: "linux", month: "2027-11", name: "Ellingson", difficulty: "Hard", desc: "Desafío avanzado en Linux que combina depuradores web expuestos (Werkzeug) y fundamentos de arquitectura binaria.", skills: ["Web / HTTP", "Arquitectura de binarios", "Privilegios Linux"], study: ["Analiza los riesgos de dejar el depurador Werkzeug activo en producción y conceptos básicos de pila x86-64."], report: "Documenta la mitigación inmediata en la aplicación web y las protecciones de compilación del binario.", similar: ["Forge", "Ready", "Clicker"] }
+      { id: "blackfield", cat: "ad", month: "2027-10", name: "Blackfield", difficulty: "Hard", desc: "Escenario avanzado de Active Directory que integra auditoría forense de respaldos, Kerberos y `SeBackupPrivilege`.", skills: ["Active Directory", "Kerberos y LDAP", "ACLs y GPO"], study: ["Estudia el alcance de `SeBackupPrivilege`, auditoría de respaldos del sistema y análisis de memoria."], report: "Entrega un diagrama del dominio y un informe estructurado que pueda retomarse en varias sesiones.", alternatives: [{"name": "Search", "level": "Hard", "os": "Windows AD", "focus": "Enumeración SMB y relaciones de dominio", "url": "https://app.hackthebox.com/machines/422"}, {"name": "Garfield", "level": "Hard", "os": "Windows AD", "focus": "Permisos de dominio y SYSVOL", "url": "https://app.hackthebox.com/machines/862"}] },
+      { id: "haze", cat: "ad", month: "2027-10", name: "Haze", difficulty: "Hard", desc: "Entorno Windows/AD exigente con Splunk Enterprise, cuentas gMSA, Shadow Credentials y privilegios locales.", skills: ["Active Directory", "Monitoreo y SNMP", "Criptografía y certificados"], study: ["Investiga cómo funcionan las cuentas gMSA, el atributo `msDS-KeyCredentialLink` y el endurecimiento de Splunk."], report: "Separa hechos verificados de hipótesis y documenta el impacto de exponer cuentas de servicio administradas.", alternatives: [{"name": "Vintage", "level": "Hard", "os": "Windows AD", "focus": "Cuentas de servicio administradas y permisos AD", "url": "https://app.hackthebox.com/machines/637"}, {"name": "Mirage", "level": "Hard", "os": "Windows AD", "focus": "Identidades y certificados de dominio", "url": "https://app.hackthebox.com/machines/682"}] },
+      { id: "mantis", cat: "ad", month: "2027-10", name: "Mantis", difficulty: "Hard", desc: "Controlador de dominio clásico avanzado con múltiples servicios web, MSSQL y revisión profunda de Kerberos.", skills: ["Active Directory", "Bases de datos", "Kerberos y LDAP"], study: ["Correlaciona múltiples puertos y servicios de datos antes de analizar la validación de tickets Kerberos."], report: "Redacta un informe técnico completo separando hallazgos de aplicación, base de datos y dominio.", alternatives: [{"name": "Blazorized", "level": "Hard", "os": "Windows", "focus": "MSSQL y Kerberos en Windows", "url": "https://app.hackthebox.com/machines/614"}, {"name": "Vintage", "level": "Hard", "os": "Windows AD", "focus": "Servicios de dominio y Kerberos", "url": "https://app.hackthebox.com/machines/637"}] },
+      { id: "ellingson", cat: "linux", month: "2027-11", name: "Ellingson", difficulty: "Hard", desc: "Desafío avanzado en Linux que combina depuradores web expuestos (Werkzeug) y fundamentos de arquitectura binaria.", skills: ["Web / HTTP", "Arquitectura de binarios", "Privilegios Linux"], study: ["Analiza los riesgos de dejar el depurador Werkzeug activo en producción y conceptos básicos de pila x86-64."], report: "Documenta la mitigación inmediata en la aplicación web y las protecciones de compilación del binario.", alternatives: [{"name": "Patents", "level": "Hard", "os": "Linux", "focus": "Aplicación web y análisis de binarios", "url": "https://app.hackthebox.com/machines/224"}, {"name": "Intense", "level": "Hard", "os": "Linux", "focus": "Servicios web y análisis de binarios", "url": "https://app.hackthebox.com/machines/261"}] }
     ];
+
+    const cptsIds = new Set(CPTS_MACHINES.map(({ id }) => id));
+    const oscpIndex = new Map(OSCP_CATALOG.map((machine) => [machine.id, machine]));
+    const allMachines = [
+      ...CPTS_MACHINES.map((machine) => {
+        const oscp = oscpIndex.get(machine.id);
+        if (!oscp) return machine;
+        // Search across both sources while keeping a short set of topics in each ficha.
+        return { ...machine, relatedTopics: oscp.skills };
+      }),
+      ...OSCP_CATALOG.filter(({ id }) => !cptsIds.has(id))
+    ];
+    const difficultyOrder = ["Easy", "Medium", "Hard", "Insane"];
+    const MACHINES = difficultyOrder.flatMap((difficulty) => {
+      // Alternate platforms within each level. Keep the original order within each platform.
+      const groups = ["linux", "windows", "ad"].map((category) =>
+        allMachines.filter((machine) => machine.difficulty === difficulty && machine.cat === category));
+      const longest = Math.max(...groups.map((group) => group.length));
+      return Array.from({ length: longest }, (_, index) =>
+        groups.flatMap((group) => group[index] ? [group[index]] : [])).flat();
+    });
+    const machinesById = new Map(MACHINES.map((machine) => [machine.id, machine]));
+    const machineIdsByName = new Map(MACHINES.map(({ id, name }) => [name.toLowerCase(), id]));
+
 
     const SKILL_STUDY_MAP = {
       "Enumeración Linux": "Reconocimiento de puertos TCP/UDP, banners de servicios y estructura de archivos en Linux.",
@@ -291,26 +271,12 @@
 
     const ICONS = {
       check: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`,
-      checkBtn: `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`,
       chevronRight: `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`,
       chevronLeft: `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>`,
-      close: `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
-      external: `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
-      externalSm: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
       linux: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>`,
       windows: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="12" x2="12" y1="3" y2="21"/></svg>`,
       ad: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4"/><path d="M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>`
     };
-
-    function diffIcon(level) {
-      if (level === "Easy") {
-        return `<svg class="diff-svg diff-easy" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="currentColor"/></svg>`;
-      }
-      if (level === "Medium") {
-        return `<svg class="diff-svg diff-medium" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="6" r="2" fill="currentColor"/></svg>`;
-      }
-      return `<svg class="diff-svg diff-hard" viewBox="0 0 12 12" aria-hidden="true"><polygon points="6,1.5 11,10.5 1,10.5" fill="currentColor"/></svg>`;
-    }
 
     function catMeta(cat) {
       if (cat === "ad") return { label: "AD", full: "Active Directory", icon: ICONS.ad };
@@ -350,6 +316,10 @@
     const STORAGE_KEY = "ruta-cpts-oscp-v2";
     const LEGACY_CPTS_KEY = "cuaderno-cpts-diciembre-2026-v1";
 
+    const validModuleKeys = new Set(PLAN_MONTHS.flatMap((month) =>
+      month.modules.map((_, index) => `${month.id}:${index}`)));
+    const scheduledMachines = MACHINES.filter((machine) => MONTH_BY_ID.has(machine.month));
+
     function loadInitialProgress() {
       const validNames = new Map(MACHINES.map((m) => [m.name.toLowerCase(), m.id]));
       const validIds = new Set(MACHINES.map((m) => m.id));
@@ -361,7 +331,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed.done)) parsed.done.forEach((id) => { if (validIds.has(id)) done.add(id); });
-          if (Array.isArray(parsed.modulesDone)) parsed.modulesDone.forEach((k) => modulesDone.add(k));
+          if (Array.isArray(parsed.modulesDone)) parsed.modulesDone.filter((k) => validModuleKeys.has(k)).forEach((k) => modulesDone.add(k));
           return { done, modulesDone };
         }
         // Migración automática si el usuario ya tenía progreso en Cuaderno CPTS
@@ -376,7 +346,7 @@
           }
           if (legacy.goals && typeof legacy.goals === "object") {
             Object.entries(legacy.goals).forEach(([k, val]) => {
-              if (val) modulesDone.add(k);
+              if (val && validModuleKeys.has(k)) modulesDone.add(k);
             });
           }
         }
@@ -394,22 +364,22 @@
         const boxPending = boxes.some((m) => !doneSet.has(m.id));
         if (modPending || boxPending) return month.id;
       }
-      return PLAN_MONTHS[0].id;
+      return PLAN_MONTHS.at(-1).id;
     }
 
+    const PAGE_SIZE = 8;
     const state = {
       view: "roadmap",
-      detailTab: "study",
       menuOpen: false,
-      cat: "all",
-      difficulty: "all",
-      month: "all",
       search: "",
       pendingOnly: false,
+      page: Math.floor(Math.max(0, MACHINES.indexOf(firstPending)) / PAGE_SIZE),
       selectedId: firstPending ? firstPending.id : "",
-      sheetOpen: false,
+      opener: "list",
+      inspecting: false,
       confirmReset: false,
-      openMonths: new Set([getDefaultOpenMonthId(loaded.done, loaded.modulesDone)]),
+      planMonth: getDefaultOpenMonthId(loaded.done, loaded.modulesDone),
+      planDetail: null,
       done: loaded.done,
       modulesDone: loaded.modulesDone
     };
@@ -419,11 +389,11 @@
     const tabButtons = document.querySelectorAll(".view-tab");
     const roadmapEl = document.getElementById("roadmap");
     const detailPaneEl = document.getElementById("detail-pane");
-    const sheetBackdropEl = document.getElementById("sheet-backdrop");
+    const nextPracticeEl = document.getElementById("next-practice");
+
     const searchEl = document.getElementById("search");
     const searchBoxEl = document.getElementById("search-box");
     const clearSearchBtn = document.getElementById("clear-search");
-    const difficultyFilterEl = document.getElementById("difficulty-filter");
     const pendingBtn = document.getElementById("pending-only");
     const menuToggleBtn = document.getElementById("menu-toggle");
     const optionsMenuEl = document.getElementById("options-menu");
@@ -432,13 +402,15 @@
     const exportBtn = document.getElementById("export-btn");
     const importBtn = document.getElementById("import-btn");
     const importFileEl = document.getElementById("import-file");
-    const catButtons = document.querySelectorAll("[data-cat]");
     const overallProgressEl = document.getElementById("overall-progress");
     const progressBarEl = document.getElementById("progress-bar");
     const progressFillEl = document.getElementById("progress-fill");
     const resultsCountEl = document.getElementById("results-count");
-    const monthChipEl = document.getElementById("month-chip");
     const clearAllFiltersBtn = document.getElementById("clear-all-filters");
+    const paginationEl = document.getElementById("list-pagination");
+    const pagePrevEl = document.getElementById("page-prev");
+    const pageNextEl = document.getElementById("page-next");
+    const pageLabelEl = document.getElementById("page-label");
     const toastEl = document.getElementById("toast");
     const toastMsgEl = document.getElementById("toast-msg");
     const toastActionEl = document.getElementById("toast-action");
@@ -447,22 +419,11 @@
     let toastTimer = null;
     let toastActionHandler = null;
 
-    function isMobileSheetMode() {
-      return window.matchMedia("(max-width: 1020px)").matches;
-    }
-
     function setMenuOpen(open) {
       state.menuOpen = open;
       optionsMenuEl.hidden = !open;
       menuToggleBtn.setAttribute("aria-expanded", String(open));
       if (!open) clearResetConfirm();
-    }
-
-    function setSheetOpen(open) {
-      state.sheetOpen = open;
-      detailPaneEl.classList.toggle("is-sheet-open", open);
-      sheetBackdropEl.classList.toggle("is-open", open);
-      document.body.classList.toggle("sheet-open", open && isMobileSheetMode());
     }
 
     function saveProgress() {
@@ -485,33 +446,37 @@
       toastEl.classList.add("is-visible");
       toastTimer = setTimeout(() => {
         toastEl.classList.remove("is-visible");
+        toastActionEl.hidden = true;
+        toastActionHandler = null;
       }, actionLabel ? 5000 : 2600);
     }
 
     toastActionEl.addEventListener("click", () => {
       if (toastActionHandler) toastActionHandler();
       toastEl.classList.remove("is-visible");
+      toastActionEl.hidden = true;
+      toastActionHandler = null;
     });
 
     function clearResetConfirm() {
       state.confirmReset = false;
       clearTimeout(resetTimer);
-      resetBtn.classList.remove("is-confirming");
       resetLabel.textContent = "Reiniciar progreso";
     }
 
+    function normalizeSearch(text) {
+      return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+    }
+
     function matches(m) {
-      if (state.cat !== "all" && m.cat !== state.cat) return false;
-      if (state.difficulty !== "all" && m.difficulty !== state.difficulty) return false;
-      if (state.month !== "all" && m.month !== state.month) return false;
       if (state.pendingOnly && state.done.has(m.id)) return false;
       if (state.search) {
-        const q = state.search.toLowerCase();
+        const q = normalizeSearch(state.search);
         const conceptsText = getStudyConcepts(m).join(" ");
         const meta = catMeta(m.cat);
         const monthObj = MONTH_BY_ID.get(m.month);
-        const hay = `${m.name} ${m.desc} ${m.skills.join(" ")} ${conceptsText} ${m.report || ""} ${m.difficulty} ${meta.full} ${monthObj ? monthObj.name : ""}`.toLowerCase();
-        if (!hay.includes(q)) return false;
+        const hay = `${m.name} ${m.os || ""} ${m.desc || ""} ${m.skills.join(" ")} ${(m.relatedTopics || []).join(" ")} ${conceptsText} ${m.report || ""} ${m.difficulty} ${meta.full} ${monthObj ? monthObj.name : ""}`;
+        if (!normalizeSearch(hay).includes(q)) return false;
       }
       return true;
     }
@@ -520,179 +485,186 @@
       return MACHINES.find((m) => !state.done.has(m.id)) || null;
     }
 
-    function getTotalModules() {
-      return PLAN_MONTHS.reduce((sum, m) => sum + m.modules.length, 0);
-    }
-
     function renderHeaderProgress() {
-      const totalBoxes = MACHINES.length;
-      const doneBoxes = state.done.size;
-      const totalMods = getTotalModules();
-      const doneMods = state.modulesDone.size;
-
-      const showingPlan = state.view === "plan";
-      const total = showingPlan ? totalBoxes + totalMods : totalBoxes;
-      const completed = showingPlan ? doneBoxes + doneMods : doneBoxes;
-      const pct = total ? Math.round((completed / total) * 100) : 0;
-
-      overallProgressEl.innerHTML = `${completed} / ${total}<span class="progress-pct">(${pct}%)</span>`;
+      const total = MACHINES.length;
+      const completed = state.done.size;
+      overallProgressEl.textContent = `${completed} / ${total} máquinas`;
       progressBarEl.setAttribute("aria-valuemax", String(total));
       progressBarEl.setAttribute("aria-valuenow", String(completed));
-      progressFillEl.style.width = `${pct}%`;
+      progressFillEl.style.transform = `scaleX(${completed / total})`;
 
-      const hasAnyProgress = doneBoxes > 0 || doneMods > 0;
+      const hasAnyProgress = state.done.size > 0 || state.modulesDone.size > 0;
       resetBtn.disabled = !hasAnyProgress;
       if (!hasAnyProgress) clearResetConfirm();
     }
 
     function renderRoadmapFilters(filteredCount) {
       const hasFilter =
-        state.cat !== "all" ||
-        state.difficulty !== "all" ||
-        state.month !== "all" ||
         state.pendingOnly ||
         state.search.length > 0;
 
-      difficultyFilterEl.value = state.difficulty;
       searchBoxEl.classList.toggle("has-value", state.search.length > 0);
       clearAllFiltersBtn.hidden = !hasFilter;
 
-      const monthObj = state.month !== "all" ? MONTH_BY_ID.get(state.month) : null;
-      if (monthObj) {
-        monthChipEl.hidden = false;
-        monthChipEl.innerHTML = `<span>${escapeHtml(monthObj.name)}</span><svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
-        monthChipEl.title = "Quitar filtro de mes";
-      } else {
-        monthChipEl.hidden = true;
-      }
-
       resultsCountEl.textContent = hasFilter
-        ? `Mostrando ${filteredCount} de ${MACHINES.length}`
+        ? `${filteredCount} de ${MACHINES.length}`
         : `${MACHINES.length} máquinas`;
     }
 
-    function renderDetail(filtered) {
-      const m = MACHINES.find((item) => item.id === state.selectedId) || filtered[0] || MACHINES[0];
-      if (!m) {
-        detailPaneEl.innerHTML = "";
+    function nextPractice() {
+      const recentIds = [...state.done].slice(-2);
+      const last = machinesById.get(recentIds.at(-1));
+      const preceding = machinesById.get(recentIds.at(-2));
+      const remaining = getNextMachine();
+      if (!remaining) return null;
+
+      const wasReinforcement = preceding?.alternatives.some(({ name }) => name.toLowerCase() === last?.name.toLowerCase());
+      const alternative = !wasReinforcement && last?.alternatives.find(({ name, level }) => {
+        const id = machineIdsByName.get(name.toLowerCase());
+        return id && !state.done.has(id) && level === last.difficulty;
+      });
+      const next = alternative ? machinesById.get(machineIdsByName.get(alternative.name.toLowerCase())) : remaining;
+      return { last, alternative, next };
+    }
+
+    function renderBranches(machine, preview) {
+      const options = preview ? machine.alternatives.slice(0, 1) : machine.alternatives;
+      if (!options.length) return "";
+      const items = options.map(({ name, focus, level }) => {
+        const id = machineIdsByName.get(name.toLowerCase());
+        const title = escapeHtml(id ? focus : `${focus} · Fuera del catálogo`);
+        const text = `${escapeHtml(name)}<small>${escapeHtml(level)}${state.done.has(id) ? " · completada" : ""}</small>`;
+        return id
+          ? `<button type="button" data-map-machine="${id}" title="${title}">${text}</button>`
+          : `<span title="${title}">${text}</span>`;
+      }).join("");
+      return `<div class="branches"><span class="branch-label">${preview ? "Refuerzo" : "Alternativas"} de ${escapeHtml(machine.name)}</span><div class="branch-options">${items}</div></div>`;
+    }
+
+    function renderNextPractice() {
+      const practice = nextPractice();
+      if (!practice) {
+        nextPracticeEl.innerHTML = "<div><h2>Ruta terminada</h2><p>Completaste todas las máquinas del catálogo.</p></div>";
+        return;
+      }
+      const { last, alternative, next } = practice;
+      const upcoming = MACHINES.filter((m) => !state.done.has(m.id) && m.id !== next.id);
+      const stops = [
+        ...(last ? [{ machine: last, label: "Completada", kind: "past" }] : []),
+        { machine: next, label: alternative ? "Siguiente · refuerzo" : "Siguiente práctica", kind: "current" },
+        ...upcoming.slice(0, last ? 1 : 2).map((machine) => ({ machine, label: "En la ruta", kind: "future" }))
+      ];
+
+      const previous = nextPracticeEl.querySelector("[data-next-machine]")?.dataset.nextMachine;
+      const advanced = previous && previous !== next.id;
+      nextPracticeEl.innerHTML = `
+        <div class="map-heading"><h2>Tu recorrido</h2><span>${escapeHtml(alternative?.focus || next.skills.slice(0, 2).join(" · "))}</span></div>
+        <ol class="spine${advanced ? " advanced" : ""}">
+          ${stops.map(({ machine, label, kind }) => `
+            <li class="station ${kind}">
+              <button type="button" class="station-stop" ${kind === "current" ? "data-next-machine" : "data-map-machine"}="${machine.id}">
+                <span class="station-label">${label}</span>
+                <strong>${escapeHtml(machine.name)}</strong>
+                <span class="station-meta">${escapeHtml(machine.os || catMeta(machine.cat).full)} · ${machine.difficulty}</span>
+              </button>
+              ${renderBranches(machine, kind === "future")}
+            </li>`).join("")}
+        </ol>`;
+    }
+
+    function setMachineDone(id, completed) {
+      if (completed) state.done.add(id);
+      else state.done.delete(id);
+
+      if (state.view === "plan") {
+        saveProgress();
+        returnToMonth(id);
         return;
       }
 
-      const globalStep = MACHINES.indexOf(m) + 1;
-      const filteredIdx = filtered.findIndex((item) => item.id === m.id);
-      const prevItem = filteredIdx > 0 ? filtered[filteredIdx - 1] : null;
-      const nextItem = filteredIdx >= 0 && filteredIdx < filtered.length - 1 ? filtered[filteredIdx + 1] : null;
+      if (completed) {
+        state.inspecting = false;
+        if (!state.search) {
+          const next = nextPractice()?.next;
+          const index = next ? MACHINES.filter(matches).findIndex((m) => m.id === next.id) : -1;
+          if (index >= 0) state.page = Math.floor(index / PAGE_SIZE);
+        }
+      }
+      saveProgress();
+      render();
+
+      if (completed) {
+        (nextPracticeEl.querySelector("[data-next-machine]") || nextPracticeEl).focus();
+      } else {
+        const detailButton = document.querySelector(`[data-toggle-done][data-id="${id}"]`);
+        const rowCheckbox = document.getElementById(`chk-${id}`);
+        (detailButton?.getClientRects().length ? detailButton : rowCheckbox)?.focus();
+      }
+    }
+
+    function renderDetail(m, host, fromPlan = false) {
 
       const isDone = state.done.has(m.id);
       const meta = catMeta(m.cat);
-      const monthObj = MONTH_BY_ID.get(m.month);
       const concepts = getStudyConcepts(m);
-      const phaseObj = PHASES.find((p) => p.key === m.difficulty);
-      const activeSearchLower = state.search.toLowerCase();
-      const isStudyTab = state.detailTab === "study";
-
-      const tabPanelHtml = isStudyTab
-        ? `
-          <ul class="study-list">
-            ${concepts.map((c) => `<li>${formatInlineCode(c)}</li>`).join("")}
-          </ul>
-        `
-        : `
-          ${m.report ? `
-            <div class="detail-block">
-              <p class="detail-block-label">Qué documentar (criterio CPTS / OSCP+)</p>
-              <p class="detail-block-text">${escapeHtml(m.report)}</p>
-            </div>
-          ` : ""}
-          ${m.similar && m.similar.length ? `
-            <div class="detail-block">
-              <p class="detail-block-label">Práctica a ciegas similar en HTB</p>
-              <div class="similar-links">
-                ${m.similar.map((sim) => `<a class="similar-link" href="${HTB_BASE}${encodeURIComponent(sim)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(sim)}</span>${ICONS.externalSm}</a>`).join("")}
-              </div>
-            </div>
-          ` : ""}
-          ${phaseObj ? `
-            <div class="detail-block">
-              <p class="detail-block-label">Fase ${phaseObj.title}${monthObj ? ` · ${escapeHtml(monthObj.name)}` : ""}</p>
-              <p class="detail-block-text">${phaseObj.foundation}</p>
-            </div>
-          ` : ""}
-        `;
-
-      detailPaneEl.innerHTML = `
+      host.innerHTML = `
         <div class="detail-sheet-bar">
-          <span class="detail-sheet-title">Detalle de laboratorio</span>
-          <button type="button" class="icon-btn" id="close-sheet" aria-label="Cerrar detalle">
-            ${ICONS.close}
+          <button type="button" class="btn-secondary" data-close-detail>
+            ${ICONS.chevronLeft} ${fromPlan ? "Volver a " + MONTH_BY_ID.get(state.planMonth).name : "Volver a máquinas"}
           </button>
         </div>
 
         <div class="detail-top-meta">
           <div class="detail-badges">
-            <span>Paso ${String(globalStep).padStart(2, "0")} / ${MACHINES.length}</span>
+            <span class="os-meta">${meta.icon}<span>${escapeHtml(m.os || meta.full)}</span></span>
             <span class="detail-sep">·</span>
-            <span class="os-meta">${meta.icon}<span>${meta.full}</span></span>
-            <span class="detail-sep">·</span>
-            <span class="os-meta">${diffIcon(m.difficulty)}<span>${m.difficulty}</span></span>
+            <span class="os-meta"><i aria-hidden="true" class="level-dot diff-${m.difficulty.toLowerCase()}"></i><span>${m.difficulty}</span></span>
           </div>
 
-          <div class="detail-nav-arrows">
-            <button type="button" class="icon-btn" data-select-id="${prevItem ? prevItem.id : ""}" ${prevItem ? "" : "disabled"} aria-label="Máquina anterior" title="Anterior">
-              ${ICONS.chevronLeft}
-            </button>
-            <button type="button" class="icon-btn" data-select-id="${nextItem ? nextItem.id : ""}" ${nextItem ? "" : "disabled"} aria-label="Siguiente máquina" title="Siguiente">
-              ${ICONS.chevronRight}
-            </button>
-          </div>
         </div>
 
         <div class="detail-header">
           <h2 class="detail-title">${escapeHtml(m.name)}</h2>
-          <p class="detail-desc">${escapeHtml(m.desc)}</p>
+          ${m.desc ? `<p class="detail-desc">${escapeHtml(m.desc)}</p>` : ""}
           <div class="detail-actions">
-            <button type="button" class="btn-primary ${isDone ? "is-completed" : ""}" id="detail-toggle-done" data-id="${m.id}">
-              ${ICONS.checkBtn}
-              <span>${isDone ? "Completada" : "Marcar completada"}</span>
+            <button type="button" class="btn-secondary" data-toggle-done data-id="${m.id}" aria-pressed="${isDone}">
+              ${isDone ? "Desmarcar completada" : "Marcar completada"}
             </button>
-            <a class="btn-secondary" href="${HTB_BASE}${encodeURIComponent(m.name)}" target="_blank" rel="noopener noreferrer">
-              <span>Abrir en HTB</span>
-              ${ICONS.external}
-            </a>
           </div>
         </div>
 
-        <div class="skills" aria-label="Skills clave">
-          ${m.skills.map((s) => {
-            const isActive = activeSearchLower && s.toLowerCase() === activeSearchLower;
-            return `<button type="button" class="skill-btn ${isActive ? "is-active" : ""}" data-skill="${escapeHtml(s)}" title="Filtrar por ${escapeHtml(s)}">${escapeHtml(s)}</button>`;
-          }).join("")}
-        </div>
+        <p class="detail-topics">${escapeHtml(m.skills.join(" · "))}</p>
 
-        <div class="detail-tabs" role="tablist" aria-label="Secciones de estudio">
-          <button type="button" class="detail-tab" role="tab" data-detail-tab="study" aria-selected="${isStudyTab}">
-            Qué estudiar
-          </button>
-          <button type="button" class="detail-tab" role="tab" data-detail-tab="practice" aria-selected="${!isStudyTab}">
-            Informe y práctica
-          </button>
-        </div>
-
-        <div class="detail-tabpanel" role="tabpanel">
-          ${tabPanelHtml}
+        <div class="study-notes">
+          ${concepts.length ? `<section>
+            <h3>Qué estudiar</h3>
+            <ul class="study-list">
+              ${concepts.map((c) => `<li>${formatInlineCode(c)}</li>`).join("")}
+            </ul>
+          </section>` : ""}
+          ${m.report ? `<section><h3>Qué documentar</h3><p>${escapeHtml(m.report)}</p></section>` : ""}
         </div>
       `;
     }
 
     function renderRoadmap() {
-      const filtered = MACHINES.filter(matches);
-      const nextMachine = getNextMachine();
-
-      if (filtered.length && !filtered.some((m) => m.id === state.selectedId)) {
-        state.selectedId = filtered[0].id;
+      viewRoadmapEl.classList.toggle("is-inspecting", state.inspecting);
+      if (state.inspecting) {
+        renderDetail(machinesById.get(state.selectedId), detailPaneEl);
+        return;
       }
+      detailPaneEl.replaceChildren();
+      const filtered = MACHINES.filter(matches);
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      state.page = Math.min(state.page, totalPages - 1);
+      const pageItems = filtered.slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE);
+      paginationEl.hidden = filtered.length <= PAGE_SIZE;
+      pageLabelEl.textContent = `Página ${state.page + 1} de ${totalPages}`;
+      pagePrevEl.disabled = state.page === 0;
+      pageNextEl.disabled = state.page >= totalPages - 1;
 
       renderRoadmapFilters(filtered.length);
+      renderNextPractice();
 
       if (!filtered.length) {
         roadmapEl.innerHTML = `
@@ -701,160 +673,91 @@
             <button type="button" class="btn-secondary" id="empty-clear">Restablecer filtros</button>
           </div>
         `;
-        renderDetail([]);
         return;
       }
 
-      let html = "";
-
-      for (const phase of PHASES) {
-        const items = filtered.filter((m) => m.difficulty === phase.key);
-        if (!items.length) continue;
-
-        const doneCount = items.filter((m) => state.done.has(m.id)).length;
-        const slug = phase.key.toLowerCase();
-
-        html += `
-          <section class="phase-section" id="phase-${slug}">
-            <div class="phase-header">
-              <h2 class="phase-title">
-                ${diffIcon(phase.key)}
-                <span>${phase.title}</span>
-              </h2>
-              <span class="phase-counter">${doneCount} / ${items.length}</span>
-            </div>
-            <ul class="machine-list">
-              ${items.map((m) => {
-                const globalStep = MACHINES.indexOf(m) + 1;
-                const checked = state.done.has(m.id);
-                const isSelected = m.id === state.selectedId;
-                const isNext = nextMachine && nextMachine.id === m.id;
-                const numStr = String(globalStep).padStart(2, "0");
-                const meta = catMeta(m.cat);
-
-                return `
-                  <li
-                    class="machine-row ${checked ? "is-done" : ""} ${isSelected ? "is-selected" : ""}"
-                    id="row-${m.id}"
-                    data-row-id="${m.id}"
-                    tabindex="0"
-                    aria-current="${isSelected ? "true" : "false"}"
-                  >
-                    <label class="step-node" for="chk-${m.id}" data-stop-select="true">
-                      <input
-                        type="checkbox"
-                        class="sr-only machine-check"
-                        id="chk-${m.id}"
-                        data-id="${m.id}"
-                        ${checked ? "checked" : ""}
-                      />
-                      <span class="step-circle" aria-hidden="true">${ICONS.check}</span>
-                      <span class="sr-only">Marcar ${escapeHtml(m.name)} como completada</span>
-                    </label>
-                    <span class="machine-index">${numStr}</span>
-                    <div class="row-title-line">
-                      <span class="row-name">${escapeHtml(m.name)}</span>
-                      ${isNext ? `<span class="next-tag">Siguiente</span>` : ""}
-                    </div>
-                    <div class="row-right">
-                      <span class="os-meta" title="${meta.full}">${meta.icon}<span class="os-label-text">${meta.label}</span></span>
-                      <span class="row-chevron" aria-hidden="true">${ICONS.chevronRight}</span>
-                    </div>
-                  </li>
-                `;
-              }).join("")}
-            </ul>
-          </section>
-        `;
-      }
-
-      roadmapEl.innerHTML = html;
-      renderDetail(filtered);
+      roadmapEl.innerHTML = `
+        <ul class="machine-list" aria-label="Resultados">
+          ${pageItems.map((machine) => {
+            const { id, name, cat, difficulty } = machine;
+            const checked = state.done.has(id);
+            const environment = machine.os || catMeta(cat).label;
+            return `
+              <li class="machine-row ${checked ? "is-done" : ""}" id="row-${id}" data-row-id="${id}">
+                <label class="step-node" data-stop-select>
+                  <input type="checkbox" id="chk-${id}" class="sr-only machine-check" data-id="${id}" ${checked ? "checked" : ""}>
+                  <span class="step-circle" aria-hidden="true">${ICONS.check}</span>
+                  <span class="sr-only">Marcar ${escapeHtml(name)} como completada</span>
+                </label>
+                <button class="machine-open" type="button" data-machine="${id}">
+                  <span class="row-name">${escapeHtml(name)}</span>
+                  <span class="machine-environment">${escapeHtml(environment)}${cat === "ad" && environment !== "AD" ? " · AD" : ""}</span>
+                  <span class="machine-level diff-${difficulty.toLowerCase()}">${difficulty}</span>
+                  <span class="row-chevron" aria-hidden="true">${ICONS.chevronRight}</span>
+                </button>
+              </li>
+            `;
+          }).join("")}
+        </ul>
+      `;
     }
 
     function renderPlan() {
-      const totalMods = getTotalModules();
-      const doneMods = state.modulesDone.size;
-
-      const blocks = PLAN_MONTHS.map((month) => {
-        const monthBoxes = MACHINES.filter((m) => m.month === month.id);
-        const doneBoxes = monthBoxes.filter((m) => state.done.has(m.id)).length;
-        const doneMonthMods = month.modules.filter((_, idx) => state.modulesDone.has(`${month.id}:${idx}`)).length;
-        const isOpen = state.openMonths.has(month.id);
-
-        const statsParts = [];
-        if (month.modules.length) statsParts.push(`${doneMonthMods}/${month.modules.length} módulos`);
-        if (monthBoxes.length) statsParts.push(`${doneBoxes}/${monthBoxes.length} máquinas`);
-        if (!statsParts.length) statsParts.push("Meta final");
-
-        return `
-          <details class="month-item" id="plan-${month.id}" data-month-id="${month.id}" ${isOpen ? "open" : ""}>
-            <summary class="month-summary">
-              <div class="month-summary-left">
-                <svg class="ui-icon-sm month-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                <span class="month-name">${escapeHtml(month.name)}</span>
-                <span class="month-kind">${escapeHtml(month.kind)}</span>
-                <span class="month-topic">${escapeHtml(month.title)}</span>
-              </div>
-              <span class="month-progress">${statsParts.join(" · ")}</span>
-            </summary>
-
-            <div class="month-body">
-              <p class="month-goal">${escapeHtml(month.goal)}</p>
-
-              ${month.modules.length ? `
-                <ul class="module-list">
-                  ${month.modules.map((mod, idx) => {
-                    const modKey = `${month.id}:${idx}`;
-                    const checked = state.modulesDone.has(modKey);
-                    return `
-                      <li>
-                        <label class="module-row ${checked ? "is-done" : ""}">
-                          <input type="checkbox" class="sr-only module-input" data-mod="${modKey}" ${checked ? "checked" : ""} />
-                          <span class="module-check" aria-hidden="true">${ICONS.check}</span>
-                          <span>${escapeHtml(mod)}</span>
-                        </label>
-                      </li>
-                    `;
-                  }).join("")}
-                </ul>
-              ` : ""}
-
-              ${monthBoxes.length ? `
-                <div class="month-machines">
-                  ${monthBoxes.map((m) => {
-                    const done = state.done.has(m.id);
-                    const meta = catMeta(m.cat);
-                    return `
-                      <button type="button" class="month-machine-chip ${done ? "is-done" : ""}" data-open-machine="${m.id}">
-                        ${diffIcon(m.difficulty)}
-                        <span>${escapeHtml(m.name)}</span>
-                        <span class="chip-cat">${meta.label}</span>
-                      </button>
-                    `;
-                  }).join("")}
-                  <button type="button" class="month-filter-link" data-filter-month="${month.id}">
-                    <span>Filtrar mes</span>
-                    <svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                  </button>
-                </div>
-              ` : ""}
-            </div>
-          </details>
-        `;
-      }).join("");
+      if (state.planDetail) {
+        viewPlanEl.innerHTML = '<article class="plan-detail"></article>';
+        renderDetail(machinesById.get(state.planDetail), viewPlanEl.firstElementChild, true);
+        return;
+      }
+      const month = MONTH_BY_ID.get(state.planMonth);
+      const monthBoxes = scheduledMachines.filter((m) => m.month === month.id);
+      const nextBox = monthBoxes.find((m) => !state.done.has(m.id));
+      const doneBoxes = monthBoxes.filter((m) => state.done.has(m.id)).length;
+      const doneModules = month.modules.filter((_, i) => state.modulesDone.has(`${month.id}:${i}`)).length;
+      const doneScheduled = scheduledMachines.filter((m) => state.done.has(m.id)).length;
+      const practice = nextPractice();
+      const showReinforcement = practice?.alternative && practice.last.month === month.id && practice.next.id !== nextBox?.id;
 
       viewPlanEl.innerHTML = `
         <div class="plan-workspace">
-          <div>
+          <section class="month-agenda">
             <div class="plan-intro">
-              <h2>Calendario CPTS + OSCP+ (2026 – 2028)</h2>
-              <p>${doneMods}/${totalMods} módulos · ${state.done.size}/${MACHINES.length} máquinas</p>
+              <h2>Calendario de estudio</h2>
+              <p>${doneScheduled}/${scheduledMachines.length} máquinas programadas · ${state.modulesDone.size}/${validModuleKeys.size} módulos</p>
             </div>
-            ${blocks}
-          </div>
+            <label class="month-picker">Mes
+              <select id="plan-month">${PLAN_MONTHS.map((m) =>
+                `<option value="${m.id}" ${m.id === month.id ? "selected" : ""}>${escapeHtml(m.name)}</option>`).join("")}</select>
+            </label>
+            <h3 class="agenda-title">${escapeHtml(month.title)}</h3>
+            <p class="month-goal">${escapeHtml(month.goal)}</p>
+            ${showReinforcement ? `<button class="btn-secondary reinforcement" data-open-machine="${practice.next.id}">Reforzar ${escapeHtml(practice.last.name)} con ${escapeHtml(practice.next.name)}</button>` : ""}
+            ${monthBoxes.length ? `
+              <h4>Máquinas <small>${doneBoxes}/${monthBoxes.length}</small></h4>
+              <ul class="agenda-machines">${monthBoxes.map((m) => {
+                const status = state.done.has(m.id) ? "Completada" : nextBox === m ? "Siguiente del mes" : "";
+                return `<li><button type="button" data-open-machine="${m.id}" class="agenda-machine ${nextBox === m ? "next" : ""}">
+                  <strong>${escapeHtml(m.name)}</strong>
+                  <span>${escapeHtml(m.os || catMeta(m.cat).label)} · <span class="diff-${m.difficulty.toLowerCase()}">${m.difficulty}</span></span>
+                  <small>${status}</small>
+                </button></li>`;
+              }).join("")}</ul>` : ""}
+            ${month.modules.length ? `
+              <h4>Módulos <small>${doneModules}/${month.modules.length}</small></h4>
+              <ul class="module-list">
+                ${month.modules.map((mod, i) => {
+                  const key = `${month.id}:${i}`;
+                  const checked = state.modulesDone.has(key);
+                  return `<li><label class="module-row ${checked ? "is-done" : ""}">
+                    <input type="checkbox" class="sr-only module-input" data-mod="${key}" ${checked ? "checked" : ""}>
+                    <span class="module-check" aria-hidden="true">${ICONS.check}</span>
+                    <span>${escapeHtml(mod)}</span>
+                  </label></li>`;
+                }).join("")}
+              </ul>` : ""}
 
-          <aside class="plan-aside" aria-label="Rutina de estudio y enlaces oficiales">
+
+          </section>
+          <aside class="plan-aside" aria-label="Rutina de estudio">
             <div>
               <h3>Rutina de 120 minutos</h3>
               <ol class="routine-steps">
@@ -870,17 +773,6 @@
               <p class="aside-copy">Tras dos sesiones sin evidencia nueva, consulta una pista mínima, identifica qué faltó enumerar y repite la técnica en una máquina similar a ciegas.</p>
             </div>
 
-            <div class="aside-divider">
-              <h3>Referencias oficiales</h3>
-              <a class="btn-secondary" href="${ACADEMY_URL}" target="_blank" rel="noopener noreferrer">
-                <span>Path Penetration Tester</span>
-                ${ICONS.external}
-              </a>
-              <a class="btn-secondary" href="${EXAM_URL}" target="_blank" rel="noopener noreferrer">
-                <span>Condiciones del CPTS</span>
-                ${ICONS.external}
-              </a>
-            </div>
           </aside>
         </div>
       `;
@@ -890,6 +782,7 @@
       renderHeaderProgress();
       tabButtons.forEach((btn) => {
         btn.setAttribute("aria-selected", String(btn.dataset.view === state.view));
+        btn.tabIndex = btn.dataset.view === state.view ? 0 : -1;
       });
       viewRoadmapEl.hidden = state.view !== "roadmap";
       viewPlanEl.hidden = state.view !== "plan";
@@ -897,37 +790,36 @@
       if (state.view === "roadmap") {
         renderRoadmap();
       } else {
-        setSheetOpen(false);
         renderPlan();
       }
     }
 
-    function selectMachine(id, options = {}) {
-      if (!id) return;
+    function openMachine(id, opener) {
       state.selectedId = id;
-      if (options.switchToRoadmap && state.view !== "roadmap") {
-        state.view = "roadmap";
-      }
+      state.opener = opener;
+      state.inspecting = true;
       render();
-      if (options.scrollIntoView) {
-        const row = document.getElementById(`row-${id}`);
-        if (row) row.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
-      if (options.openSheet && isMobileSheetMode()) {
-        setSheetOpen(true);
-      }
+      window.scrollTo(0, 0);
+      detailPaneEl.querySelector("[data-close-detail]").focus({ preventScroll: true });
+    }
+
+    function closeMachine() {
+      state.inspecting = false;
+      renderRoadmap();
+      const id = state.selectedId;
+      const trigger = state.opener === "map"
+        ? nextPracticeEl.querySelector(`[data-next-machine="${id}"], [data-map-machine="${id}"]`)
+        : roadmapEl.querySelector(`[data-machine="${id}"]`);
+      (trigger || nextPracticeEl).focus();
     }
 
     function resetAllFilters() {
-      state.cat = "all";
-      state.difficulty = "all";
-      state.month = "all";
+      state.page = 0;
       state.search = "";
       state.pendingOnly = false;
       searchEl.value = "";
-      difficultyFilterEl.value = "all";
+
       pendingBtn.setAttribute("aria-pressed", "false");
-      catButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === "all")));
       render();
     }
 
@@ -935,9 +827,20 @@
     tabButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         state.view = btn.dataset.view;
+        state.inspecting = false;
+        state.planDetail = null;
         setMenuOpen(false);
         render();
       });
+    });
+
+    document.querySelector(".view-tabs").addEventListener("keydown", (e) => {
+      if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) return;
+      e.preventDefault();
+      const other = [...tabButtons].find((tab) => tab !== e.target);
+      const tab = e.key === "Home" ? tabButtons[0] : e.key === "End" ? tabButtons[1] : other;
+      tab.focus();
+      tab.click();
     });
 
     // Options menu popover
@@ -952,14 +855,15 @@
       }
     });
 
+    nextPracticeEl.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-next-machine], [data-map-machine]");
+      if (button) openMachine(button.dataset.nextMachine || button.dataset.mapMachine, "map");
+    });
+
     // Roadmap list interactions
     roadmapEl.addEventListener("change", (e) => {
       if (!e.target.matches(".machine-check")) return;
-      const id = e.target.dataset.id;
-      if (e.target.checked) state.done.add(id);
-      else state.done.delete(id);
-      saveProgress();
-      render();
+      setMachineDone(e.target.dataset.id, e.target.checked);
     });
 
     roadmapEl.addEventListener("click", (e) => {
@@ -969,75 +873,40 @@
       }
       if (e.target.closest("[data-stop-select]")) return;
       const row = e.target.closest(".machine-row");
-      if (row) selectMachine(row.dataset.rowId, { openSheet: true });
-    });
-
-    roadmapEl.addEventListener("keydown", (e) => {
-      const row = e.target.closest(".machine-row");
-      if (!row) return;
-      if (e.key === "Enter" || e.key === " ") {
-        if (e.target.matches("input")) return;
-        e.preventDefault();
-        selectMachine(row.dataset.rowId, { openSheet: true });
-      }
+      if (row) openMachine(row.dataset.rowId, "list");
     });
 
     // Detail inspector interactions
     detailPaneEl.addEventListener("click", (e) => {
-      if (e.target.closest("#close-sheet")) {
-        setSheetOpen(false);
+      if (e.target.closest("[data-close-detail]")) {
+        closeMachine();
         return;
       }
 
-      const detailTabBtn = e.target.closest("[data-detail-tab]");
-      if (detailTabBtn) {
-        const nextTab = detailTabBtn.dataset.detailTab;
-        if (state.detailTab !== nextTab) {
-          state.detailTab = nextTab;
-          renderDetail(MACHINES.filter(matches));
-        }
-        return;
-      }
-
-      const toggleDoneBtn = e.target.closest("#detail-toggle-done");
+      const toggleDoneBtn = e.target.closest("[data-toggle-done]");
       if (toggleDoneBtn) {
         const id = toggleDoneBtn.dataset.id;
-        if (state.done.has(id)) state.done.delete(id);
-        else state.done.add(id);
-        saveProgress();
-        render();
+        setMachineDone(id, !state.done.has(id));
         return;
       }
 
-      const navBtn = e.target.closest("[data-select-id]");
-      if (navBtn && navBtn.dataset.selectId) {
-        selectMachine(navBtn.dataset.selectId, { scrollIntoView: true });
-        detailPaneEl.scrollTop = 0;
-        return;
-      }
-
-      const skillBtn = e.target.closest(".skill-btn");
-      if (skillBtn) {
-        const skill = skillBtn.dataset.skill;
-        state.search = state.search.toLowerCase() === skill.toLowerCase() ? "" : skill;
-        searchEl.value = state.search;
-        render();
-        if (isMobileSheetMode()) setSheetOpen(false);
-      }
     });
 
-    sheetBackdropEl.addEventListener("click", () => setSheetOpen(false));
-
     // Plan view interactions
-    viewPlanEl.addEventListener("toggle", (e) => {
-      const details = e.target;
-      if (!details.matches || !details.matches("details.month-item")) return;
-      const monthId = details.dataset.monthId;
-      if (details.open) state.openMonths.add(monthId);
-      else state.openMonths.delete(monthId);
-    }, true);
+    function returnToMonth(id) {
+      state.planDetail = null;
+      render();
+      const button = viewPlanEl.querySelector(`[data-open-machine="${id}"]`);
+      (button || viewPlanEl.querySelector("#plan-month")).focus();
+    }
 
     viewPlanEl.addEventListener("change", (e) => {
+      if (e.target.id === "plan-month") {
+        state.planMonth = e.target.value;
+        renderPlan();
+        viewPlanEl.querySelector("#plan-month").focus();
+        return;
+      }
       if (!e.target.matches(".module-input")) return;
       const key = e.target.dataset.mod;
       if (e.target.checked) state.modulesDone.add(key);
@@ -1049,56 +918,48 @@
     });
 
     viewPlanEl.addEventListener("click", (e) => {
-      const monthFilterBtn = e.target.closest("[data-filter-month]");
-      if (monthFilterBtn) {
-        const monthId = monthFilterBtn.dataset.filterMonth;
-        resetAllFilters();
-        state.month = monthId;
-        state.view = "roadmap";
-        render();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+      if (e.target.closest("[data-close-detail]")) {
+        returnToMonth(state.planDetail);
         return;
       }
-
+      if (e.target.closest("[data-toggle-done]")) {
+        const id = state.planDetail;
+        setMachineDone(id, !state.done.has(id));
+        return;
+      }
       const chip = e.target.closest("[data-open-machine]");
       if (!chip) return;
-      const id = chip.dataset.openMachine;
-      resetAllFilters();
-      selectMachine(id, { switchToRoadmap: true, scrollIntoView: true, openSheet: true });
+      state.planDetail = chip.dataset.openMachine;
+      renderPlan();
+      viewPlanEl.querySelector("[data-close-detail]").focus();
     });
 
     // Filters
-    difficultyFilterEl.addEventListener("change", (e) => {
-      state.difficulty = e.target.value;
+    function goToPage(page) {
+      const filtered = MACHINES.filter(matches);
+      state.page = Math.max(0, Math.min(page, Math.ceil(filtered.length / PAGE_SIZE) - 1));
+      const first = filtered[state.page * PAGE_SIZE];
+      if (first) state.selectedId = first.id;
       render();
-    });
-
-    monthChipEl.addEventListener("click", () => {
-      state.month = "all";
-      render();
-    });
-
+    }
+    pagePrevEl.addEventListener("click", () => goToPage(state.page - 1));
+    pageNextEl.addEventListener("click", () => goToPage(state.page + 1));
     searchEl.addEventListener("input", (e) => {
+      state.page = 0;
       state.search = e.target.value.trim();
       render();
     });
 
     clearSearchBtn.addEventListener("click", () => {
+      state.page = 0;
       state.search = "";
       searchEl.value = "";
       searchEl.focus();
       render();
     });
 
-    catButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.cat = btn.dataset.cat;
-        catButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        render();
-      });
-    });
-
     pendingBtn.addEventListener("click", () => {
+      state.page = 0;
       state.pendingOnly = !state.pendingOnly;
       pendingBtn.setAttribute("aria-pressed", String(state.pendingOnly));
       render();
@@ -1135,18 +996,20 @@
       if (!file) return;
       try {
         const data = JSON.parse(await file.text());
-        const validIds = new Set(MACHINES.map((m) => m.id));
-        if (Array.isArray(data.done)) {
-          state.done = new Set(data.done.filter((id) => validIds.has(id)));
+        if (!data || (!Array.isArray(data.done) && !Array.isArray(data.modulesDone)) ||
+            ("done" in data && !Array.isArray(data.done)) ||
+            ("modulesDone" in data && !Array.isArray(data.modulesDone))) {
+          throw new Error("Formato de respaldo incorrecto");
         }
-        if (Array.isArray(data.modulesDone)) {
-          state.modulesDone = new Set(data.modulesDone.filter((k) => typeof k === "string"));
-        }
+        if (data.done) state.done = new Set(data.done.filter((id) => machinesById.has(id)));
+        if (data.modulesDone) state.modulesDone = new Set(data.modulesDone.filter((key) => validModuleKeys.has(key)));
+        state.planMonth = getDefaultOpenMonthId(state.done, state.modulesDone);
+        state.planDetail = null;
         saveProgress();
         render();
         showToast("Progreso restaurado correctamente.");
       } catch {
-        showToast("El archivo JSON no es válido.");
+        showToast("Selecciona un respaldo de progreso válido.");
       } finally {
         importFileEl.value = "";
       }
@@ -1157,7 +1020,6 @@
       if (state.done.size === 0 && state.modulesDone.size === 0) return;
       if (!state.confirmReset) {
         state.confirmReset = true;
-        resetBtn.classList.add("is-confirming");
         resetLabel.textContent = "Confirmar reinicio";
         resetTimer = setTimeout(clearResetConfirm, 4000);
         return;
@@ -1183,10 +1045,10 @@
       const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
 
       if (e.key === "/" && !isTyping && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        if (state.view !== "roadmap") {
-          state.view = "roadmap";
-          render();
-        }
+        state.view = "roadmap";
+        state.planDetail = null;
+        state.inspecting = false;
+        render();
         e.preventDefault();
         searchEl.focus();
         return;
@@ -1198,8 +1060,12 @@
           menuToggleBtn.focus();
           return;
         }
-        if (state.sheetOpen) {
-          setSheetOpen(false);
+        if (state.view === "plan" && state.planDetail) {
+          returnToMonth(state.planDetail);
+          return;
+        }
+        if (state.view === "roadmap" && state.inspecting) {
+          closeMachine();
           return;
         }
         if (document.activeElement === searchEl) {
@@ -1214,25 +1080,50 @@
         return;
       }
 
-      if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !isTyping && state.view === "roadmap") {
+      if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !isTyping && e.target.closest?.(".machine-open")) {
         const filtered = MACHINES.filter(matches);
         if (!filtered.length) return;
         e.preventDefault();
-        const idx = filtered.findIndex((m) => m.id === state.selectedId);
+        const idx = filtered.findIndex((m) => m.id === e.target.closest(".machine-open").dataset.machine);
         const nextIdx = e.key === "ArrowDown"
           ? Math.min(filtered.length - 1, idx + 1)
           : Math.max(0, idx - 1);
         if (filtered[nextIdx]) {
-          selectMachine(filtered[nextIdx].id, { scrollIntoView: true });
+          state.selectedId = filtered[nextIdx].id;
+          state.page = Math.floor(nextIdx / PAGE_SIZE);
+          renderRoadmap();
+          roadmapEl.querySelector(`[data-machine="${state.selectedId}"]`)?.focus();
         }
       }
     });
 
-    window.addEventListener("resize", () => {
-      if (!isMobileSheetMode() && state.sheetOpen) {
-        setSheetOpen(false);
-      }
+    // Navigation belongs to the current tab. Progress stays in the original local backup format.
+    const navigationKey = `${STORAGE_KEY}:navigation:${location.pathname}`;
+    window.addEventListener("pagehide", () => {
+      const { view, planMonth, planDetail, search, pendingOnly, page, inspecting, selectedId, opener } = state;
+      try {
+        sessionStorage.setItem(navigationKey, JSON.stringify({
+          view, planMonth, planDetail, search, pendingOnly, page, inspecting, selectedId, opener
+        }));
+      } catch { /* Storage can be unavailable in private browsing. */ }
     });
+
+    try {
+      const nav = JSON.parse(sessionStorage.getItem(navigationKey)) || {};
+      if (nav.view === "plan") state.view = "plan";
+      if (MONTH_BY_ID.has(nav.planMonth)) state.planMonth = nav.planMonth;
+      if (machinesById.has(nav.planDetail)) state.planDetail = nav.planDetail;
+      if (typeof nav.search === "string") state.search = nav.search;
+      if (Number.isSafeInteger(nav.page) && nav.page >= 0) state.page = nav.page;
+      state.pendingOnly = nav.pendingOnly === true;
+      if (machinesById.has(nav.selectedId)) {
+        state.selectedId = nav.selectedId;
+        state.inspecting = nav.inspecting === true;
+        state.opener = nav.opener === "map" ? "map" : "list";
+      }
+    } catch { /* Start at the next pending machine if navigation data is unreadable. */ }
+    searchEl.value = state.search;
+    pendingBtn.setAttribute("aria-pressed", String(state.pendingOnly));
 
     render();
   </script>
