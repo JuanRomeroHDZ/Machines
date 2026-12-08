@@ -1,0 +1,23 @@
+[Status: 302, Size: 0, Words: 1, Lines: 1, Duration: 84ms]
+| URL | http://megahosting.htb:8080/docs
+| --> | /docs/
+    * FUZZ: docs
+
+[Status: 200, Size: 1895, Words: 201, Lines: 30, Duration: 93ms]
+| URL | http://megahosting.htb:8080/
+    * FUZZ: 
+
+[Status: 302, Size: 0, Words: 1, Lines: 1, Duration: 82ms]
+| URL | http://megahosting.htb:8080/examples
+| --> | /examples/
+    * FUZZ: examples
+
+[Status: 302, Size: 0, Words: 1, Lines: 1, Duration: 82ms]
+| URL | http://megahosting.htb:8080/manager
+| --> | /manager/
+    * FUZZ: manager
+
+[Status: 200, Size: 1895, Words: 201, Lines: 30, Duration: 83ms]
+| URL | http://megahosting.htb:8080/
+    * FUZZ: 
+

@@ -1,0 +1,32 @@
+[Status: 302, Size: 0, Words: 1, Lines: 1, Duration: 84ms]
+| URL | http://megahosting.htb:8080/manager/
+| --> | /manager/html
+    * FUZZ: 
+
+[Status: 302, Size: 0, Words: 1, Lines: 1, Duration: 85ms]
+| URL | http://megahosting.htb:8080/manager/images
+| --> | /manager/images/
+    * FUZZ: images
+
+[Status: 302, Size: 0, Words: 1, Lines: 1, Duration: 376ms]
+| URL | http://megahosting.htb:8080/manager/index.jsp
+| --> | /manager/html
+    * FUZZ: index.jsp
+
+[Status: 401, Size: 2499, Words: 457, Lines: 64, Duration: 83ms]
+| URL | http://megahosting.htb:8080/manager/html
+    * FUZZ: html
+
+[Status: 401, Size: 2499, Words: 457, Lines: 64, Duration: 85ms]
+| URL | http://megahosting.htb:8080/manager/text
+    * FUZZ: text
+
+[Status: 401, Size: 2499, Words: 457, Lines: 64, Duration: 83ms]
+| URL | http://megahosting.htb:8080/manager/status
+    * FUZZ: status
+
+[Status: 302, Size: 0, Words: 1, Lines: 1, Duration: 83ms]
+| URL | http://megahosting.htb:8080/manager/
+| --> | /manager/html
+    * FUZZ: 
+

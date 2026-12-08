@@ -1,0 +1,50 @@
+[Status: 403, Size: 280, Words: 20, Lines: 10, Duration: 84ms]
+| URL | http://megahosting.htb:80/.html
+    * FUZZ: .html
+
+[Status: 200, Size: 0, Words: 1, Lines: 1, Duration: 90ms]
+| URL | http://megahosting.htb:80/news.php
+    * FUZZ: news.php
+
+[Status: 200, Size: 14175, Words: 2135, Lines: 374, Duration: 90ms]
+| URL | http://megahosting.htb:80/
+    * FUZZ: 
+
+[Status: 200, Size: 14175, Words: 2135, Lines: 374, Duration: 88ms]
+| URL | http://megahosting.htb:80/index.php
+    * FUZZ: index.php
+
+[Status: 301, Size: 318, Words: 20, Lines: 10, Duration: 82ms]
+| URL | http://megahosting.htb:80/files
+| --> | http://megahosting.htb/files/
+    * FUZZ: files
+
+[Status: 301, Size: 319, Words: 20, Lines: 10, Duration: 83ms]
+| URL | http://megahosting.htb:80/assets
+| --> | http://megahosting.htb/assets/
+    * FUZZ: assets
+
+[Status: 403, Size: 280, Words: 20, Lines: 10, Duration: 2876ms]
+| URL | http://megahosting.htb:80/.php
+    * FUZZ: .php
+
+[Status: 200, Size: 1574, Words: 227, Lines: 36, Duration: 85ms]
+| URL | http://megahosting.htb:80/Readme.txt
+    * FUZZ: Readme.txt
+
+[Status: 403, Size: 280, Words: 20, Lines: 10, Duration: 82ms]
+| URL | http://megahosting.htb:80/.html
+    * FUZZ: .html
+
+[Status: 403, Size: 280, Words: 20, Lines: 10, Duration: 83ms]
+| URL | http://megahosting.htb:80/.php
+    * FUZZ: .php
+
+[Status: 200, Size: 14175, Words: 2135, Lines: 374, Duration: 83ms]
+| URL | http://megahosting.htb:80/
+    * FUZZ: 
+
+[Status: 403, Size: 280, Words: 20, Lines: 10, Duration: 83ms]
+| URL | http://megahosting.htb:80/server-status
+    * FUZZ: server-status
+

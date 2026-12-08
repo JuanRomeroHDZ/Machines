@@ -1,0 +1,17 @@
+[Status: 403, Size: 280, Words: 20, Lines: 10, Duration: 87ms]
+| URL | http://megahosting.htb:80/files/
+    * FUZZ: 
+
+[Status: 403, Size: 280, Words: 20, Lines: 10, Duration: 88ms]
+| URL | http://megahosting.htb:80/files/.html
+    * FUZZ: .html
+
+[Status: 301, Size: 326, Words: 20, Lines: 10, Duration: 82ms]
+| URL | http://megahosting.htb:80/files/archive
+| --> | http://megahosting.htb/files/archive/
+    * FUZZ: archive
+
+[Status: 200, Size: 6507, Words: 1812, Lines: 151, Duration: 83ms]
+| URL | http://megahosting.htb:80/files/statement
+    * FUZZ: statement
+
