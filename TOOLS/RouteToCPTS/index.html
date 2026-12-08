@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f5f4ec" />
+  <meta name="theme-color" content="#0a0d0c" />
   <meta name="description" content="Árbol de habilidades progresivo en Hack The Box para preparación CPTS y OSCP+." />
   <title>Ruta CPTS + OSCP+ · Árbol de habilidades</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23173a32'/%3E%3Ccircle cx='16' cy='9' r='3' fill='%23e4f394'/%3E%3Ccircle cx='9' cy='23' r='3' fill='%23e4f394'/%3E%3Ccircle cx='23' cy='23' r='3' fill='%23e4f394'/%3E%3Cpath d='M16 12v4M16 16l-7 4M16 16l7 4' stroke='%23e4f394' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e1412'/%3E%3Ccircle cx='16' cy='9' r='3' fill='%23d6b25e'/%3E%3Ccircle cx='9' cy='23' r='3' fill='%232ea075'/%3E%3Ccircle cx='23' cy='23' r='3' fill='%232ea075'/%3E%3Cpath d='M16 12v4M16 16l-7 4M16 16l7 4' stroke='%23d6b25e' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -23,6 +26,11 @@
           </div>
         </div>
       </div>
+
+      <button type="button" class="active-timer-pill" id="active-timer-pill" hidden title="Abrir máquina con sesión activa">
+        <svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+        <span id="active-timer-label"></span>
+      </button>
 
       <div class="view-tabs" role="tablist" aria-label="Vista principal">
         <button type="button" class="view-tab" role="tab" id="tab-tree" aria-controls="view-tree" data-view="tree" aria-selected="true">
@@ -42,11 +50,15 @@
         <div class="menu-popover" id="options-menu" role="menu" hidden>
           <button type="button" class="menu-item" role="menuitem" id="export-btn">
             <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-            <span>Exportar progreso</span>
+            <span>Exportar respaldo (.json)</span>
+          </button>
+          <button type="button" class="menu-item" role="menuitem" id="export-md-btn">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Exportar resumen (.md)</span>
           </button>
           <button type="button" class="menu-item" role="menuitem" id="import-btn">
             <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
-            <span>Importar progreso</span>
+            <span>Importar respaldo</span>
           </button>
           <input type="file" id="import-file" accept="application/json" class="sr-only" />
           <div class="menu-sep" role="separator"></div>
@@ -61,80 +73,90 @@
     <main id="main-workspace" tabindex="-1">
       <div id="view-tree" role="tabpanel" aria-labelledby="tab-tree">
         <section id="skill-tree-host" class="tree-shell" tabindex="-1" aria-label="Árbol de habilidades" aria-live="polite"></section>
-        <section id="node-panel" class="node-panel" hidden aria-label="Habilidad seleccionada"></section>
-        <aside id="tree-detail-pane" class="detail-pane" hidden aria-label="Detalle de la máquina"></aside>
       </div>
 
       <div id="view-catalog" role="tabpanel" aria-labelledby="tab-catalog" hidden>
-        <div class="catalog-tools">
-          <h2>Catálogo</h2>
-          <div class="filter-bar" role="region" aria-label="Filtros del catálogo">
-            <div class="search-box" id="search-box">
-              <svg class="ui-icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input
-                type="search"
-                id="search"
-                class="search-input"
-                placeholder="Buscar máquina, tema o nota"
-                aria-label="Buscar máquina, skill o nota"
-                autocomplete="off"
-              />
-              <kbd class="kbd-hint" aria-hidden="true">/</kbd>
-              <button type="button" class="clear-search" id="clear-search" aria-label="Limpiar búsqueda">
-                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-              </button>
+        <section class="catalog-shell" aria-label="Catálogo completo de máquinas">
+          <div class="catalog-tools">
+            <div class="catalog-heading">
+              <h2>Catálogo</h2>
+              <p class="catalog-subtitle">Explora las 185 máquinas, filtra por entorno o busca en tus notas personales.</p>
             </div>
+            <div class="filter-bar" role="region" aria-label="Filtros del catálogo">
+              <div class="search-box" id="search-box">
+                <svg class="ui-icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input
+                  type="search"
+                  id="search"
+                  class="search-input"
+                  placeholder="Buscar máquina, tema o nota"
+                  aria-label="Buscar máquina, skill o nota"
+                  autocomplete="off"
+                />
+                <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+                <button type="button" class="clear-search" id="clear-search" aria-label="Limpiar búsqueda">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+              </div>
 
-            <select id="cat-filter" class="select-filter" aria-label="Filtrar por entorno">
-              <option value="all">Entorno: Todos</option>
-              <option value="linux">Linux</option>
-              <option value="windows">Windows</option>
-              <option value="ad">Active Directory</option>
-            </select>
+              <select id="cat-filter" class="select-filter" aria-label="Filtrar por entorno">
+                <option value="all">Entorno: Todos</option>
+                <option value="linux">Linux</option>
+                <option value="windows">Windows</option>
+                <option value="ad">Active Directory</option>
+              </select>
 
-            <select id="level-filter" class="select-filter" aria-label="Filtrar por dificultad">
-              <option value="all">Dificultad: Todas</option>
-              <option value="Easy">Easy</option>
-              <option value="Medium">Medium</option>
-              <option value="Hard">Hard</option>
-              <option value="Insane">Insane</option>
-            </select>
+              <select id="level-filter" class="select-filter" aria-label="Filtrar por dificultad">
+                <option value="all">Dificultad: Todas</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+                <option value="Insane">Insane</option>
+              </select>
 
-            <select id="origin-filter" class="select-filter" aria-label="Filtrar por origen">
-              <option value="all">Origen: Todos</option>
-              <option value="cpts">CPTS Core (60)</option>
-              <option value="oscp">Complementos OSCP+ (125)</option>
-              <option value="boss">Retos integradores (13)</option>
-            </select>
+              <select id="origin-filter" class="select-filter" aria-label="Filtrar por origen">
+                <option value="all">Origen: Todos</option>
+                <option value="cpts">CPTS Core (60)</option>
+                <option value="oscp">Complementos OSCP+ (125)</option>
+                <option value="boss">Retos integradores (13)</option>
+              </select>
 
-            <div class="route-options" role="group" aria-label="Filtros de estado">
-              <button type="button" class="seg-btn" id="pending-only" aria-pressed="false">Pendientes</button>
+              <div class="route-options" role="group" aria-label="Filtros de estado">
+                <button type="button" class="seg-btn" id="pending-only" aria-pressed="false">Pendientes</button>
+                <button type="button" class="seg-btn" id="hint-only" aria-pressed="false">Con pista</button>
+                <button type="button" class="seg-btn" id="noted-only" aria-pressed="false">Con notas</button>
+              </div>
             </div>
           </div>
-        </div>
 
-        <section class="list-pane" id="catalog-list-pane" aria-label="Máquinas del catálogo">
-          <div class="list-status">
-            <div class="list-status-left" aria-live="polite">
-              <span id="results-count"></span>
-              <button type="button" class="clear-filters-btn" id="clear-all-filters" hidden>Limpiar</button>
+          <div class="list-pane" id="catalog-list-pane">
+            <div class="list-status">
+              <div class="list-status-left" aria-live="polite">
+                <span id="results-count"></span>
+                <button type="button" class="clear-filters-btn" id="clear-all-filters" hidden>Limpiar</button>
+              </div>
+              <nav class="list-pagination" id="list-pagination" aria-label="Páginas de máquinas" hidden>
+                <button type="button" class="pager-button" id="page-prev" aria-label="Página anterior">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <span id="page-label" aria-live="polite"></span>
+                <button type="button" class="pager-button" id="page-next" aria-label="Página siguiente">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </nav>
             </div>
-            <nav class="list-pagination" id="list-pagination" aria-label="Páginas de máquinas" hidden>
-              <button type="button" class="pager-button" id="page-prev" aria-label="Página anterior">
-                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-              </button>
-              <span id="page-label" aria-live="polite"></span>
-              <button type="button" class="pager-button" id="page-next" aria-label="Página siguiente">
-                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-              </button>
-            </nav>
+            <div id="roadmap"></div>
           </div>
-          <div id="roadmap"></div>
         </section>
-
-        <aside id="catalog-detail-pane" class="detail-pane" hidden aria-label="Detalle de la máquina seleccionada"></aside>
       </div>
     </main>
+  </div>
+
+  <!-- Floating Skill & Machine Codex Window -->
+  <div class="modal-backdrop" id="inspector-backdrop" hidden>
+    <div class="inspector-modal" id="inspector-modal" role="dialog" aria-modal="true" aria-labelledby="inspector-title" tabindex="-1">
+      <div id="inspector-content" class="inspector-content"></div>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite">
@@ -302,6 +324,8 @@
 
     const ICONS = {
       check: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`,
+      close: `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
+      info: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>`,
       chevronRight: `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`,
       chevronLeft: `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>`,
       external: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
@@ -318,8 +342,21 @@
       adNode: `<svg class="node-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4"/><path d="M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>`,
       linux: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>`,
       windows: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="12" x2="12" y1="3" y2="21"/></svg>`,
-      ad: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4"/><path d="M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>`
+      ad: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4"/><path d="M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>`,
+      crownPip: `<svg class="ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2-9 5 4 2-6 2 6 5-4 2 9z"/><path d="M4 20h16"/></svg>`,
+      arrowDown: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>`,
+      fogEye: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>`,
+      copy: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="9" y="9" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+      clock: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>`,
+      pause: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`,
+      rotate: `<svg class="ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>`
     };
+
+    function formatListEs(arr) {
+      if (!arr.length) return "";
+      if (arr.length === 1) return arr[0];
+      return `${arr.slice(0, -1).join(", ")} y ${arr[arr.length - 1]}`;
+    }
 
     function catMeta(cat) {
       if (cat === "ad") return { label: "AD", full: "Active Directory", icon: ICONS.ad };
@@ -373,6 +410,7 @@
       const done = new Set();
       const hints = new Set();
       const notes = {};
+      const times = {};
 
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -385,7 +423,13 @@
               if (validIds.has(id) && typeof txt === "string" && txt.trim()) notes[id] = txt;
             });
           }
-          return { done, hints, notes };
+          if (parsed.times && typeof parsed.times === "object") {
+            Object.entries(parsed.times).forEach(([id, sec]) => {
+              const n = Math.floor(Number(sec));
+              if (validIds.has(id) && Number.isFinite(n) && n > 0) times[id] = n;
+            });
+          }
+          return { done, hints, notes, times };
         }
         const legacyRaw = localStorage.getItem(LEGACY_CPTS_KEY);
         if (legacyRaw) {
@@ -398,7 +442,7 @@
           }
         }
       } catch {}
-      return { done, hints, notes };
+      return { done, hints, notes, times };
     }
 
     // === SKILL TREE (34 NODOS CIRCULARES · 185/185 MÁQUINAS · FOG OF WAR) ===
@@ -542,6 +586,7 @@
       view: "tree",
       menuOpen: false,
       activeNodeId: null,
+      nodeSearch: "",
       detailMachineId: null,
       detailSource: "tree",
       search: "",
@@ -549,22 +594,23 @@
       level: "all",
       origin: "all",
       pendingOnly: false,
+      hintOnly: false,
+      notedOnly: false,
       page: 0,
       confirmReset: false,
       done: loaded.done,
       hints: loaded.hints,
-      notes: loaded.notes
+      notes: loaded.notes,
+      times: loaded.times
     };
 
     const viewTreeEl = document.getElementById("view-tree");
     const viewCatalogEl = document.getElementById("view-catalog");
     const tabButtons = document.querySelectorAll(".view-tab");
     const skillTreeHostEl = document.getElementById("skill-tree-host");
-    const nodePanelEl = document.getElementById("node-panel");
-    const treeDetailPaneEl = document.getElementById("tree-detail-pane");
-    const catalogListPaneEl = document.getElementById("catalog-list-pane");
-    const catalogToolsEl = document.querySelector(".catalog-tools");
-    const catalogDetailPaneEl = document.getElementById("catalog-detail-pane");
+    const inspectorBackdropEl = document.getElementById("inspector-backdrop");
+    const inspectorModalEl = document.getElementById("inspector-modal");
+    const inspectorContentEl = document.getElementById("inspector-content");
     const roadmapEl = document.getElementById("roadmap");
 
     const searchEl = document.getElementById("search");
@@ -574,16 +620,21 @@
     const levelFilterEl = document.getElementById("level-filter");
     const originFilterEl = document.getElementById("origin-filter");
     const pendingBtn = document.getElementById("pending-only");
+    const hintOnlyBtn = document.getElementById("hint-only");
+    const notedOnlyBtn = document.getElementById("noted-only");
     const menuToggleBtn = document.getElementById("menu-toggle");
     const optionsMenuEl = document.getElementById("options-menu");
     const resetBtn = document.getElementById("reset-progress");
     const resetLabel = document.getElementById("reset-label");
     const exportBtn = document.getElementById("export-btn");
+    const exportMdBtn = document.getElementById("export-md-btn");
     const importBtn = document.getElementById("import-btn");
     const importFileEl = document.getElementById("import-file");
     const overallProgressEl = document.getElementById("overall-progress");
     const progressBarEl = document.getElementById("progress-bar");
     const progressFillEl = document.getElementById("progress-fill");
+    const activeTimerPillEl = document.getElementById("active-timer-pill");
+    const activeTimerLabelEl = document.getElementById("active-timer-label");
     const resultsCountEl = document.getElementById("results-count");
     const clearAllFiltersBtn = document.getElementById("clear-all-filters");
     const paginationEl = document.getElementById("list-pagination");
@@ -598,6 +649,207 @@
     let toastTimer = null;
     let toastActionHandler = null;
     let treeResizeObserver = null;
+    let lastModalTrigger = null;
+    let recentlyUnlockedIds = new Set();
+    let unlockAnimTimer = null;
+
+    // Silent per-machine session timer
+    const activeSession = { machineId: null, startedAt: 0, interval: null, ticks: 0 };
+
+    function formatDuration(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      const pad = (v) => String(v).padStart(2, "0");
+      return h > 0 ? `${h}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
+    }
+
+    function formatCompactDuration(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec || 0));
+      if (!s) return "";
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      if (h > 0) return m > 0 ? `${h}h ${m}m` : `${h}h`;
+      return m > 0 ? `${m}m` : `${s}s`;
+    }
+
+    function getMachineSeconds(id) {
+      let base = state.times[id] || 0;
+      if (activeSession.machineId === id && activeSession.startedAt) {
+        base += Math.floor((Date.now() - activeSession.startedAt) / 1000);
+      }
+      return base;
+    }
+
+    function flushActiveSession(stop = false) {
+      if (!activeSession.machineId) return;
+      const id = activeSession.machineId;
+      const elapsed = Math.floor((Date.now() - activeSession.startedAt) / 1000);
+      if (elapsed > 0) {
+        state.times[id] = (state.times[id] || 0) + elapsed;
+        activeSession.startedAt = Date.now();
+        saveProgress();
+      }
+      if (stop) {
+        clearInterval(activeSession.interval);
+        activeSession.machineId = null;
+        activeSession.startedAt = 0;
+        activeSession.interval = null;
+        activeSession.ticks = 0;
+      }
+      syncTimerUI();
+    }
+
+    function toggleSessionTimer(id) {
+      if (activeSession.machineId === id) {
+        flushActiveSession(true);
+        renderInspector(false);
+        return;
+      }
+      if (activeSession.machineId) {
+        flushActiveSession(true);
+      }
+      activeSession.machineId = id;
+      activeSession.startedAt = Date.now();
+      activeSession.ticks = 0;
+      activeSession.interval = setInterval(() => {
+        activeSession.ticks += 1;
+        if (activeSession.ticks % 15 === 0) flushActiveSession(false);
+        else syncTimerUI();
+      }, 1000);
+      syncTimerUI();
+      renderInspector(false);
+    }
+
+    function resetSessionTimer(id) {
+      if (activeSession.machineId === id) flushActiveSession(true);
+      delete state.times[id];
+      saveProgress();
+      syncTimerUI();
+      render(false);
+    }
+
+    function syncTimerUI() {
+      if (activeSession.machineId) {
+        const m = machinesById.get(activeSession.machineId);
+        const sec = getMachineSeconds(activeSession.machineId);
+        activeTimerPillEl.hidden = false;
+        activeTimerLabelEl.textContent = `${m ? m.name : ""} · ${formatDuration(sec)}`;
+      } else {
+        activeTimerPillEl.hidden = true;
+        activeTimerLabelEl.textContent = "";
+      }
+      const codexClock = inspectorContentEl.querySelector("[data-timer-readout]");
+      if (codexClock) {
+        const cid = codexClock.dataset.timerReadout;
+        codexClock.textContent = formatDuration(getMachineSeconds(cid));
+      }
+    }
+
+    window.addEventListener("beforeunload", () => flushActiveSession(false));
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard?.writeText) {
+        return navigator.clipboard.writeText(text).catch(() => {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        });
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      return Promise.resolve();
+    }
+
+    function buildMachineMarkdown(m) {
+      const env = m.os || catMeta(m.cat).full;
+      const track = bossMachineIds.has(m.id) ? "Reto integrador" : cptsIds.has(m.id) ? "CPTS Core" : "Complemento OSCP+";
+      const nodeLabel = machineToNode.get(m.id)?.label || "General";
+      const concepts = getStudyConcepts(m);
+      const report = getMachineReport(m);
+      const savedNote = (state.notes[m.id] || "").trim();
+      const timeSec = getMachineSeconds(m.id);
+      const mode = state.done.has(m.id) ? (state.hints.has(m.id) ? "Con pista" : "A ciegas") : "Pendiente";
+
+      return [
+        `# ${m.name} (${m.difficulty} · ${env})`,
+        "",
+        `- **HTB:** ${getMachineUrl(m)}`,
+        `- **Track:** ${track} · **Rama:** ${nodeLabel}`,
+        `- **Estado:** ${mode}${timeSec ? ` · **Tiempo:** ${formatDuration(timeSec)}` : ""}`,
+        m.skills.length ? `- **Temas clave:** ${m.skills.join(", ")}` : null,
+        "",
+        `## Qué estudiar`,
+        ...concepts.map((c) => `- ${c}`),
+        "",
+        `## Qué documentar (CPTS / OSCP+)`,
+        report,
+        "",
+        `## Enumeración y hallazgos`,
+        savedNote || `- Puertos / servicios:\n- Vector de acceso inicial:\n- Escalada de privilegios:\n- Lección clave:`
+      ].filter((line) => line !== null).join("\n");
+    }
+
+    function buildProgressSummaryMarkdown() {
+      const today = new Date().toISOString().slice(0, 10);
+      const cptsDone = scheduledMachines.filter((m) => state.done.has(m.id)).length;
+      const oscpDone = oscpOnlyMachines.filter((m) => state.done.has(m.id)).length;
+      const doneList = MACHINES.filter((m) => state.done.has(m.id));
+      const hintList = doneList.filter((m) => state.hints.has(m.id));
+      const notedList = MACHINES.filter((m) => (state.notes[m.id] || "").trim());
+      const totalSec = Object.keys(state.times).reduce((acc, id) => acc + getMachineSeconds(id), 0);
+
+      const lines = [
+        `# Bitácora de Progreso CPTS + OSCP+`,
+        "",
+        `- **Fecha:** ${today}`,
+        `- **Progreso total:** ${state.done.size}/${MACHINES.length} (CPTS Core: ${cptsDone}/${scheduledMachines.length} · OSCP+: ${oscpDone}/${oscpOnlyMachines.length})`,
+        `- **Resueltas a ciegas:** ${doneList.length - hintList.length} · **Con pista (para repasar):** ${hintList.length}`,
+        totalSec ? `- **Tiempo acumulado registrado:** ${formatDuration(totalSec)}` : null,
+        ""
+      ].filter((l) => l !== null);
+
+      if (doneList.length) {
+        lines.push("## Máquinas completadas", "", "| Máquina | Entorno | Dificultad | Modalidad | Tiempo |", "| --- | --- | --- | --- | --- |");
+        doneList.forEach((m) => {
+          const env = m.os || catMeta(m.cat).label;
+          const mode = state.hints.has(m.id) ? "Con pista" : "A ciegas";
+          const t = formatCompactDuration(getMachineSeconds(m.id)) || "—";
+          lines.push(`| ${m.name} | ${env} | ${m.difficulty} | ${mode} | ${t} |`);
+        });
+        lines.push("");
+      }
+
+      if (hintList.length) {
+        lines.push("## Cola de repaso a ciegas (resueltas con pista)", "");
+        hintList.forEach((m) => {
+          const reinf = findBlindReinforcement(m);
+          lines.push(`- **${m.name}** (${m.difficulty})${reinf ? ` → reforzar a ciegas en **${reinf.name}** (${reinf.difficulty})` : ""}`);
+        });
+        lines.push("");
+      }
+
+      if (notedList.length) {
+        lines.push("## Notas y hallazgos guardados", "");
+        notedList.forEach((m) => {
+          lines.push(`### ${m.name} (${m.difficulty})`, "", state.notes[m.id].trim(), "");
+        });
+      }
+
+      return lines.join("\n");
+    }
 
     function getMachineUrl(m) {
       return m.url || `${HTB_BASE}${encodeURIComponent(m.name)}`;
@@ -652,10 +904,16 @@
       Object.entries(state.notes).forEach(([id, txt]) => {
         if (typeof txt === "string" && txt.trim()) cleanNotes[id] = txt;
       });
+      const cleanTimes = {};
+      Object.entries(state.times).forEach(([id, sec]) => {
+        const n = Math.floor(Number(sec));
+        if (Number.isFinite(n) && n > 0) cleanTimes[id] = n;
+      });
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         done: [...state.done],
         hints: [...state.hints].filter((id) => state.done.has(id)),
-        notes: cleanNotes
+        notes: cleanNotes,
+        times: cleanTimes
       }));
     }
 
@@ -704,9 +962,11 @@
       progressFillEl.style.transform = `scaleX(${completed / total})`;
 
       const hasNotes = Object.values(state.notes).some((v) => v && v.trim());
-      const hasAnyProgress = state.done.size > 0 || state.hints.size > 0 || hasNotes;
+      const hasTimes = Object.values(state.times).some((v) => v > 0);
+      const hasAnyProgress = state.done.size > 0 || state.hints.size > 0 || hasNotes || hasTimes;
       resetBtn.disabled = !hasAnyProgress;
       if (!hasAnyProgress) clearResetConfirm();
+      syncTimerUI();
     }
 
     // === SKILL TREE RENDERING & DYNAMIC SVG CURVED BRANCHES ===
@@ -723,6 +983,7 @@
 
       const evalById = evaluateTree();
       const paths = [];
+      const joints = [];
 
       for (const node of SKILL_TREE) {
         const childEv = evalById.get(node.id);
@@ -731,7 +992,7 @@
         if (!childCircle) continue;
         const chR = childCircle.getBoundingClientRect();
         const x2 = chR.left + chR.width / 2 - cRect.left;
-        const y2 = chR.top - cRect.top - 4;
+        const y2 = chR.top - cRect.top - 5;
 
         for (const pid of node.parents) {
           const parentEv = evalById.get(pid);
@@ -742,14 +1003,107 @@
           const pBtnR = parentBtn.getBoundingClientRect();
           const pCircR = parentCircle.getBoundingClientRect();
           const x1 = pCircR.left + pCircR.width / 2 - cRect.left;
-          const y1 = pBtnR.bottom - cRect.top + 6;
+          const y1 = pBtnR.bottom - cRect.top + 7;
           const midY = y1 + (y2 - y1) * 0.5;
           const activeLink = parentEv.isCompleted && (childEv.isUnlocked || childEv.isCompleted);
-          const cls = activeLink ? "tree-edge is-active" : "tree-edge is-locked";
-          paths.push(`<path class="${cls}" d="M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${midY.toFixed(1)}, ${x2.toFixed(1)} ${midY.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}" />`);
+          const isNewEdge = activeLink && recentlyUnlockedIds.has(node.id);
+          const stateCls = activeLink ? "is-active" : "is-locked";
+          paths.push(`<path class="tree-edge ${stateCls}${isNewEdge ? " is-drawing" : ""}" d="M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${midY.toFixed(1)}, ${x2.toFixed(1)} ${midY.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}" />`);
+          joints.push(`<circle class="tree-joint ${stateCls}" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="2.6" />`);
+          joints.push(`<circle class="tree-joint ${stateCls}" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="2.6" />`);
         }
       }
-      svg.innerHTML = paths.join("");
+      svg.innerHTML = paths.join("") + joints.join("");
+
+      const drawingPaths = svg.querySelectorAll(".tree-edge.is-drawing");
+      if (drawingPaths.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        drawingPaths.forEach((p) => {
+          const len = p.getTotalLength();
+          p.style.strokeDasharray = `${len}`;
+          p.style.strokeDashoffset = `${len}`;
+        });
+        requestAnimationFrame(() => {
+          drawingPaths.forEach((p) => {
+            p.classList.add("is-drawn");
+            p.style.strokeDashoffset = "0";
+          });
+        });
+      }
+    }
+
+    function hideTreeTooltip() {
+      const tip = document.getElementById("tree-tooltip");
+      if (tip) tip.hidden = true;
+    }
+
+    function showTreeTooltip(btn) {
+      if (!btn || !inspectorBackdropEl.hidden) return;
+      const canvas = skillTreeHostEl.querySelector(".tree-canvas");
+      const tip = document.getElementById("tree-tooltip");
+      if (!canvas || !tip) return;
+
+      const nodeId = btn.dataset.treeNode;
+      const evalById = evaluateTree();
+      const ev = evalById.get(nodeId);
+      if (!ev) return;
+
+      const { node, doneCount, total, req, isCompleted, isMastered, isUnlocked } = ev;
+      let statusLine = "";
+      let bodyLine = "";
+
+      if (!isUnlocked && !isCompleted) {
+        const missingParents = node.parents
+          .filter((pid) => !evalById.get(pid)?.isCompleted)
+          .map((pid) => treeNodeById.get(pid)?.label)
+          .filter(Boolean);
+        statusLine = "Bloqueado";
+        bodyLine = `Requiere: ${formatListEs(missingParents)}`;
+      } else if (node.kind === "boss") {
+        const boss = machinesById.get(node.machines[0]);
+        statusLine = isCompleted ? "Reto dominado" : `Reto integrador · ${boss?.difficulty || ""}`;
+        bodyLine = node.desc;
+      } else if (isMastered) {
+        statusLine = `Maestría 100 % · ${doneCount}/${total}`;
+        bodyLine = "Todas las máquinas de esta rama completadas.";
+      } else if (isCompleted) {
+        const extras = total - doneCount;
+        statusLine = `Rama dominada · ${doneCount}/${total}`;
+        bodyLine = `Camino abierto · ${extras} ${extras === 1 ? "extra opcional" : "extras opcionales"} para maestría 100 %.`;
+      } else {
+        const nextMid = node.machines.find((mid) => !state.done.has(mid));
+        const nextBox = nextMid ? machinesById.get(nextMid) : null;
+        statusLine = `Disponible · ${doneCount}/${req} para avanzar`;
+        bodyLine = nextBox ? `Siguiente sugerida: ${nextBox.name} (${nextBox.difficulty})` : node.desc;
+      }
+
+      tip.innerHTML = `
+        <div class="tooltip-head">
+          <strong>${escapeHtml(node.label)}</strong>
+          <span class="tooltip-status${isMastered ? " is-mastered" : isCompleted ? " is-done" : isUnlocked ? " is-active" : ""}">${escapeHtml(statusLine)}</span>
+        </div>
+        <p class="tooltip-body">${escapeHtml(bodyLine)}</p>
+      `;
+      tip.hidden = false;
+
+      const cRect = canvas.getBoundingClientRect();
+      const circ = btn.querySelector(".node-circle") || btn;
+      const bRect = circ.getBoundingClientRect();
+      const tipW = tip.offsetWidth || 228;
+      const tipH = tip.offsetHeight || 64;
+
+      let left = bRect.left + bRect.width / 2 - cRect.left - tipW / 2;
+      left = Math.max(8, Math.min(cRect.width - tipW - 8, left));
+
+      let top = bRect.top - cRect.top - tipH - 12;
+      let placeBelow = false;
+      if (top < 6) {
+        top = btn.getBoundingClientRect().bottom - cRect.top + 10;
+        placeBelow = true;
+      }
+
+      tip.style.left = `${left.toFixed(1)}px`;
+      tip.style.top = `${top.toFixed(1)}px`;
+      tip.classList.toggle("is-below", placeBelow);
     }
 
     function renderSkillTree() {
@@ -757,6 +1111,8 @@
       const allEvals = [...evalById.values()];
       const completedNodes = allEvals.filter((e) => e.isCompleted).length;
       const unlockedPending = allEvals.filter((e) => e.isUnlocked && !e.isCompleted);
+      const visibleCount = allEvals.filter((e) => e.isVisible).length;
+      const hiddenCount = SKILL_TREE.length - visibleCount;
 
       // Group visible nodes by row
       const rowsMap = new Map();
@@ -778,6 +1134,8 @@
 
       const ringR = 44;
       const ringCirc = (2 * Math.PI * ringR).toFixed(2);
+      const showFrontierBtn = sortedRows.length >= 3 && unlockedPending.length > 0;
+      const frontierTargetId = unlockedPending[unlockedPending.length - 1]?.node.id || "";
 
       const rowsHtml = sortedRows.map((rowIdx) => {
         const rowNodes = rowsMap.get(rowIdx);
@@ -790,6 +1148,7 @@
                 ? "is-unlocked"
                 : "is-locked";
             const kindCls = node.kind === "boss" ? "is-boss" : "is-skill";
+            const newCls = recentlyUnlockedIds.has(node.id) ? " is-newly-unlocked" : "";
             const dashOffset = (ringCirc * (1 - pct)).toFixed(2);
             const innerIcon = !isUnlocked && !isCompleted
               ? ICONS.lock
@@ -805,13 +1164,14 @@
                   : `${doneCount}/${req}`;
 
             return `
-              <button type="button" class="tree-node ${kindCls} ${stateCls}" data-tree-node="${node.id}" aria-label="${escapeHtml(`${node.label} · ${metaText}`)}">
+              <button type="button" class="tree-node ${kindCls} ${stateCls}${newCls}" data-tree-node="${node.id}" aria-label="${escapeHtml(`${node.label} · ${metaText}`)}">
                 <span class="node-circle">
                   <svg class="node-ring" viewBox="0 0 100 100" aria-hidden="true">
                     <circle class="ring-bg" cx="50" cy="50" r="${ringR}"></circle>
                     ${isUnlocked || isCompleted ? `<circle class="ring-fill" cx="50" cy="50" r="${ringR}" style="stroke-dasharray:${ringCirc};stroke-dashoffset:${dashOffset}"></circle>` : ""}
                   </svg>
                   <span class="node-core">${innerIcon}</span>
+                  ${isMastered ? `<span class="mastery-pip" aria-label="Maestría 100 %" title="Maestría 100 %">${ICONS.crownPip}</span>` : ""}
                 </span>
                 <span class="node-title">${escapeHtml(node.label)}</span>
                 <span class="node-meta">${escapeHtml(metaText)}</span>
@@ -835,16 +1195,30 @@
             <h2>Árbol de habilidades</h2>
             <p class="map-subtitle">${escapeHtml(subtitle)}</p>
           </div>
-          <div class="map-legend" aria-label="Estados del árbol">
-            <span class="legend-item"><i class="legend-swatch is-do" aria-hidden="true"></i>Disponible</span>
-            <span class="legend-item"><i class="legend-swatch is-locked" aria-hidden="true"></i>Próximo</span>
-            <span class="legend-item"><i class="legend-swatch is-done" aria-hidden="true"></i>Dominado</span>
+          <div class="tree-header-tools">
+            <div class="map-legend" aria-label="Estados del árbol">
+              <span class="legend-item"><i class="legend-swatch is-do" aria-hidden="true"></i>Disponible</span>
+              <span class="legend-item"><i class="legend-swatch is-locked" aria-hidden="true"></i>Próximo</span>
+              <span class="legend-item"><i class="legend-swatch is-done" aria-hidden="true"></i>Dominado</span>
+            </div>
+            ${showFrontierBtn ? `
+              <button type="button" class="frontier-jump-btn" data-jump-frontier="${frontierTargetId}">
+                ${ICONS.arrowDown}<span>Ir a frontera activa</span>
+              </button>
+            ` : ""}
           </div>
         </div>
 
         <div class="tree-canvas">
           <svg class="tree-svg-links" aria-hidden="true"></svg>
           <div class="tree-rows">${rowsHtml}</div>
+          ${hiddenCount > 0 ? `
+            <div class="tree-fog-horizon" aria-label="Ramas ocultas en la niebla de guerra">
+              ${ICONS.fogEye}
+              <span><strong class="mono-num">${hiddenCount}</strong> ${hiddenCount === 1 ? "rama aún oculta" : "ramas aún ocultas"} en la niebla · domina tus ramas activas para expandir el árbol</span>
+            </div>
+          ` : ""}
+          <div class="tree-tooltip" id="tree-tooltip" role="tooltip" hidden></div>
         </div>
 
         <div class="tree-footer">
@@ -873,12 +1247,8 @@
       });
     }
 
-    function renderNodePanel() {
-      const node = treeNodeById.get(state.activeNodeId);
-      if (!node) {
-        nodePanelEl.hidden = true;
-        return;
-      }
+    // === FLOATING SKILL WINDOW & MACHINE CODEX MODAL ===
+    function renderNodeModal(node) {
       const evalById = evaluateTree();
       const ev = evalById.get(node.id);
       const ringR = 42;
@@ -886,76 +1256,128 @@
       const dashOffset = (ringCirc * (1 - ev.pct)).toFixed(2);
 
       const children = SKILL_TREE.filter((n) => n.parents.includes(node.id));
-      const formatListEs = (arr) => arr.length <= 1 ? (arr[0] || "") : `${arr.slice(0, -1).join(", ")} y ${arr[arr.length - 1]}`;
-      const remaining = ev.req - ev.doneCount;
+      const remaining = Math.max(0, ev.req - ev.doneCount);
       const unlockCopy = ev.isCompleted
         ? (ev.isMastered
           ? "Habilidad dominada al 100 %."
-          : `Ramas siguientes desbloqueadas (${ev.doneCount}/${ev.req}) · puedes hacer los extras restantes para maestría total.`)
-        : `Completa ${remaining} ${remaining === 1 ? "máquina" : "máquinas"} de esta habilidad para desbloquear ${children.length ? formatListEs(children.map((c) => c.label)) : "el cierre del árbol"}.`;
+          : `Ramas desbloqueadas (${ev.doneCount}/${ev.req}) · puedes completar los extras para maestría total.`)
+        : `Completa ${remaining} ${remaining === 1 ? "máquina" : "máquinas"} para desbloquear ${children.length ? formatListEs(children.map((c) => c.label)) : "el cierre del árbol"}.`;
 
-      nodePanelEl.innerHTML = `
-        <div class="detail-sheet-bar">
-          <button type="button" class="btn-secondary" data-close-node>
-            ${ICONS.chevronLeft}<span>Volver al árbol</span>
+      // #5 Smart ordering: Pending first (CPTS Core prioritized), then completed
+      const nodeMachines = node.machines.map((mid) => machinesById.get(mid)).filter(Boolean);
+      const pendingAll = nodeMachines
+        .filter((m) => !state.done.has(m.id))
+        .sort((a, b) => Number(cptsIds.has(b.id)) - Number(cptsIds.has(a.id)));
+      const doneAll = nodeMachines.filter((m) => state.done.has(m.id));
+      const recommendedId = pendingAll[0]?.id || null;
+
+      const showBranchSearch = nodeMachines.length >= 8;
+      const q = showBranchSearch && state.nodeSearch ? normalizeSearch(state.nodeSearch) : "";
+      const filterBox = (m) => {
+        if (!q) return true;
+        const hay = `${m.name} ${m.os || ""} ${m.difficulty} ${m.skills.join(" ")} ${state.notes[m.id] || ""}`;
+        return normalizeSearch(hay).includes(q);
+      };
+      const pendingShown = pendingAll.filter(filterBox);
+      const doneShown = doneAll.filter(filterBox);
+
+      const renderBranchRow = (m) => {
+        const mid = m.id;
+        const checked = state.done.has(mid);
+        const isHint = checked && state.hints.has(mid);
+        const hasNote = Boolean(state.notes[mid]?.trim());
+        const isNext = !checked && mid === recommendedId;
+        const timeStr = formatCompactDuration(getMachineSeconds(mid));
+        const environment = m.os || catMeta(m.cat).label;
+        const trackLabel = cptsIds.has(mid) ? "CPTS" : "OSCP+";
+        const htbUrl = getMachineUrl(m);
+        const altCount = (m.alternatives || []).length;
+        return `
+          <li class="modal-machine-row${checked ? " is-done" : ""}${isNext ? " is-next-box" : ""}" data-row-id="${mid}">
+            <label class="step-node" data-stop-select>
+              <input type="checkbox" id="nchk-${mid}" class="sr-only node-machine-check" data-id="${mid}" ${checked ? "checked" : ""}>
+              <span class="step-circle" aria-hidden="true">${ICONS.check}</span>
+              <span class="sr-only">Marcar ${escapeHtml(m.name)} como completada</span>
+            </label>
+
+            <button type="button" class="modal-machine-main" data-open-machine="${mid}">
+              <span class="row-title-wrap">
+                <span class="row-name">${escapeHtml(m.name)}</span>
+                ${isNext ? `<span class="row-next-tag">Siguiente</span>` : ""}
+                <span class="row-track">${trackLabel}</span>
+                ${isHint ? `<span class="row-hint-tag">Con pista</span>` : ""}
+                ${hasNote ? `<span class="row-note-icon" title="Tiene notas guardadas">${ICONS.note}</span>` : ""}
+              </span>
+              <span class="modal-machine-sub">
+                <span>${escapeHtml(environment)}${m.cat === "ad" && environment !== "AD" ? " · AD" : ""}</span>
+                <span class="sub-dot">·</span>
+                <span class="diff-${m.difficulty.toLowerCase()}">${m.difficulty}</span>
+                ${timeStr ? `<span class="sub-dot">·</span><span class="mono-num">${timeStr}</span>` : ""}
+                ${altCount ? `<span class="sub-dot">·</span><span>${altCount} refuerzos</span>` : ""}
+              </span>
+            </button>
+
+            <div class="modal-row-actions">
+              <button type="button" class="row-action-btn" data-open-machine="${mid}" aria-label="Más información de ${escapeHtml(m.name)}" title="Guía, notas y refuerzos">
+                ${ICONS.info}<span>Info</span>
+              </button>
+              <a class="row-action-btn is-htb" href="${escapeHtml(htbUrl)}" target="_blank" rel="noopener noreferrer" data-stop-select aria-label="Abrir ${escapeHtml(m.name)} en Hack The Box" title="Ir a ${escapeHtml(m.name)} en HTB">
+                <span>HTB</span>${ICONS.external}
+              </a>
+            </div>
+          </li>
+        `;
+      };
+
+      const rowsContent = (!pendingShown.length && !doneShown.length)
+        ? `<div class="modal-empty">No hay máquinas que coincidan con «${escapeHtml(state.nodeSearch)}» en esta rama.</div>`
+        : `<ul class="modal-machine-list" aria-label="Máquinas de ${escapeHtml(node.label)}">
+            ${pendingShown.map(renderBranchRow).join("")}
+            ${pendingShown.length && doneShown.length ? `<li class="modal-group-divider" role="presentation"><span>Completadas (${doneShown.length})</span></li>` : ""}
+            ${doneShown.map(renderBranchRow).join("")}
+          </ul>`;
+
+      inspectorContentEl.innerHTML = `
+        <header class="modal-head">
+          <div class="modal-head-main">
+            <div class="node-panel-medallion${ev.isCompleted ? " is-done" : ""}${ev.isMastered ? " is-mastered" : ""}">
+              <svg class="node-ring" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="ring-bg" cx="50" cy="50" r="${ringR}"></circle>
+                <circle class="ring-fill" cx="50" cy="50" r="${ringR}" style="stroke-dasharray:${ringCirc};stroke-dashoffset:${dashOffset}"></circle>
+              </svg>
+              <span class="node-core">${ev.isCompleted ? ICONS.check : (ICONS[node.icon] || ICONS.compass)}</span>
+            </div>
+            <div class="modal-head-copy">
+              <div class="modal-kicker">Rama de habilidad · <span class="mono-num">${ev.doneCount}/${ev.total}</span></div>
+              <h2 id="inspector-title" class="modal-title">${escapeHtml(node.label)}</h2>
+              <p class="modal-desc">${escapeHtml(node.desc)}</p>
+            </div>
+          </div>
+          <button type="button" class="icon-btn modal-close-btn" data-close-modal aria-label="Cerrar ventana" title="Cerrar (Esc)">
+            ${ICONS.close}
           </button>
-          <span class="origin-tag">${ev.doneCount}/${ev.total} completadas · mínimo ${ev.req}</span>
+        </header>
+
+        <div class="modal-unlock-strip${ev.isCompleted ? " is-done" : ""}">
+          <div class="modal-unlock-row">
+            <span class="modal-unlock-text">${escapeHtml(unlockCopy)}</span>
+            <span class="mono-num modal-unlock-ratio">${ev.doneCount}/${ev.req}</span>
+          </div>
+          <div class="modal-progress-track" aria-hidden="true">
+            <div class="modal-progress-fill" style="transform:scaleX(${ev.pct})"></div>
+          </div>
+          ${showBranchSearch ? `
+            <div class="modal-branch-search">
+              <input type="search" class="branch-search-input" data-branch-search value="${escapeHtml(state.nodeSearch)}" placeholder="Filtrar en ${escapeHtml(node.label)} (${nodeMachines.length} máquinas)..." aria-label="Filtrar máquinas en esta rama" autocomplete="off" />
+            </div>
+          ` : ""}
         </div>
 
-        <div class="node-panel-hero">
-          <div class="node-panel-medallion${ev.isCompleted ? " is-done" : ""}">
-            <svg class="node-ring" viewBox="0 0 100 100" aria-hidden="true">
-              <circle class="ring-bg" cx="50" cy="50" r="${ringR}"></circle>
-              <circle class="ring-fill" cx="50" cy="50" r="${ringR}" style="stroke-dasharray:${ringCirc};stroke-dashoffset:${dashOffset}"></circle>
-            </svg>
-            <span class="node-core">${ev.isCompleted ? ICONS.check : (ICONS[node.icon] || ICONS.compass)}</span>
-          </div>
-          <div class="node-panel-info">
-            <h2>${escapeHtml(node.label)}</h2>
-            <p class="detail-desc">${escapeHtml(node.desc)}</p>
-            <p class="node-panel-status">${escapeHtml(unlockCopy)}</p>
-          </div>
-        </div>
-
-        <ul class="machine-list is-single-col" aria-label="Máquinas de ${escapeHtml(node.label)}">
-          ${node.machines.map((mid) => {
-            const m = machinesById.get(mid);
-            if (!m) return "";
-            const checked = state.done.has(mid);
-            const isHint = checked && state.hints.has(mid);
-            const hasNote = Boolean(state.notes[mid]?.trim());
-            const environment = m.os || catMeta(m.cat).label;
-            const trackLabel = cptsIds.has(mid) ? "CPTS" : "OSCP+";
-            return `
-              <li class="machine-row ${checked ? "is-done" : ""}" data-row-id="${mid}">
-                <label class="step-node" data-stop-select>
-                  <input type="checkbox" id="nchk-${mid}" class="sr-only node-machine-check" data-id="${mid}" ${checked ? "checked" : ""}>
-                  <span class="step-circle" aria-hidden="true">${ICONS.check}</span>
-                  <span class="sr-only">Marcar ${escapeHtml(m.name)} como completada</span>
-                </label>
-                <button class="machine-open" type="button" data-open-machine="${mid}">
-                  <span class="row-title-wrap">
-                    <span class="row-name">${escapeHtml(m.name)}</span>
-                    <span class="row-track">${trackLabel}</span>
-                    ${isHint ? `<span class="row-hint-tag">Con pista</span>` : ""}
-                    ${hasNote ? `<span class="row-note-icon" title="Tiene notas guardadas">${ICONS.note}</span>` : ""}
-                  </span>
-                  <span class="machine-environment">${escapeHtml(environment)}${m.cat === "ad" && environment !== "AD" ? " · AD" : ""}</span>
-                  <span class="machine-level diff-${m.difficulty.toLowerCase()}">${m.difficulty}</span>
-                  <span class="row-chevron" aria-hidden="true">${ICONS.chevronRight}</span>
-                </button>
-              </li>
-            `;
-          }).join("")}
-        </ul>
+        <div class="modal-scroll-body">${rowsContent}</div>
       `;
     }
 
-    function renderDetail(m, host, backLabel) {
-      if (!m) {
-        host.replaceChildren();
-        return;
-      }
+    function renderMachineCodex(m) {
       const isDone = state.done.has(m.id);
       const isHint = isDone && state.hints.has(m.id);
       const reinforcement = isHint ? findBlindReinforcement(m) : null;
@@ -966,117 +1388,191 @@
       const report = getMachineReport(m);
       const htbUrl = getMachineUrl(m);
       const parentNode = machineToNode.get(m.id);
+      const canGoBackToNode = Boolean(state.activeNodeId && treeNodeById.has(state.activeNodeId));
+      const backNodeLabel = canGoBackToNode ? treeNodeById.get(state.activeNodeId).label : "";
       const originLabel = bossMachineIds.has(m.id)
         ? "Reto integrador"
         : cptsIds.has(m.id)
           ? "CPTS Core"
           : (m.oscpLabels?.length ? `OSCP+ · ${m.oscpLabels.join(" · ")}` : "Complemento OSCP+");
       const alts = m.alternatives || [];
+      const elapsedSec = getMachineSeconds(m.id);
+      const isRunning = activeSession.machineId === m.id;
 
-      host.innerHTML = `
-        <div class="detail-sheet-bar">
-          <button type="button" class="btn-secondary" data-close-detail>
-            ${ICONS.chevronLeft}<span>${escapeHtml(backLabel)}</span>
-          </button>
-          <div class="detail-ext-links">
-            <a class="btn-secondary" href="${escapeHtml(htbUrl)}" target="_blank" rel="noopener noreferrer">
-              <span>Abrir en HTB</span>${ICONS.external}
-            </a>
-            ${m.writeup ? `<a class="btn-secondary" href="${escapeHtml(m.writeup)}" target="_blank" rel="noopener noreferrer" title="Referencia en video si te atoras">
-              ${ICONS.play}<span>Guía video</span>
-            </a>` : ""}
+      inspectorContentEl.innerHTML = `
+        <header class="codex-bar">
+          <div class="codex-bar-left">
+            ${canGoBackToNode ? `
+              <button type="button" class="btn-ghost" data-back-to-node>
+                ${ICONS.chevronLeft}<span>${escapeHtml(backNodeLabel)}</span>
+              </button>
+            ` : `
+              <span class="modal-kicker">${bossMachineIds.has(m.id) ? "Reto integrador" : "Ficha de máquina"}</span>
+            `}
           </div>
-        </div>
+          <div class="codex-bar-right">
+            <button type="button" class="btn-secondary btn-compact" data-copy-md="${m.id}" title="Copiar plantilla de notas en Markdown (Obsidian / Notion)">
+              ${ICONS.copy}<span>Plantilla MD</span>
+            </button>
+            ${m.writeup ? `
+              <a class="btn-secondary btn-compact" href="${escapeHtml(m.writeup)}" target="_blank" rel="noopener noreferrer" title="Referencia en video si te atoras">
+                ${ICONS.play}<span>Guía</span>
+              </a>
+            ` : ""}
+            <a class="btn-htb-primary btn-compact" href="${escapeHtml(htbUrl)}" target="_blank" rel="noopener noreferrer">
+              <span>Ir a HTB</span>${ICONS.external}
+            </a>
+            <button type="button" class="icon-btn modal-close-btn" data-close-modal aria-label="Cerrar ventana" title="Cerrar (Esc)">
+              ${ICONS.close}
+            </button>
+          </div>
+        </header>
 
-        <div class="detail-top-meta">
+        <div class="modal-scroll-body codex-body">
           <div class="detail-badges">
             <span class="os-meta">${meta.icon}<span>${escapeHtml(m.os || meta.full)}</span></span>
             <span class="detail-sep">·</span>
-            <span class="os-meta"><i aria-hidden="true" class="level-dot diff-${m.difficulty.toLowerCase()}"></i><span>${m.difficulty}</span></span>
+            <span class="os-meta"><i aria-hidden="true" class="level-dot diff-${m.difficulty.toLowerCase()}"></i><span class="diff-${m.difficulty.toLowerCase()}">${m.difficulty}</span></span>
             <span class="detail-sep">·</span>
             <span class="origin-tag">${escapeHtml(originLabel)}</span>
             ${parentNode && parentNode.kind === "skill" ? `<span class="detail-sep">·</span><span class="origin-tag">${escapeHtml(parentNode.label)}</span>` : ""}
           </div>
-        </div>
 
-        <div class="detail-header">
-          <h2 class="detail-title">${escapeHtml(m.name)}</h2>
-          <p class="detail-desc">${escapeHtml(desc)}</p>
-          <div class="detail-actions">
-            <button type="button" class="btn-primary${isDone ? " is-completed" : ""}" data-toggle-done data-id="${m.id}" aria-pressed="${isDone}">
-              ${isDone ? ICONS.check : ""}<span>${isDone ? "Completada (desmarcar)" : "Marcar completada"}</span>
-            </button>
-            ${isDone ? `
-              <div class="solve-mode-group" role="group" aria-label="Cómo la resolviste">
-                <button type="button" class="solve-mode-btn${!isHint ? " is-active" : ""}" data-solve-mode="blind" data-id="${m.id}" aria-pressed="${!isHint}">A ciegas</button>
-                <button type="button" class="solve-mode-btn is-hint${isHint ? " is-active" : ""}" data-solve-mode="hint" data-id="${m.id}" aria-pressed="${isHint}">Con pista</button>
+          <div class="codex-header">
+            <h2 id="inspector-title" class="codex-title">${escapeHtml(m.name)}</h2>
+            <p class="detail-desc">${escapeHtml(desc)}</p>
+            <div class="detail-actions">
+              <button type="button" class="btn-primary${isDone ? " is-completed" : ""}" data-toggle-done data-id="${m.id}" aria-pressed="${isDone}">
+                ${isDone ? ICONS.check : ""}<span>${isDone ? "Completada (desmarcar)" : "Marcar completada"}</span>
+              </button>
+              ${isDone ? `
+                <div class="solve-mode-group" role="group" aria-label="Cómo la resolviste">
+                  <button type="button" class="solve-mode-btn${!isHint ? " is-active" : ""}" data-solve-mode="blind" data-id="${m.id}" aria-pressed="${!isHint}">A ciegas</button>
+                  <button type="button" class="solve-mode-btn is-hint${isHint ? " is-active" : ""}" data-solve-mode="hint" data-id="${m.id}" aria-pressed="${isHint}">Con pista</button>
+                </div>
+              ` : ""}
+              <div class="session-timer-group${isRunning ? " is-running" : ""}" role="group" aria-label="Cronómetro de sesión">
+                <span class="timer-display mono-num" data-timer-readout="${m.id}">${formatDuration(elapsedSec)}</span>
+                <button type="button" class="timer-toggle-btn" data-toggle-timer="${m.id}" aria-pressed="${isRunning}">
+                  ${isRunning ? ICONS.pause : ICONS.clock}<span>${isRunning ? "Pausar" : "Sesión"}</span>
+                </button>
+                ${elapsedSec > 0 ? `
+                  <button type="button" class="timer-reset-btn" data-reset-timer="${m.id}" aria-label="Reiniciar cronómetro de ${escapeHtml(m.name)}" title="Reiniciar tiempo">
+                    ${ICONS.rotate}
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+            ${reinforcement ? `
+              <div class="hint-reinforce-bar">
+                <span>Resuelta con pista · refuerza la técnica a ciegas en:</span>
+                <button type="button" class="gate-chip" data-open-alt="${reinforcement.id}">
+                  <span>${escapeHtml(reinforcement.name)}</span><small class="diff-${reinforcement.difficulty.toLowerCase()}">${reinforcement.difficulty}</small>${ICONS.chevronRight}
+                </button>
               </div>
             ` : ""}
           </div>
-          ${reinforcement ? `
-            <div class="hint-reinforce-bar">
-              <span>Resuelta con pista · refuerza la técnica a ciegas en:</span>
-              <button type="button" class="gate-chip" data-open-alt="${reinforcement.id}">
-                <span>${escapeHtml(reinforcement.name)}</span><small>${reinforcement.difficulty}</small>${ICONS.chevronRight}
-              </button>
-            </div>
-          ` : ""}
-        </div>
 
-        ${m.skills.length ? `<ul class="detail-topics-list" aria-label="Temas clave">
-          ${m.skills.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
-        </ul>` : ""}
+          ${m.skills.length ? `<ul class="detail-topics-list" aria-label="Temas clave">
+            ${m.skills.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
+          </ul>` : ""}
 
-        <div class="study-notes">
-          ${concepts.length ? `<section>
-            <h3>Qué estudiar</h3>
-            <ul class="study-list">
-              ${concepts.map((c) => `<li>${formatInlineCode(c)}</li>`).join("")}
-            </ul>
-          </section>` : ""}
+          <div class="study-notes">
+            ${concepts.length ? `<section>
+              <h3>Qué estudiar</h3>
+              <ul class="study-list">
+                ${concepts.map((c) => `<li>${formatInlineCode(c)}</li>`).join("")}
+              </ul>
+            </section>` : ""}
 
-          <section>
-            <h3>Qué documentar (criterio CPTS / OSCP+)</h3>
-            <p class="study-report-text">${escapeHtml(report)}</p>
-          </section>
+            <section>
+              <h3>Qué documentar (criterio CPTS / OSCP+)</h3>
+              <p class="study-report-text">${escapeHtml(report)}</p>
+            </section>
 
-          <section class="personal-notes-section">
-            <div class="personal-notes-head">
-              <h3><label for="note-${m.id}">Mis notas y hallazgos</label></h3>
-              <span class="note-status" data-note-status aria-live="polite">${savedNote ? "Guardado localmente" : ""}</span>
-            </div>
-            <textarea
-              id="note-${m.id}"
-              class="detail-notes-input"
-              data-note-id="${m.id}"
-              rows="3"
-              placeholder="Anota vector inicial, comandos clave, qué faltó enumerar o la ruta a tu nota en Obsidian..."
-            >${escapeHtml(savedNote)}</textarea>
-          </section>
+            <section class="personal-notes-section">
+              <div class="personal-notes-head">
+                <h3><label for="note-${m.id}">Mis notas y hallazgos</label></h3>
+                <span class="note-status" data-note-status aria-live="polite">${savedNote ? "Guardado localmente" : ""}</span>
+              </div>
+              <textarea
+                id="note-${m.id}"
+                class="detail-notes-input"
+                data-note-id="${m.id}"
+                rows="3"
+                placeholder="Anota vector inicial, comandos clave, qué faltó enumerar o la ruta a tu nota en Obsidian..."
+              >${escapeHtml(savedNote)}</textarea>
+            </section>
 
-          ${alts.length ? `<section>
-            <h3>Ramas y refuerzo a ciegas</h3>
-            <div class="detail-alts">
-              ${alts.map(({ name, focus, level, os, url }) => {
-                const altId = machineIdsByName.get(name.toLowerCase());
-                const altDone = altId ? state.done.has(altId) : false;
-                const altMeta = `${os ? os + " · " : ""}${level}${altDone ? " · completada" : ""}`;
-                if (altId) {
-                  return `<button type="button" class="detail-alt-row" data-open-alt="${altId}">
-                    <span class="detail-alt-main"><strong>${escapeHtml(name)}</strong><span>${escapeHtml(focus)}</span></span>
-                    <span class="detail-alt-meta"><span>${escapeHtml(altMeta)}</span>${ICONS.chevronRight}</span>
-                  </button>`;
-                }
-                const altHref = url || `${HTB_BASE}${encodeURIComponent(name)}`;
-                return `<a class="detail-alt-row" href="${escapeHtml(altHref)}" target="_blank" rel="noopener noreferrer">
-                  <span class="detail-alt-main"><strong>${escapeHtml(name)}</strong><span>${escapeHtml(focus)}</span></span>
-                  <span class="detail-alt-meta"><span>${escapeHtml(altMeta)}</span>${ICONS.external}</span>
-                </a>`;
-              }).join("")}
-            </div>
-          </section>` : ""}
+            ${alts.length ? `<section>
+              <h3>Ramas y refuerzo a ciegas</h3>
+              <div class="detail-alts">
+                ${alts.map(({ name, focus, level, os, url }) => {
+                  const altId = machineIdsByName.get(name.toLowerCase());
+                  const altDone = altId ? state.done.has(altId) : false;
+                  const altMeta = `${os ? os + " · " : ""}${level}${altDone ? " · completada" : ""}`;
+                  const altHref = url || (altId ? getMachineUrl(machinesById.get(altId)) : `${HTB_BASE}${encodeURIComponent(name)}`);
+                  return `
+                    <div class="detail-alt-row${altDone ? " is-done" : ""}">
+                      ${altId ? `
+                        <button type="button" class="detail-alt-open" data-open-alt="${altId}">
+                          <span class="detail-alt-main"><strong>${escapeHtml(name)}</strong><span>${escapeHtml(focus)}</span></span>
+                          <span class="detail-alt-meta">${escapeHtml(altMeta)}</span>
+                        </button>
+                      ` : `
+                        <a class="detail-alt-open" href="${escapeHtml(altHref)}" target="_blank" rel="noopener noreferrer">
+                          <span class="detail-alt-main"><strong>${escapeHtml(name)}</strong><span>${escapeHtml(focus)}</span></span>
+                          <span class="detail-alt-meta">${escapeHtml(altMeta)}</span>
+                        </a>
+                      `}
+                      <a class="row-action-btn is-htb" href="${escapeHtml(altHref)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${escapeHtml(name)} en HTB" title="Ir a ${escapeHtml(name)} en HTB">
+                        <span>HTB</span>${ICONS.external}
+                      </a>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </section>` : ""}
+          </div>
         </div>
       `;
+    }
+
+    function renderInspector(resetScroll = false) {
+      const machine = state.detailMachineId ? machinesById.get(state.detailMachineId) : null;
+      const node = !machine && state.activeNodeId ? treeNodeById.get(state.activeNodeId) : null;
+      const isOpen = Boolean(machine || node);
+
+      inspectorBackdropEl.hidden = !isOpen;
+      document.body.classList.toggle("modal-open", isOpen);
+
+      if (!isOpen) {
+        inspectorContentEl.replaceChildren();
+        return;
+      }
+
+      inspectorModalEl.classList.toggle("is-codex", Boolean(machine));
+      if (machine) {
+        renderMachineCodex(machine);
+      } else {
+        renderNodeModal(node);
+      }
+
+      if (resetScroll) {
+        const scroller = inspectorContentEl.querySelector(".modal-scroll-body");
+        if (scroller) scroller.scrollTop = 0;
+      }
+    }
+
+    function closeInspector(restoreFocus = true) {
+      state.activeNodeId = null;
+      state.nodeSearch = "";
+      state.detailMachineId = null;
+      renderInspector();
+      if (restoreFocus && lastModalTrigger && document.contains(lastModalTrigger)) {
+        lastModalTrigger.focus({ preventScroll: true });
+      }
+      lastModalTrigger = null;
     }
 
     // === CATALOG VIEW ===
@@ -1087,6 +1583,8 @@
       if (state.origin === "oscp" && cptsIds.has(m.id)) return false;
       if (state.origin === "boss" && !bossMachineIds.has(m.id)) return false;
       if (state.pendingOnly && state.done.has(m.id)) return false;
+      if (state.hintOnly && !(state.done.has(m.id) && state.hints.has(m.id))) return false;
+      if (state.notedOnly && !(state.notes[m.id] || "").trim()) return false;
       if (state.search) {
         const q = normalizeSearch(state.search);
         const conceptsText = getStudyConcepts(m).join(" ");
@@ -1100,17 +1598,6 @@
     }
 
     function renderCatalog() {
-      const inspectingCatalog = Boolean(state.detailMachineId && state.detailSource === "catalog");
-      catalogToolsEl.hidden = inspectingCatalog;
-      catalogListPaneEl.hidden = inspectingCatalog;
-      catalogDetailPaneEl.hidden = !inspectingCatalog;
-
-      if (inspectingCatalog) {
-        renderDetail(machinesById.get(state.detailMachineId), catalogDetailPaneEl, "Volver al catálogo");
-        return;
-      }
-      catalogDetailPaneEl.replaceChildren();
-
       const filtered = MACHINES.filter(matches);
       const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
       state.page = Math.min(state.page, totalPages - 1);
@@ -1120,11 +1607,13 @@
       pagePrevEl.disabled = state.page === 0;
       pageNextEl.disabled = state.page >= totalPages - 1;
 
-      const hasFilter = state.cat !== "all" || state.level !== "all" || state.origin !== "all" || state.pendingOnly || state.search.length > 0;
+      const hasFilter = state.cat !== "all" || state.level !== "all" || state.origin !== "all" || state.pendingOnly || state.hintOnly || state.notedOnly || state.search.length > 0;
       catFilterEl.value = state.cat;
       levelFilterEl.value = state.level;
       originFilterEl.value = state.origin;
       pendingBtn.setAttribute("aria-pressed", String(state.pendingOnly));
+      hintOnlyBtn.setAttribute("aria-pressed", String(state.hintOnly));
+      notedOnlyBtn.setAttribute("aria-pressed", String(state.notedOnly));
       searchBoxEl.classList.toggle("has-value", state.search.length > 0);
       clearAllFiltersBtn.hidden = !hasFilter;
       resultsCountEl.textContent = hasFilter ? `${filtered.length} de ${MACHINES.length}` : `${MACHINES.length} máquinas`;
@@ -1146,9 +1635,11 @@
             const checked = state.done.has(id);
             const isHint = checked && state.hints.has(id);
             const hasNote = Boolean(state.notes[id]?.trim());
+            const timeStr = formatCompactDuration(getMachineSeconds(id));
             const environment = machine.os || catMeta(cat).label;
             const trackLabel = bossMachineIds.has(id) ? "Reto" : cptsIds.has(id) ? "CPTS" : "OSCP+";
             const trackCls = bossMachineIds.has(id) ? "row-track is-capstone" : "row-track";
+            const htbUrl = getMachineUrl(machine);
             return `
               <li class="machine-row ${checked ? "is-done" : ""}" id="row-${id}" data-row-id="${id}">
                 <label class="step-node" data-stop-select>
@@ -1161,12 +1652,15 @@
                     <span class="row-name">${escapeHtml(name)}</span>
                     <span class="${trackCls}">${trackLabel}</span>
                     ${isHint ? `<span class="row-hint-tag">Con pista</span>` : ""}
+                    ${timeStr ? `<span class="row-time-tag mono-num">${timeStr}</span>` : ""}
                     ${hasNote ? `<span class="row-note-icon" title="Tiene notas guardadas">${ICONS.note}</span>` : ""}
                   </span>
                   <span class="machine-environment">${escapeHtml(environment)}${cat === "ad" && environment !== "AD" ? " · AD" : ""}</span>
                   <span class="machine-level diff-${difficulty.toLowerCase()}">${difficulty}</span>
-                  <span class="row-chevron" aria-hidden="true">${ICONS.chevronRight}</span>
                 </button>
+                <a class="row-action-btn is-htb catalog-htb" href="${escapeHtml(htbUrl)}" target="_blank" rel="noopener noreferrer" data-stop-select aria-label="Abrir ${escapeHtml(name)} en Hack The Box" title="Ir a ${escapeHtml(name)} en HTB">
+                  <span>HTB</span>${ICONS.external}
+                </a>
               </li>
             `;
           }).join("")}
@@ -1174,30 +1668,7 @@
       `;
     }
 
-    function renderTreeView() {
-      const showingDetail = Boolean(state.detailMachineId && state.detailSource === "tree");
-      const showingNode = Boolean(!showingDetail && state.activeNodeId);
-
-      skillTreeHostEl.hidden = showingDetail || showingNode;
-      nodePanelEl.hidden = !showingNode;
-      treeDetailPaneEl.hidden = !showingDetail;
-
-      if (showingDetail) {
-        const backLabel = state.activeNodeId
-          ? `Volver a ${treeNodeById.get(state.activeNodeId)?.label || "la rama"}`
-          : "Volver al árbol";
-        renderDetail(machinesById.get(state.detailMachineId), treeDetailPaneEl, backLabel);
-      } else if (showingNode) {
-        treeDetailPaneEl.replaceChildren();
-        renderNodePanel();
-      } else {
-        nodePanelEl.replaceChildren();
-        treeDetailPaneEl.replaceChildren();
-        renderSkillTree();
-      }
-    }
-
-    function render() {
+    function render(resetModalScroll = false) {
       renderHeaderProgress();
       tabButtons.forEach((btn) => {
         btn.setAttribute("aria-selected", String(btn.dataset.view === state.view));
@@ -1207,18 +1678,30 @@
       viewCatalogEl.hidden = state.view !== "catalog";
 
       if (state.view === "tree") {
-        renderTreeView();
+        renderSkillTree();
       } else {
         renderCatalog();
       }
+      renderInspector(resetModalScroll);
     }
 
     // === STATE MUTATIONS ===
+    function highlightUnlockedNodes(nodes) {
+      if (!nodes.length) return;
+      recentlyUnlockedIds = new Set(nodes.map((n) => n.id));
+      clearTimeout(unlockAnimTimer);
+      unlockAnimTimer = setTimeout(() => {
+        recentlyUnlockedIds.clear();
+        skillTreeHostEl.querySelectorAll(".is-newly-unlocked").forEach((el) => el.classList.remove("is-newly-unlocked"));
+      }, 1100);
+    }
+
     function setMachineDone(id, completed) {
       const evalBefore = completed ? evaluateTree(state.done) : null;
 
       if (completed) {
         state.done.add(id);
+        if (activeSession.machineId === id) flushActiveSession(true);
       } else {
         state.done.delete(id);
         state.hints.delete(id);
@@ -1236,11 +1719,15 @@
         }
       }
 
+      if (newlyUnlockedNodes.length) {
+        highlightUnlockedNodes(newlyUnlockedNodes);
+      }
+
       saveProgress();
-      render();
+      render(false);
 
       if (newlyUnlockedNodes.length) {
-        const names = newlyUnlockedNodes.map((n) => n.label).join(", ");
+        const names = formatListEs(newlyUnlockedNodes.map((n) => n.label));
         const first = newlyUnlockedNodes[0];
         showToast(
           newlyUnlockedNodes.length === 1
@@ -1249,8 +1736,8 @@
           "Ver en el árbol",
           () => {
             state.view = "tree";
-            state.activeNodeId = null;
-            state.detailMachineId = null;
+            highlightUnlockedNodes(newlyUnlockedNodes);
+            closeInspector(false);
             render();
             requestAnimationFrame(() => {
               skillTreeHostEl.querySelector(`[data-tree-node="${first.id}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1259,7 +1746,7 @@
         );
       }
 
-      const detailBtn = document.querySelector(`[data-toggle-done][data-id="${id}"]`);
+      const detailBtn = inspectorContentEl.querySelector(`[data-toggle-done][data-id="${id}"]`);
       const nodeChk = document.getElementById(`nchk-${id}`);
       const listChk = document.getElementById(`chk-${id}`);
       const focusTarget = (detailBtn?.getClientRects().length && detailBtn)
@@ -1274,11 +1761,24 @@
       if (mode === "hint") state.hints.add(id);
       else state.hints.delete(id);
       saveProgress();
-      render();
-      document.querySelector(`[data-solve-mode="${mode}"][data-id="${id}"]`)?.focus({ preventScroll: true });
+      render(false);
+      inspectorContentEl.querySelector(`[data-solve-mode="${mode}"][data-id="${id}"]`)?.focus({ preventScroll: true });
     }
 
     function handleNoteInput(e) {
+      const branchInput = e.target.closest?.("[data-branch-search]");
+      if (branchInput) {
+        state.nodeSearch = branchInput.value;
+        const pos = branchInput.selectionStart;
+        renderInspector(false);
+        const nextInput = inspectorContentEl.querySelector("[data-branch-search]");
+        if (nextInput) {
+          nextInput.focus({ preventScroll: true });
+          if (typeof pos === "number") nextInput.setSelectionRange(pos, pos);
+        }
+        return;
+      }
+
       const ta = e.target.closest?.("[data-note-id]");
       if (!ta) return;
       const id = ta.dataset.noteId;
@@ -1298,20 +1798,34 @@
       state.level = "all";
       state.origin = "all";
       state.pendingOnly = false;
+      state.hintOnly = false;
+      state.notedOnly = false;
       searchEl.value = "";
       catFilterEl.value = "all";
       levelFilterEl.value = "all";
       originFilterEl.value = "all";
       pendingBtn.setAttribute("aria-pressed", "false");
+      hintOnlyBtn.setAttribute("aria-pressed", "false");
+      notedOnlyBtn.setAttribute("aria-pressed", "false");
       render();
     }
 
     // === EVENT LISTENERS ===
+    activeTimerPillEl.addEventListener("click", () => {
+      if (!activeSession.machineId || !machinesById.has(activeSession.machineId)) return;
+      lastModalTrigger = activeTimerPillEl;
+      state.activeNodeId = null;
+      state.detailMachineId = activeSession.machineId;
+      renderInspector(true);
+      inspectorModalEl.querySelector("[data-close-modal]")?.focus({ preventScroll: true });
+    });
+
     tabButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         state.view = btn.dataset.view;
+        state.activeNodeId = null;
+        state.nodeSearch = "";
         state.detailMachineId = null;
-        if (state.view === "tree") state.activeNodeId = null;
         setMenuOpen(false);
         render();
       });
@@ -1334,10 +1848,41 @@
       if (state.menuOpen && !e.target.closest(".topbar-end")) setMenuOpen(false);
     });
 
-    // Skill Tree clicks
+    // Skill Tree hover/focus tooltips
+    skillTreeHostEl.addEventListener("pointerover", (e) => {
+      if (e.pointerType === "touch") return;
+      const btn = e.target.closest("[data-tree-node]");
+      if (btn) showTreeTooltip(btn);
+    });
+    skillTreeHostEl.addEventListener("pointerout", (e) => {
+      const fromBtn = e.target.closest("[data-tree-node]");
+      if (!fromBtn) return;
+      if (e.relatedTarget && fromBtn.contains(e.relatedTarget)) return;
+      hideTreeTooltip();
+    });
+    skillTreeHostEl.addEventListener("focusin", (e) => {
+      const btn = e.target.closest("[data-tree-node]");
+      if (btn) showTreeTooltip(btn);
+    });
+    skillTreeHostEl.addEventListener("focusout", (e) => {
+      if (e.target.closest("[data-tree-node]")) hideTreeTooltip();
+    });
+
+    // Skill Tree clicks -> jump frontier OR open floating Skill Window / Boss Codex
     skillTreeHostEl.addEventListener("click", (e) => {
+      const jumpBtn = e.target.closest("[data-jump-frontier]");
+      if (jumpBtn) {
+        const target = skillTreeHostEl.querySelector(`[data-tree-node="${jumpBtn.dataset.jumpFrontier}"]`);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          target.focus({ preventScroll: true });
+        }
+        return;
+      }
+
       const btn = e.target.closest("[data-tree-node]");
       if (!btn) return;
+      hideTreeTooltip();
       const nodeId = btn.dataset.treeNode;
       const evalById = evaluateTree();
       const ev = evalById.get(nodeId);
@@ -1348,92 +1893,99 @@
           .filter((pid) => !evalById.get(pid)?.isCompleted)
           .map((pid) => treeNodeById.get(pid)?.label)
           .filter(Boolean);
-        showToast(`Completa ${missingParents.join(" y ")} para desbloquear ${ev.node.label}.`);
+        showToast(`Completa ${formatListEs(missingParents)} para desbloquear ${ev.node.label}.`);
         return;
       }
 
+      lastModalTrigger = btn;
+      state.nodeSearch = "";
       if (ev.node.kind === "boss" && ev.node.machines.length === 1) {
         state.activeNodeId = null;
         state.detailMachineId = ev.node.machines[0];
         state.detailSource = "tree";
-        render();
-        window.scrollTo(0, 0);
-        treeDetailPaneEl.querySelector("[data-close-detail]")?.focus({ preventScroll: true });
-        return;
+      } else {
+        state.activeNodeId = nodeId;
+        state.detailMachineId = null;
+        state.detailSource = "tree";
       }
-
-      state.activeNodeId = nodeId;
-      state.detailMachineId = null;
-      render();
-      window.scrollTo(0, 0);
-      nodePanelEl.querySelector("[data-close-node]")?.focus({ preventScroll: true });
+      renderInspector(true);
+      inspectorModalEl.querySelector("[data-close-modal]")?.focus({ preventScroll: true });
     });
 
-    // Node Panel interactions
-    nodePanelEl.addEventListener("click", (e) => {
-      if (e.target.closest("[data-close-node]")) {
-        const prevNode = state.activeNodeId;
-        state.activeNodeId = null;
-        render();
-        requestAnimationFrame(() => {
-          skillTreeHostEl.querySelector(`[data-tree-node="${prevNode}"]`)?.focus({ preventScroll: true });
-        });
+    // Floating Inspector Modal interactions
+    inspectorBackdropEl.addEventListener("click", (e) => {
+      if (e.target === inspectorBackdropEl) {
+        closeInspector();
+      }
+    });
+
+    inspectorContentEl.addEventListener("click", (e) => {
+      if (e.target.closest("[data-close-modal]")) {
+        closeInspector();
+        return;
+      }
+      if (e.target.closest("[data-back-to-node]")) {
+        state.detailMachineId = null;
+        renderInspector(true);
+        inspectorModalEl.querySelector("[data-close-modal]")?.focus({ preventScroll: true });
         return;
       }
       if (e.target.closest("[data-stop-select]")) return;
+
+      const copyBtn = e.target.closest("[data-copy-md]");
+      if (copyBtn) {
+        const m = machinesById.get(copyBtn.dataset.copyMd);
+        if (m) {
+          copyTextToClipboard(buildMachineMarkdown(m)).then(() => {
+            showToast(`Plantilla Markdown de ${m.name} copiada.`);
+          });
+        }
+        return;
+      }
+      const timerBtn = e.target.closest("[data-toggle-timer]");
+      if (timerBtn) {
+        toggleSessionTimer(timerBtn.dataset.toggleTimer);
+        return;
+      }
+      const resetTimerBtn = e.target.closest("[data-reset-timer]");
+      if (resetTimerBtn) {
+        resetSessionTimer(resetTimerBtn.dataset.resetTimer);
+        showToast("Cronómetro de sesión reiniciado.");
+        return;
+      }
+
       const openBtn = e.target.closest("[data-open-machine]");
-      if (openBtn) {
+      if (openBtn && machinesById.has(openBtn.dataset.openMachine)) {
         state.detailMachineId = openBtn.dataset.openMachine;
-        state.detailSource = "tree";
-        render();
-        window.scrollTo(0, 0);
-        treeDetailPaneEl.querySelector("[data-close-detail]")?.focus({ preventScroll: true });
+        renderInspector(true);
+        inspectorModalEl.querySelector("[data-back-to-node], [data-close-modal]")?.focus({ preventScroll: true });
+        return;
+      }
+      const altBtn = e.target.closest("[data-open-alt]");
+      if (altBtn && machinesById.has(altBtn.dataset.openAlt)) {
+        state.detailMachineId = altBtn.dataset.openAlt;
+        renderInspector(true);
+        inspectorModalEl.querySelector("[data-back-to-node], [data-close-modal]")?.focus({ preventScroll: true });
+        return;
+      }
+      const solveBtn = e.target.closest("[data-solve-mode]");
+      if (solveBtn) {
+        setSolveMode(solveBtn.dataset.id, solveBtn.dataset.solveMode);
+        return;
+      }
+      const toggleBtn = e.target.closest("[data-toggle-done]");
+      if (toggleBtn) {
+        const id = toggleBtn.dataset.id;
+        setMachineDone(id, !state.done.has(id));
       }
     });
 
-    nodePanelEl.addEventListener("change", (e) => {
+    inspectorContentEl.addEventListener("change", (e) => {
       if (!e.target.matches(".node-machine-check")) return;
       setMachineDone(e.target.dataset.id, e.target.checked);
     });
 
-    // Detail pane interactions (shared helper for Tree detail & Catalog detail)
-    function attachDetailListeners(host, onClose) {
-      host.addEventListener("click", (e) => {
-        if (e.target.closest("[data-close-detail]")) {
-          onClose();
-          return;
-        }
-        const altBtn = e.target.closest("[data-open-alt]");
-        if (altBtn && machinesById.has(altBtn.dataset.openAlt)) {
-          state.detailMachineId = altBtn.dataset.openAlt;
-          render();
-          window.scrollTo(0, 0);
-          host.querySelector("[data-close-detail]")?.focus({ preventScroll: true });
-          return;
-        }
-        const solveBtn = e.target.closest("[data-solve-mode]");
-        if (solveBtn) {
-          setSolveMode(solveBtn.dataset.id, solveBtn.dataset.solveMode);
-          return;
-        }
-        const toggleBtn = e.target.closest("[data-toggle-done]");
-        if (toggleBtn) {
-          const id = toggleBtn.dataset.id;
-          setMachineDone(id, !state.done.has(id));
-        }
-      });
-      host.addEventListener("input", handleNoteInput);
-    }
-
-    attachDetailListeners(treeDetailPaneEl, () => {
-      state.detailMachineId = null;
-      render();
-    });
-
-    attachDetailListeners(catalogDetailPaneEl, () => {
-      state.detailMachineId = null;
-      render();
-    });
+    inspectorContentEl.addEventListener("input", handleNoteInput);
 
     // Catalog interactions
     roadmapEl.addEventListener("change", (e) => {
@@ -1447,13 +1999,14 @@
         return;
       }
       if (e.target.closest("[data-stop-select]")) return;
-      const row = e.target.closest(".machine-row");
-      if (row) {
-        state.detailMachineId = row.dataset.rowId;
+      const openBtn = e.target.closest(".machine-open");
+      if (openBtn && machinesById.has(openBtn.dataset.machine)) {
+        lastModalTrigger = openBtn;
+        state.activeNodeId = null;
+        state.detailMachineId = openBtn.dataset.machine;
         state.detailSource = "catalog";
-        render();
-        window.scrollTo(0, 0);
-        catalogDetailPaneEl.querySelector("[data-close-detail]")?.focus({ preventScroll: true });
+        renderInspector(true);
+        inspectorModalEl.querySelector("[data-close-modal]")?.focus({ preventScroll: true });
       }
     });
 
@@ -1470,21 +2023,44 @@
     catFilterEl.addEventListener("change", (e) => { state.page = 0; state.cat = e.target.value; render(); });
     levelFilterEl.addEventListener("change", (e) => { state.page = 0; state.level = e.target.value; render(); });
     originFilterEl.addEventListener("change", (e) => { state.page = 0; state.origin = e.target.value; render(); });
-    pendingBtn.addEventListener("click", () => { state.page = 0; state.pendingOnly = !state.pendingOnly; render(); });
+    pendingBtn.addEventListener("click", () => {
+      state.page = 0;
+      state.pendingOnly = !state.pendingOnly;
+      if (state.pendingOnly) state.hintOnly = false;
+      render();
+    });
+    hintOnlyBtn.addEventListener("click", () => {
+      state.page = 0;
+      state.hintOnly = !state.hintOnly;
+      if (state.hintOnly) state.pendingOnly = false;
+      render();
+    });
+    notedOnlyBtn.addEventListener("click", () => {
+      state.page = 0;
+      state.notedOnly = !state.notedOnly;
+      render();
+    });
     clearAllFiltersBtn.addEventListener("click", resetAllFilters);
 
-    // Export / Import JSON (v3)
+    // Export / Import JSON (v4) + Export Markdown Summary (.md)
     exportBtn.addEventListener("click", () => {
+      flushActiveSession(false);
       const cleanNotes = {};
       Object.entries(state.notes).forEach(([id, txt]) => {
         if (typeof txt === "string" && txt.trim()) cleanNotes[id] = txt;
       });
+      const cleanTimes = {};
+      Object.entries(state.times).forEach(([id, sec]) => {
+        const n = Math.floor(Number(sec));
+        if (Number.isFinite(n) && n > 0) cleanTimes[id] = n;
+      });
       const payload = {
-        version: 3,
+        version: 4,
         exportedAt: new Date().toISOString(),
         done: [...state.done],
         hints: [...state.hints].filter((id) => state.done.has(id)),
-        notes: cleanNotes
+        notes: cleanNotes,
+        times: cleanTimes
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -1494,7 +2070,21 @@
       a.click();
       URL.revokeObjectURL(url);
       setMenuOpen(false);
-      showToast("Progreso y notas exportados en JSON.");
+      showToast("Respaldo JSON exportado con notas y tiempos.");
+    });
+
+    exportMdBtn.addEventListener("click", () => {
+      flushActiveSession(false);
+      const md = buildProgressSummaryMarkdown();
+      const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ruta-cpts-oscp-resumen.md";
+      a.click();
+      URL.revokeObjectURL(url);
+      setMenuOpen(false);
+      showToast("Resumen de progreso exportado en Markdown.");
     });
 
     importBtn.addEventListener("click", () => { setMenuOpen(false); importFileEl.click(); });
@@ -1504,6 +2094,7 @@
       try {
         const data = JSON.parse(await file.text());
         if (!data || !Array.isArray(data.done)) throw new Error("Formato inválido");
+        flushActiveSession(true);
         state.done = new Set(data.done.filter((id) => machinesById.has(id)));
         state.hints = new Set(Array.isArray(data.hints) ? data.hints.filter((id) => machinesById.has(id) && state.done.has(id)) : []);
         const restoredNotes = {};
@@ -1512,12 +2103,19 @@
             if (machinesById.has(id) && typeof txt === "string" && txt.trim()) restoredNotes[id] = txt;
           });
         }
+        const restoredTimes = {};
+        if (data.times && typeof data.times === "object") {
+          Object.entries(data.times).forEach(([id, sec]) => {
+            const n = Math.floor(Number(sec));
+            if (machinesById.has(id) && Number.isFinite(n) && n > 0) restoredTimes[id] = n;
+          });
+        }
         state.notes = restoredNotes;
-        state.activeNodeId = null;
-        state.detailMachineId = null;
+        state.times = restoredTimes;
+        closeInspector(false);
         saveProgress();
         render();
-        showToast("Progreso y notas restaurados correctamente.");
+        showToast("Respaldo restaurado correctamente.");
       } catch {
         showToast("Selecciona un respaldo de progreso válido.");
       } finally {
@@ -1528,21 +2126,24 @@
     // Safe two-step reset with Undo
     resetBtn.addEventListener("click", () => {
       const hasNotes = Object.values(state.notes).some((v) => v && v.trim());
-      if (state.done.size === 0 && state.hints.size === 0 && !hasNotes) return;
+      const hasTimes = Object.values(state.times).some((v) => v > 0);
+      if (state.done.size === 0 && state.hints.size === 0 && !hasNotes && !hasTimes) return;
       if (!state.confirmReset) {
         state.confirmReset = true;
         resetLabel.textContent = "Confirmar reinicio";
         resetTimer = setTimeout(clearResetConfirm, 4000);
         return;
       }
+      flushActiveSession(true);
       const prevDone = [...state.done];
       const prevHints = [...state.hints];
       const prevNotes = { ...state.notes };
+      const prevTimes = { ...state.times };
       state.done.clear();
       state.hints.clear();
       state.notes = {};
-      state.activeNodeId = null;
-      state.detailMachineId = null;
+      state.times = {};
+      closeInspector(false);
       saveProgress();
       setMenuOpen(false);
       render();
@@ -1550,20 +2151,39 @@
         state.done = new Set(prevDone);
         state.hints = new Set(prevHints);
         state.notes = prevNotes;
+        state.times = prevTimes;
         saveProgress();
         render();
       });
     });
 
-    // Keyboard shortcuts
+    // Keyboard shortcuts + Modal Focus Trap (#9)
     document.addEventListener("keydown", (e) => {
+      if (e.key === "Tab" && !inspectorBackdropEl.hidden) {
+        const focusables = [...inspectorModalEl.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )].filter((el) => el.offsetParent !== null || el.getClientRects().length > 0);
+        if (focusables.length) {
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && (document.activeElement === first || !inspectorModalEl.contains(document.activeElement))) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && (document.activeElement === last || !inspectorModalEl.contains(document.activeElement))) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+        return;
+      }
+
       const tag = document.activeElement?.tagName;
       const isTextInput = tag === "INPUT" || tag === "TEXTAREA";
 
       if (e.key === "/" && !isTextInput && !e.metaKey && !e.ctrlKey && !e.altKey) {
         setMenuOpen(false);
+        closeInspector(false);
         state.view = "catalog";
-        state.detailMachineId = null;
         render();
         e.preventDefault();
         searchEl.focus();
@@ -1575,19 +2195,28 @@
           document.activeElement.blur();
           return;
         }
+        if (tag === "INPUT" && document.activeElement?.matches("[data-branch-search]")) {
+          if (state.nodeSearch) {
+            state.nodeSearch = "";
+            renderInspector(false);
+            inspectorContentEl.querySelector("[data-branch-search]")?.focus({ preventScroll: true });
+          } else {
+            document.activeElement.blur();
+          }
+          return;
+        }
         if (state.menuOpen) {
           setMenuOpen(false);
           menuToggleBtn.focus();
           return;
         }
-        if (state.detailMachineId) {
+        if (state.detailMachineId && state.activeNodeId) {
           state.detailMachineId = null;
-          render();
+          renderInspector(true);
           return;
         }
-        if (state.view === "tree" && state.activeNodeId) {
-          state.activeNodeId = null;
-          render();
+        if (state.detailMachineId || state.activeNodeId) {
+          closeInspector();
           return;
         }
         if (document.activeElement === searchEl) {
