@@ -1,0 +1,784 @@
+
+
++===================================+
+|                                   |
+|   CVE-2016-10924 PID Bruteforce   |
+|             @rvizx9               |
+|                                   |
++===================================+
+
+
+proc/sched_debug  :   Sched Debug Version: v0.11, 5.4.0-80-generic #90-Ubuntu
+ktime                                   : 2797801.797407
+sched_clk                               : 2797880.955616
+cpu_clk                                 : 2797827.332775
+jiffies                                 : 4295591732
+sched_clock_stable()                    : 1
+
+sysctl_sched
+  .sysctl_sched_latency                    : 12.000000
+  .sysctl_sched_min_granularity            : 1.500000
+  .sysctl_sched_wakeup_granularity         : 2.000000
+  .sysctl_sched_child_runs_first           : 0
+  .sysctl_sched_features                   : 2059067
+  .sysctl_sched_tunable_scaling            : 1 (logarithmic)
+
+cpu#0, 2445.405 MHz
+  .nr_running                    : 2
+  .nr_switches                   : 1910786
+  .nr_load_updates               : 0
+  .nr_uninterruptible            : 6
+  .next_balance                  : 4295.591726
+  .curr->pid                     : 9049
+  .clock                         : 2797828.229968
+  .clock_task                    : 2797828.229968
+  .avg_idle                      : 1000000
+  .max_idle_balance_cost         : 500000
+
+cfs_rq[0]:/autogroup-80
+  .exec_clock                    : 0.000000
+  .MIN_vruntime                  : 6841.989463
+  .min_vruntime                  : 6842.311000
+  .max_vruntime                  : 6841.989463
+  .spread                        : 0.000000
+  .spread0                       : -186864.879531
+  .nr_spread_over                : 0
+  .nr_running                    : 2
+  .load                          : 2097152
+  .runnable_weight               : 2097152
+  .load_avg                      : 558
+  .runnable_load_avg             : 2
+  .util_avg                      : 134
+  .util_est_enqueued             : 0
+  .removed.load_avg              : 0
+  .removed.util_avg              : 0
+  .removed.runnable_sum          : 0
+  .tg_load_avg_contrib           : 558
+  .tg_load_avg                   : 1425
+  .throttled                     : 0
+  .throttle_count                : 0
+  .se->exec_start                : 2797828.229968
+  .se->vruntime                  : 193707.190531
+  .se->sum_exec_runtime          : 159446.547864
+  .se->load.weight               : 736701
+  .se->runnable_weight           : 736701
+  .se->avg.load_avg              : 120
+  .se->avg.util_avg              : 134
+  .se->avg.runnable_load_avg     : 120
+
+cfs_rq[0]:/autogroup-81
+  .exec_clock                    : 0.000000
+  .MIN_vruntime                  : 0.000001
+  .min_vruntime                  : 1169.001893
+  .max_vruntime                  : 0.000001
+  .spread                        : 0.000000
+  .spread0                       : -192538.188638
+  .nr_spread_over                : 0
+  .nr_running                    : 0
+  .load                          : 0
+  .runnable_weight               : 0
+  .load_avg                      : 1
+  .runnable_load_avg             : 0
+  .util_avg                      : 0
+  .util_est_enqueued             : 0
+  .removed.load_avg              : 0
+  .removed.util_avg              : 0
+  .removed.runnable_sum          : 0
+  .tg_load_avg_contrib           : 1
+  .tg_load_avg                   : 1
+  .throttled                     : 0
+  .throttle_count                : 0
+  .se->exec_start                : 2797795.571326
+  .se->vruntime                  : 193694.017499
+  .se->sum_exec_runtime          : 3067.792042
+  .se->load.weight               : 2
+  .se->runnable_weight           : 2
+  .se->avg.load_avg              : 0
+  .se->avg.util_avg              : 0
+  .se->avg.runnable_load_avg     : 0
+
+cfs_rq[0]:/autogroup-69
+  .exec_clock                    : 0.000000
+  .MIN_vruntime                  : 0.000001
+  .min_vruntime                  : 18143.650416
+  .max_vruntime                  : 0.000001
+  .spread                        : 0.000000
+  .spread0                       : -175563.540115
+  .nr_spread_over                : 0
+  .nr_running                    : 0
+  .load                          : 0
+  .runnable_weight               : 0
+  .load_avg                      : 23
+  .runnable_load_avg             : 0
+  .util_avg                      : 11
+  .util_est_enqueued             : 0
+  .removed.load_avg              : 0
+  .removed.util_avg              : 0
+  .removed.runnable_sum          : 0
+  .tg_load_avg_contrib           : 23
+  .tg_load_avg                   : 23
+  .throttled                     : 0
+  .throttle_count                : 0
+  .se->exec_start                : 2797641.824222
+  .se->vruntime                  : 193676.981269
+  .se->sum_exec_runtime          : 3254.807161
+  .se->load.weight               : 1045512
+  .se->runnable_weight           : 2
+  .se->avg.load_avg              : 22
+  .se->avg.util_avg              : 11
+  .se->avg.runnable_load_avg     : 0
+
+cfs_rq[0]:/
+  .exec_clock                    : 0.000000
+  .MIN_vruntime                  : 0.000001
+  .min_vruntime                  : 193707.190531
+  .max_vruntime                  : 0.000001
+  .spread                        : 0.000000
+  .spread0                       : 0.000000
+  .nr_spread_over                : 0
+  .nr_running                    : 1
+  .load                          : 736701
+  .runnable_weight               : 736701
+  .load_avg                      : 144
+  .runnable_load_avg             : 120
+  .util_avg                      : 149
+  .util_est_enqueued             : 20
+  .removed.load_avg              : 0
+  .removed.util_avg              : 0
+  .removed.runnable_sum          : 0
+  .tg_load_avg_contrib           : 0
+  .tg_load_avg                   : 0
+  .throttled                     : 0
+  .throttle_count                : 0
+
+rt_rq[0]:
+  .rt_nr_running                 : 0
+  .rt_nr_migratory               : 0
+  .rt_throttled                  : 0
+  .rt_time                       : 0.110879
+  .rt_runtime                    : 950.000000
+
+dl_rq[0]:
+  .dl_nr_running                 : 0
+  .dl_nr_migratory               : 0
+  .dl_bw->bw                     : 996147
+  .dl_bw->total_bw               : 0
+
+runnable tasks:
+ S           task   PID         tree-key  switches  prio     wait-time             sum-exec        sum-sleep
+-----------------------------------------------------------------------------------------------------------
+ S       kthreadd     2    154246.880664       286   120         0.000000         5.351413         0.000000 0 0 /
+ I     rcu_par_gp     4        15.980809         2   100         0.000000         0.005059         0.000000 0 0 /
+ I   kworker/0:0H     6      2295.005295         4   100         0.000000         0.021331         0.000000 0 0 /
+ I   mm_percpu_wq     9        22.056895         2   100         0.000000         0.006171         0.000000 0 0 /
+ S    ksoftirqd/0    10    193693.661945     63863   120         0.000000       666.337451         0.000000 0 0 /
+ I      rcu_sched    11    193696.470295    224253   120         0.000000      1714.526509         0.000000 0 0 /
+ S    migration/0    12         0.000000       852     0         0.000000         9.976220         0.000000 0 0 /
+ S  idle_inject/0    13         0.000000         3    49         0.000000         0.015339         0.000000 0 0 /
+ S        cpuhp/0    14      4423.503020         9   120         0.000000         0.121630         0.000000 0 0 /
+ I    kworker/0:2    25    193684.515825     22432   120         0.000000      1216.523082         0.000000 0 0 /
+ S        kswapd0    90       905.070772         3   120         0.000000         0.096952         0.000000 0 0 /
+ S  irq/24-pciehp    94         0.000000         3    49         0.000000         0.058029         0.000000 0 0 /
+ S  irq/26-pciehp    96         0.000000         3    49         0.000000         0.063911         0.000000 0 0 /
+ S  irq/28-pciehp    98         0.000000         3    49         0.000000         0.041137         0.000000 0 0 /
+ S  irq/30-pciehp   100         0.000000         3    49         0.000000         0.049122         0.000000 0 0 /
+ S  irq/32-pciehp   102         0.000000         3    49         0.000000         0.049224         0.000000 0 0 /
+ S  irq/34-pciehp   104         0.000000         3    49         0.000000         0.048942         0.000000 0 0 /
+ S  irq/36-pciehp   106         0.000000         3    49         0.000000         0.061408         0.000000 0 0 /
+ S  irq/38-pciehp   108         0.000000         3    49         0.000000         0.044663         0.000000 0 0 /
+ S  irq/40-pciehp   110         0.000000         3    49         0.000000         0.053722         0.000000 0 0 /
+ S  irq/42-pciehp   112         0.000000         3    49         0.000000         0.042120         0.000000 0 0 /
+ S  irq/44-pciehp   114         0.000000         3    49         0.000000         0.071354         0.000000 0 0 /
+ S  irq/46-pciehp   116         0.000000         3    49         0.000000         0.044813         0.000000 0 0 /
+ S  irq/48-pciehp   118         0.000000         3    49         0.000000         0.063061         0.000000 0 0 /
+ S  irq/50-pciehp   120         0.000000         3    49         0.000000         0.048451         0.000000 0 0 /
+ S  irq/52-pciehp   122         0.000000         3    49         0.000000         0.044042         0.000000 0 0 /
+ S  irq/54-pciehp   124         0.000000         3    49         0.000000         0.050636         0.000000 0 0 /
+ S      scsi_eh_0   127       962.349240         4   120         0.000000        11.366339         0.000000 0 0 /
+ S      scsi_eh_1   129       962.370940         4   120         0.000000        11.263192         0.000000 0 0 /
+ Ivfio-irqfd-clea   131       906.750109         2   100         0.000000         0.009839         0.000000 0 0 /
+ I  ipv6_addrconf   134       915.164079         2   100         0.000000         0.034034         0.000000 0 0 /
+ I          kstrp   143       932.178641         2   100         0.000000         0.021732         0.000000 0 0 /
+ I kworker/u257:0   146       939.270356         2   100         0.000000         0.017082         0.000000 0 0 /
+ Icharger_manager   159       957.301720         2   100         0.000000         0.019446         0.000000 0 0 /
+ I     mpt_poll_0   199      1563.437827         2   100         0.000000         0.010700         0.000000 0 0 /
+ S      scsi_eh_2   201      2241.231581        25   120         0.000000         0.750611         0.000000 0 0 /
+ I         cryptd   202      1665.956993         2   100         0.000000         0.006091         0.000000 0 0 /
+ I     scsi_tmf_2   213      1759.147497         2   100         0.000000         0.007314         0.000000 0 0 /
+ S      scsi_eh_3   215      2241.826828        25   120         0.000000         1.273773         0.000000 0 0 /
+ I     scsi_tmf_3   219      1786.381597         2   100         0.000000         0.006383         0.000000 0 0 /
+ S      scsi_eh_5   229      2241.314221        25   120         0.000000         0.763841         0.000000 0 0 /
+ I     scsi_tmf_5   232      1930.701666         2   100         0.000000         0.008466         0.000000 0 0 /
+ S      scsi_eh_7   245      2241.214027        25   120         0.000000         0.692091         0.000000 0 0 /
+ S      scsi_eh_8   247      2241.493787        25   120         0.000000         1.008106         0.000000 0 0 /
+ S     scsi_eh_10   251      2241.164743        25   120         0.000000         1.210457         0.000000 0 0 /
+ S     scsi_eh_12   255      2241.348809        25   120         0.000000         0.787108         0.000000 0 0 /
+ S     scsi_eh_14   259      2241.615305        25   120         0.000000         1.045369         0.000000 0 0 /
+ S     scsi_eh_17   265      2241.274660        25   120         0.000000         0.704199         0.000000 0 0 /
+ S     scsi_eh_18   267      2241.509470        25   120         0.000000         0.928122         0.000000 0 0 /
+ S     scsi_eh_19   269      2241.311659        25   120         0.000000         0.733777         0.000000 0 0 /
+ S     scsi_eh_20   272      2241.680920        25   120         0.000000         1.104450         0.000000 0 0 /
+ S     scsi_eh_21   274      2241.655664        25   120         0.000000         1.082941         0.000000 0 0 /
+ S     scsi_eh_22   276      2241.549814        25   120         0.000000         1.026034         0.000000 0 0 /
+ I    scsi_tmf_22   277      2066.402493         2   100         0.000000         0.020909         0.000000 0 0 /
+ I    scsi_tmf_23   279      2082.195278         2   100         0.000000         0.006331         0.000000 0 0 /
+ I    scsi_tmf_24   281      2090.199118         2   100         0.000000         0.004427         0.000000 0 0 /
+ S     scsi_eh_25   282      2241.308872        25   120         0.000000         1.543813         0.000000 0 0 /
+ I    scsi_tmf_25   283      2098.202337         2   100         0.000000         0.004698         0.000000 0 0 /
+ I    scsi_tmf_26   285      2106.205581         2   100         0.000000         0.003477         0.000000 0 0 /
+ S     scsi_eh_27   286      2241.072388        25   120         0.000000         0.497613         0.000000 0 0 /
+ I    scsi_tmf_27   287      2114.208385         2   100         0.000000         0.003368         0.000000 0 0 /
+ S     scsi_eh_28   288      2241.366799        25   120         0.000000         0.810410         0.000000 0 0 /
+ I    scsi_tmf_28   289      2122.211156         2   100         0.000000         0.004427         0.000000 0 0 /
+ S  irq/16-vmwgfx   290         0.000000      9626    49         0.000000       176.779762         0.000000 0 0 /
+ I       ttm_swap   292      2134.217094         2   100         0.000000         0.003977         0.000000 0 0 /
+ I    scsi_tmf_29   293      2126.213036         2   100         0.000000         0.003908         0.000000 0 0 /
+ I    scsi_tmf_30   295      2134.216110         2   100         0.000000         0.005049         0.000000 0 0 /
+ I    scsi_tmf_31   297      2142.222375         2   100         0.000000         0.007765         0.000000 0 0 /
+ Ikworker/u256:29   323    188992.603996      6514   120         0.000000       178.274008         0.000000 0 0 /
+ I       kdmflush   339      2299.047006         2   100         0.000000         0.006962         0.000000 0 0 /
+ I       kdmflush   340      2300.241000         2   100         0.000000         0.007404         0.000000 0 0 /
+ I   kworker/0:1H   346    193622.680599      1576   100         0.000000        26.847571         0.000000 0 0 /
+ S    jbd2/dm-0-8   428    193623.608350      3401   120         0.000000       132.102892         0.000000 0 0 /
+ I   kmpath_rdacd   656      4459.974388         2   100         0.000000         0.004719         0.000000 0 0 /
+ Ikmpath_handlerd   658      4465.976361         2   100         0.000000         0.003295         0.000000 0 0 /
+ S     multipathd   663         0.000000      4517     0         0.000000       807.479120         0.000000 0 0 /autogroup-24
+ S     multipathd   664         0.000000        14     0         0.000000         3.868073         0.000000 0 0 /autogroup-24
+ S     multipathd   665         0.000000         9     0         0.000000         0.198330         0.000000 0 0 /autogroup-24
+ S  VGAuthService   699        11.694420        72   120         0.000000        13.364852         0.000000 0 0 /autogroup-36
+ S       vmtoolsd   770       619.207085       175   120         0.000000         0.961372         0.000000 0 0 /autogroup-35
+ S          gmain   781       619.206785       177   120         0.000000         1.505178         0.000000 0 0 /autogroup-35
+ S       dhclient   712        -7.048576        64   120         0.000000       281.976347         0.000000 0 0 /autogroup-57
+ S       dhclient   724         4.067601         9   120         0.000000         0.232153         0.000000 0 0 /autogroup-57
+ Saccounts-daemon   716        20.259245        80   120         0.000000        11.136678         0.000000 0 0 /autogroup-38
+ S          gmain   733        94.692751      2709   120         0.000000       137.793839         0.000000 0 0 /autogroup-38
+ S          gdbus   779        21.014861        48   120         0.000000         4.441740         0.000000 0 0 /autogroup-38
+ S    dbus-daemon   717        45.415234       705   120         0.000000        74.901801         0.000000 0 0 /autogroup-37
+ S          gmain   731         2.297353         1   120         0.000000         0.090871         0.000000 0 0 /autogroup-41
+ S      in:imklog   761         2.695926         2   120         0.000000         1.762915         0.000000 0 0 /autogroup-43
+ S  rs:main Q:Reg   762        39.078862      1524   120         0.000000        58.085711         0.000000 0 0 /autogroup-43
+ S        polkitd   838         6.419083       108   120         0.000000         8.677949         0.000000 0 0 /autogroup-55
+ S          gmain   840         2.973023         2   120         0.000000         0.029706         0.000000 0 0 /autogroup-55
+ S          gdbus   842         8.206450        95   120         0.000000         4.790481         0.000000 0 0 /autogroup-55
+ Ssystemd-resolve   894       243.940866      1088   120         0.000000       371.872854         0.000000 0 0 /autogroup-56
+ S           cron   940        19.733244        65   120         0.000000         8.987586         0.000000 0 0 /autogroup-63
+ S             sh   976        19.821470         6   120         0.000000         1.334223         0.000000 0 0 /autogroup-73
+ S         agetty   982        -4.004197         6   120         0.000000         3.158502         0.000000 0 0 /autogroup-85
+ S           sshd   983        18.781731        42   120         0.000000        14.051439         0.000000 0 0 /autogroup-75
+ S       (sd-pam)   986         1.397993         1   120         0.000000         0.180248         0.000000 0 0 /autogroup-77
+ S        apache2   993      6836.010632      4044   120         0.000000      1765.245338         0.000000 0 0 /autogroup-80
+ S     ib_io_wr-1  1025      1162.863404      5661   120         0.000000       107.576916         0.000000 0 0 /autogroup-81
+ S     ib_io_wr-3  1027      1162.853615      5724   120         0.000000        99.889639         0.000000 0 0 /autogroup-81
+ S ib_log_checkpt  1030      1162.929889      2836   120         0.000000       112.200210         0.000000 0 0 /autogroup-81
+ Sib_log_fl_notif  1031      1163.017633     28754   120         0.000000       649.444595         0.000000 0 0 /autogroup-81
+ S   ib_log_flush  1032      1163.029775     28901   120         0.000000       655.786637         0.000000 0 0 /autogroup-81
+ S  ib_log_writer  1034      1163.032159     28770   120         0.000000       706.668289         0.000000 0 0 /autogroup-81
+ S     ib_fts_opt  1045      1161.748786       559   120         0.000000        20.749366         0.000000 0 0 /autogroup-81
+ S   xpl_accept-1  1048      1162.768948      2889   120         0.000000       111.314700         0.000000 0 0 /autogroup-81
+ S  ib_clone_gtid  1053      1169.001893     27944   120         0.000000       917.898138         0.000000 0 0 /autogroup-81
+ S   ib_srv_purge  1054       770.025555      1334   120         0.000000        34.664135         0.000000 0 0 /autogroup-81
+ S   ib_srv_wkr-1  1055       769.952997       603   120         0.000000        35.394797         0.000000 0 0 /autogroup-81
+ S   ib_srv_wkr-2  1056       769.965631       486   120         0.000000        17.555769         0.000000 0 0 /autogroup-81
+ S   ib_srv_wkr-3  1057       769.989847       453   120         0.000000        22.748308         0.000000 0 0 /autogroup-81
+ S       gtid_zip  1062       445.160315         2   120         0.000000         0.183444         0.000000 0 0 /autogroup-81
+ S     connection  1889       843.901994       411   120         0.000000        97.079257         0.000000 0 0 /autogroup-81
+ S     connection  2834       850.996618       204   120         0.000000        39.494400         0.000000 0 0 /autogroup-81
+ S     connection  2836       866.749603       200   120         0.000000        35.364630         0.000000 0 0 /autogroup-81
+ S     connection  2878       852.228622       167   120         0.000000        33.068177         0.000000 0 0 /autogroup-81
+ S     connection  2879       848.634836       121   120         0.000000        22.135512         0.000000 0 0 /autogroup-81
+ S           bash  1986         0.521599         1   120         0.000000         1.768066         0.000000 0 0 /autogroup-103
+ t           true  1991         9.857628         3   120         0.000000         1.021666         0.000000 0 0 /autogroup-103
+ S        apache2  6593      6841.244686      8811   120         0.000000      1238.715244         0.000000 0 0 /autogroup-80
+ S        apache2  6902      6837.160545      8162   120         0.000000      1164.539627         0.000000 0 0 /autogroup-80
+ S        apache2  7453      6840.699106      6604   120         0.000000       948.501777         0.000000 0 0 /autogroup-80
+ S        apache2  7626      6836.349102      6392   120         0.000000       904.817652         0.000000 0 0 /autogroup-80
+ S        apache2  7851      6841.198418      5803   120         0.000000       837.832523         0.000000 0 0 /autogroup-80
+ S        apache2  7883      6838.272624      5961   120         0.000000       847.889722         0.000000 0 0 /autogroup-80
+ S        apache2  7886      6841.875758      5823   120         0.000000       841.597072         0.000000 0 0 /autogroup-80
+ S        apache2  7891      6838.524597      6174   120         0.000000       873.587584         0.000000 0 0 /autogroup-80
+ S        apache2  7978      6836.353791      5310   120         0.000000       763.763568         0.000000 0 0 /autogroup-80
+ I    kworker/0:1  8037    139410.976833         2   120         0.000000         0.003417         0.000000 0 0 /
+ R        apache2  8164      6841.989463      5307   120         0.000000       759.498260         0.000000 0 0 /autogroup-80
+ S        apache2  8206      6841.884249      4955   120         0.000000       710.154254         0.000000 0 0 /autogroup-80
+ S        apache2  8213      6841.734267      4927   120         0.000000       705.777594         0.000000 0 0 /autogroup-80
+ S        apache2  8252      6836.379127      4953   120         0.000000       713.154593         0.000000 0 0 /autogroup-80
+ S        apache2  8267      6841.200584      4512   120         0.000000       643.690885         0.000000 0 0 /autogroup-80
+>R        apache2  8305      6841.897197      4825   120         0.000000       692.495282         0.000000 0 0 /autogroup-80
+ S        apache2  8308      6841.382938      4401   120         0.000000       632.953785         0.000000 0 0 /autogroup-80
+ I kworker/u256:1  8459    193684.383156      1032   120         0.000000        28.305102         0.000000 0 0 /
+ S        apache2  8499      6840.980204      4162   120         0.000000       585.188399         0.000000 0 0 /autogroup-80
+ S        apache2  8679      6841.234568      2846   120         0.000000       418.684839         0.000000 0 0 /autogroup-80
+ S        apache2  8765      6841.788351      2880   120         0.000000       405.902507         0.000000 0 0 /autogroup-80
+ S        apache2  8809      6841.523012      2675   120         0.000000       384.178439         0.000000 0 0 /autogroup-80
+ S        apache2  8810      6841.012679      2405   120         0.000000       353.730330         0.000000 0 0 /autogroup-80
+ S        apache2  8819      6841.120857      2512   120         0.000000       368.785148         0.000000 0 0 /autogroup-80
+ S        apache2  8907      6840.992227      2137   120         0.000000       318.125952         0.000000 0 0 /autogroup-80
+ S        apache2  8913      6841.475509      2229   120         0.000000       327.942850         0.000000 0 0 /autogroup-80
+ S        apache2  8916      6840.639178      2133   120         0.000000       303.661097         0.000000 0 0 /autogroup-80
+ S        apache2  8979      6841.006638      1774   120         0.000000       264.486104         0.000000 0 0 /autogroup-80
+ S        apache2  9009      6841.345764      1794   120         0.000000       259.094646         0.000000 0 0 /autogroup-80
+ S        apache2  9011      6841.859194      1794   120         0.000000       254.426577         0.000000 0 0 /autogroup-80
+ S        apache2  9045      6836.337250      1434   120         0.000000       201.622315         0.000000 0 0 /autogroup-80
+ S        apache2  9048      6841.613858      1501   120         0.000000       215.164793         0.000000 0 0 /autogroup-80
+ S        apache2  9049      6842.038479      1411   120         0.000000       204.926883         0.000000 0 0 /autogroup-80
+ S        apache2  9086      6838.858072      1237   120         0.000000       181.435770         0.000000 0 0 /autogroup-80
+ S        apache2  9090      6842.311000      1370   120         0.000000       199.574408         0.000000 0 0 /autogroup-80
+ S        apache2  9118      6841.028413      1306   120         0.000000       190.596560         0.000000 0 0 /autogroup-80
+ S        apache2  9134      6840.906632      1168   120         0.000000       165.525289         0.000000 0 0 /autogroup-80
+ S        apache2  9156      6841.398786       856   120         0.000000       144.226058         0.000000 0 0 /autogroup-80
+ S        apache2  9165      6841.939564      1147   120         0.000000       158.216622         0.000000 0 0 /autogroup-80
+ S        apache2  9202      6840.801888       928   120         0.000000       137.428101         0.000000 0 0 /autogroup-80
+ S        apache2  9238      6840.897383       634   120         0.000000        94.190386         0.000000 0 0 /autogroup-80
+ S        apache2  9246      6841.226087       712   120         0.000000       105.960921         0.000000 0 0 /autogroup-80
+ S        apache2  9268      6841.023902       515   120         0.000000        81.587755         0.000000 0 0 /autogroup-80
+ S        apache2  9275      6841.344850       427   120         0.000000        63.117884         0.000000 0 0 /autogroup-80
+ S        apache2  9310      6842.105771       394   120         0.000000        58.688526         0.000000 0 0 /autogroup-80
+ S        apache2  9329      6841.425766       294   120         0.000000        44.306730         0.000000 0 0 /autogroup-80
+ S        apache2  9350      6841.738025       174   120         0.000000        29.789149         0.000000 0 0 /autogroup-80
+ S        apache2  9357      6841.617291       199   120         0.000000        34.794576         0.000000 0 0 /autogroup-80
+ S        apache2  9358      6841.131803       201   120         0.000000        30.667929         0.000000 0 0 /autogroup-80
+ S        apache2  9359      6841.628240       193   120         0.000000        30.803421         0.000000 0 0 /autogroup-80
+ S        apache2  9367      6839.330306       140   120         0.000000        21.854242         0.000000 0 0 /autogroup-80
+ S        apache2  9368      6841.613857       185   120         0.000000        26.945059         0.000000 0 0 /autogroup-80
+ S        apache2  9369      6841.384950       187   120         0.000000        28.095726         0.000000 0 0 /autogroup-80
+ S        apache2  9404      6842.227815        43   120         0.000000         5.604894         0.000000 0 0 /autogroup-80
+ S          sleep  9415     18143.650416         1   120         0.000000         0.422322         0.000000 0 0 /autogroup-69
+
+cpu#1, 2445.405 MHz
+  .nr_running                    : 27
+  .nr_switches                   : 2004864
+  .nr_load_updates               : 0
+  .nr_uninterruptible            : -6
+  .next_balance                  : 4295.591741
+  .curr->pid                     : 9401
+  .clock                         : 2797828.637362
+  .clock_task                    : 2797828.637362
+  .avg_idle                      : 1000000
+  .max_idle_balance_cost         : 500000
+
+cfs_rq[1]:/autogroup-81
+  .exec_clock                    : 0.000000
+  .MIN_vruntime                  : 0.000001
+  .min_vruntime                  : 1384.740239
+  .max_vruntime                  : 0.000001
+  .spread                        : 0.000000
+  .spread0                       : -192323.038092
+  .nr_spread_over                : 0
+  .nr_running                    : 0
+  .load                          : 0
+  .runnable_weight               : 0
+  .load_avg                      : 0
+  .runnable_load_avg             : 0
+  .util_avg                      : 0
+  .util_est_enqueued             : 0
+  .removed.load_avg              : 0
+  .removed.util_avg              : 0
+  .removed.runnable_sum          : 0
+  .tg_load_avg_contrib           : 0
+  .tg_load_avg                   : 1
+  .throttled                     : 0
+  .throttle_count                : 0
+  .se->exec_start                : 2797758.208622
+  .se->vruntime                  : 191497.760666
+  .se->sum_exec_runtime          : 3680.586543
+  .se->load.weight               : 2
+  .se->runnable_weight           : 2
+  .se->avg.load_avg              : 0
+  .se->avg.util_avg              : 0
+  .se->avg.runnable_load_avg     : 0
+
+cfs_rq[1]:/autogroup-80
+  .exec_clock                    : 0.000000
+  .MIN_vruntime                  : 6462.225041
+  .min_vruntime                  : 6463.423048
+  .max_vruntime                  : 6463.420981
+  .spread                        : 1.195940
+  .spread0                       : -187244.396887
+  .nr_spread_over                : 0
+  .nr_running                    : 27
+  .load                          : 28311552
+  .runnable_weight               : 28311552
+  .load_avg                      : 1286
+  .runnable_load_avg             : 867
+  .util_avg                      : 159
+  .util_est_enqueued             : 0
+  .removed.load_avg              : 0
+  .removed.util_avg              : 0
+  .removed.runnable_sum          : 0
+  .tg_load_avg_contrib           : 1286
+  .tg_load_avg                   : 1913
+  .throttled                     : 0
+  .throttle_count                : 0
+  .se->exec_start                : 2797828.637362
+  .se->vruntime                  : 191511.042165
+  .se->sum_exec_runtime          : 159852.661670
+  .se->load.weight               : 1025323
+  .se->runnable_weight           : 1025323
+  .se->avg.load_avg              : 211
+  .se->avg.util_avg              : 159
+  .se->avg.runnable_load_avg     : 211
+
+cfs_rq[1]:/autogroup-35
+  .exec_clock                    : 0.000000
+  .MIN_vruntime                  : 0.000001
+  .min_vruntime                  : 1402.653356
+  .max_vruntime                  : 0.000001
+  .spread                        : 0.000000
+  .spread0                       : -192305.166579
+  .nr_spread_over                : 0
+  .nr_running                    : 0
+  .load                          : 0
+  .runnable_weight               : 0
+  .load_avg                      : 5
+  .runnable_load_avg             : 0
+  .util_avg                      : 1
+  .util_est_enqueued             : 0
+  .removed.load_avg              : 0
+  .removed.util_avg              : 0
+  .removed.runnable_sum          : 0
+  .tg_load_avg_contrib           : 5
+  .tg_load_avg                   : 5
+  .throttled                     : 0
+  .throttle_count                : 0
+  .se->exec_start                : 2797827.635533
+  .se->vruntime                  : 191503.874404
+  .se->sum_exec_runtime          : 1323.314096
+  .se->load.weight               : 2
+  .se->runnable_weight           : 2
+  .se->avg.load_avg              : 0
+  .se->avg.util_avg              : 0
+  .se->avg.runnable_load_avg     : 0
+
+cfs_rq[1]:/autogroup-69
+  .exec_clock                    : 0.000000
+  .MIN_vruntime                  : 0.000001
+  .min_vruntime                  : 19307.437283
+  .max_vruntime                  : 0.000001
+  .spread                        : 0.000000
+  .spread0                       : -174400.382652
+  .nr_spread_over                : 0
+  .nr_running                    : 0
+  .load                          : 0
+  .runnable_weight               : 0
+  .load_avg                      : 0
+  .runnable_load_avg             : 0
+  .util_avg                      : 0
+  .util_est_enqueued             : 0
+  .removed.load_avg              : 0
+  .removed.util_avg              : 0
+  .removed.runnable_sum          : 0
+  .tg_load_avg_contrib           : 0
+  .tg_load_avg                   : 21
+  .throttled                     : 0
+  .throttle_count                : 0
+  .se->exec_start                : 2797641.419914
+  .se->vruntime                  : 191480.678634
+  .se->sum_exec_runtime          : 3208.567359
+  .se->load.weight               : 3063
+  .se->runnable_weight           : 2
+  .se->avg.load_avg              : 0
+  .se->avg.util_avg              : 0
+  .se->avg.runnable_load_avg     : 0
+
+cfs_rq[1]:/
+  .exec_clock                    : 0.000000
+  .MIN_vruntime                  : 0.000001
+  .min_vruntime                  : 191511.042165
+  .max_vruntime                  : 0.000001
+  .spread                        : 0.000000
+  .spread0                       : -2196.777770
+  .nr_spread_over                : 0
+  .nr_running                    : 1
+  .load                          : 1025323
+  .runnable_weight               : 1025323
+  .load_avg                      : 211
+  .runnable_load_avg             : 211
+  .util_avg                      : 162
+  .util_est_enqueued             : 339
+  .removed.load_avg              : 0
+  .removed.util_avg              : 0
+  .removed.runnable_sum          : 0
+  .tg_load_avg_contrib           : 0
+  .tg_load_avg                   : 0
+  .throttled                     : 0
+  .throttle_count                : 0
+
+rt_rq[1]:
+  .rt_nr_running                 : 0
+  .rt_nr_migratory               : 0
+  .rt_throttled                  : 0
+  .rt_time                       : 0.013566
+  .rt_runtime                    : 950.000000
+
+dl_rq[1]:
+  .dl_nr_running                 : 0
+  .dl_nr_migratory               : 0
+  .dl_bw->bw                     : 996147
+  .dl_bw->total_bw               : 0
+
+runnable tasks:
+ S           task   PID         tree-key  switches  prio     wait-time             sum-exec        sum-sleep
+-----------------------------------------------------------------------------------------------------------
+ S        systemd     1       960.374700      6193   120         0.000000      2077.325173         0.000000 0 0 /autogroup-2
+ I         rcu_gp     3      1551.394281         5   100         0.000000         0.025007         0.000000 0 0 /
+ S        cpuhp/1    15      2907.309743         9   120         0.000000         0.143037         0.000000 0 0 /
+ S  idle_inject/1    16        -3.000000         3    49         0.000000         0.003246         0.000000 0 0 /
+ S    migration/1    17         0.000000       886     0         0.000000        98.631967         0.000000 0 0 /
+ S    ksoftirqd/1    18    191499.600763     64625   120         0.000000       674.773036         0.000000 0 0 /
+ I   kworker/1:0H    20       820.761902         5   100         0.000000         0.041007         0.000000 0 0 /
+ S      kdevtmpfs    21      3032.106917       188   120         0.000000         2.511261         0.000000 0 0 /
+ I          netns    22         2.951423         2   100         0.000000         0.000000         0.000000 0 0 /
+ Srcu_tasks_kthre    23         2.951423         2   120         0.000000         0.000000         0.000000 0 0 /
+ S        kauditd    24      3025.510233        11   120         0.000000         0.145785         0.000000 0 0 /
+ S     khungtaskd    26    189322.857503        25   120         0.000000         5.241529         0.000000 0 0 /
+ S     oom_reaper    27         9.980012         2   120         0.000000         0.000000         0.000000 0 0 /
+ I      writeback    28         9.980012         2   100         0.000000         0.000000         0.000000 0 0 /
+ S     kcompactd0    29         9.980012         2   120         0.000000         0.000000         0.000000 0 0 /
+ S           ksmd    30         9.980012         2   125         0.000000         0.000000         0.000000 0 0 /
+ S     khugepaged    31         9.980012         2   139         0.000000         0.000000         0.000000 0 0 /
+ I    kintegrityd    78        26.004564         2   100         0.000000         0.006642         0.000000 0 0 /
+ I        kblockd    79        30.013951         2   100         0.000000         0.009388         0.000000 0 0 /
+ I blkcg_punt_bio    80        34.013950         2   100         0.000000         0.000000         0.000000 0 0 /
+ I     tpm_dev_wq    82        40.124353         2   100         0.000000         0.004880         0.000000 0 0 /
+ I        ata_sff    83        40.170222         2   100         0.000000         0.048420         0.000000 0 0 /
+ I             md    84        44.136725         2   100         0.000000         0.012373         0.000000 0 0 /
+ I    edac-poller    85        48.146693         2   100         0.000000         0.009969         0.000000 0 0 /
+ I     devfreq_wq    86        52.146692         2   100         0.000000         0.000000         0.000000 0 0 /
+ S      watchdogd    87         0.000000         2     0         0.000000         0.010750         0.000000 0 0 /
+ Secryptfs-kthrea    91        68.457440         2   120         0.000000         0.028714         0.000000 0 0 /
+ I       kthrotld    93        76.535691         2   100         0.000000         0.025398         0.000000 0 0 /
+ S  irq/25-pciehp    95         0.000000         2    49         0.000000         0.045776         0.000000 0 0 /
+ S  irq/27-pciehp    97         0.000000         2    49         0.000000         0.101560         0.000000 0 0 /
+ S  irq/29-pciehp    99         0.000000         2    49         0.000000         0.026300         0.000000 0 0 /
+ S  irq/31-pciehp   101         0.000000         2    49         0.000000         0.044042         0.000000 0 0 /
+ S  irq/33-pciehp   103         0.000000         2    49         0.000000         0.044002         0.000000 0 0 /
+ S  irq/35-pciehp   105         0.000000         2    49         0.000000         0.028644         0.000000 0 0 /
+ S  irq/37-pciehp   107         0.000000         2    49         0.000000         0.027061         0.000000 0 0 /
+ S  irq/39-pciehp   109         0.000000         2    49         0.000000         0.041700         0.000000 0 0 /
+ S  irq/41-pciehp   111         0.000000         2    49         0.000000         0.018145         0.000000 0 0 /
+ S  irq/43-pciehp   113         0.000000         2    49         0.000000         0.034565         0.000000 0 0 /
+ S  irq/45-pciehp   115         0.000000         2    49         0.000000         0.037540         0.000000 0 0 /
+ S  irq/47-pciehp   117         0.000000         2    49         0.000000         0.029366         0.000000 0 0 /
+ S  irq/49-pciehp   119         0.000000         2    49         0.000000         0.028674         0.000000 0 0 /
+ S  irq/51-pciehp   121         0.000000         2    49         0.000000         0.051907         0.000000 0 0 /
+ S  irq/53-pciehp   123         0.000000         2    49         0.000000         0.033622         0.000000 0 0 /
+ S  irq/55-pciehp   125         0.000000         2    49         0.000000         0.034214         0.000000 0 0 /
+ Iacpi_thermal_pm   126       209.592731         2   100         0.000000         0.027101         0.000000 0 0 /
+ I     scsi_tmf_0   128       216.371321         2   100         0.000000         0.015870         0.000000 0 0 /
+ I     scsi_tmf_1   130       220.385144         2   100         0.000000         0.015509         0.000000 0 0 /
+ I          mpt/0   200       556.025706         2   100         0.000000         0.005761         0.000000 0 0 /
+ S      scsi_eh_4   222       796.657434        27   120         0.000000         1.198347         0.000000 0 0 /
+ I     scsi_tmf_4   224       592.178037         2   100         0.000000         0.011873         0.000000 0 0 /
+ S      scsi_eh_6   234       796.337183        26   120         0.000000         1.022967         0.000000 0 0 /
+ I     scsi_tmf_6   244       622.162460         2   100         0.000000         0.008926         0.000000 0 0 /
+ I     scsi_tmf_7   246       630.304923         2   100         0.000000         0.004599         0.000000 0 0 /
+ I     scsi_tmf_8   248       638.271742         2   100         0.000000         0.003626         0.000000 0 0 /
+ S      scsi_eh_9   249       796.574992        25   120         0.000000         0.977097         0.000000 0 0 /
+ I     scsi_tmf_9   250       646.246292         2   100         0.000000         0.003297         0.000000 0 0 /
+ I    scsi_tmf_10   252       654.220756         2   100         0.000000         0.003927         0.000000 0 0 /
+ S     scsi_eh_11   253       796.792848        25   120         0.000000         1.221269         0.000000 0 0 /
+ I    scsi_tmf_11   254       662.191677         2   100         0.000000         0.004379         0.000000 0 0 /
+ I    scsi_tmf_12   256       670.166166         2   100         0.000000         0.003176         0.000000 0 0 /
+ S     scsi_eh_13   257       796.689554        25   120         0.000000         1.086386         0.000000 0 0 /
+ I    scsi_tmf_13   258       678.142518         2   100         0.000000         0.003396         0.000000 0 0 /
+ I    scsi_tmf_14   260       686.117481         2   100         0.000000         0.003286         0.000000 0 0 /
+ S     scsi_eh_15   261       796.502614        25   120         0.000000         0.894418         0.000000 0 0 /
+ I    scsi_tmf_15   262       694.093767         2   100         0.000000         0.003586         0.000000 0 0 /
+ S     scsi_eh_16   263       796.595798        25   120         0.000000         0.988255         0.000000 0 0 /
+ I    scsi_tmf_16   264       702.065902         2   100         0.000000         0.003316         0.000000 0 0 /
+ I    scsi_tmf_17   266       710.041628         2   100         0.000000         0.004018         0.000000 0 0 /
+ I    scsi_tmf_18   268       717.044753         2   100         0.000000         0.003937         0.000000 0 0 /
+ I    scsi_tmf_19   270       725.012536         2   100         0.000000         0.005630         0.000000 0 0 /
+ I    scsi_tmf_20   273       733.651177         2   100         0.000000         2.230122         0.000000 0 0 /
+ I    scsi_tmf_21   275       740.443089         2   100         0.000000         0.007974         0.000000 0 0 /
+ S     scsi_eh_23   278       796.617728        25   120         0.000000         1.037887         0.000000 0 0 /
+ S     scsi_eh_24   280       796.366157        25   120         0.000000         0.804768         0.000000 0 0 /
+ S     scsi_eh_26   284       796.386218        25   120         0.000000         0.780726         0.000000 0 0 /
+ S     scsi_eh_29   291       796.481154        25   120         0.000000         0.894797         0.000000 0 0 /
+ S     scsi_eh_30   294       796.229925        25   120         0.000000         0.670060         0.000000 0 0 /
+ S     scsi_eh_31   296       796.477929        25   120         0.000000         0.904708         0.000000 0 0 /
+ S     scsi_eh_32   326       795.682579         2   120         0.000000         0.024577         0.000000 0 0 /
+ I    scsi_tmf_32   327       801.706561         2   100         0.000000         0.025739         0.000000 0 0 /
+ I   kworker/1:1H   328    190755.859458      1820   100         0.000000        30.163225         0.000000 0 0 /
+ I        raid5wq   374       986.170210         2   100         0.000000         0.019736         0.000000 0 0 /
+ Iext4-rsv-conver   429      1208.359718         2   100         0.000000         0.016611         0.000000 0 0 /
+ Ssystemd-journal   486       257.427043      3024   119         0.000000       677.882790         0.000000 0 0 /autogroup-3
+ S  systemd-udevd   519       930.395629      2433   120         0.000000       324.144233         0.000000 0 0 /autogroup-18
+ Ssystemd-network   536        85.033858       567   120         0.000000        98.081314         0.000000 0 0 /autogroup-19
+ I         kaluad   655      2918.783918         2   100         0.000000         0.019717         0.000000 0 0 /
+ I        kmpathd   657      2937.842018         2   100         0.000000         0.017463         0.000000 0 0 /
+ S     multipathd   659         0.000000      3404     0         0.000000        65.227020         0.000000 0 0 /autogroup-24
+ S     multipathd   660         0.000000       566     0         0.000000        20.353490         0.000000 0 0 /autogroup-24
+ S     multipathd   661         0.000000         1     0         0.000000         0.605876         0.000000 0 0 /autogroup-24
+ S     multipathd   662         0.000000        97     0         0.000000         3.892571         0.000000 0 0 /autogroup-24
+ S    jbd2/sda2-8   667      3431.402373        14   120         0.000000         0.267733         0.000000 0 0 /
+ Iext4-rsv-conver   668      2946.262165         2   100         0.000000         0.014267         0.000000 0 0 /
+ Ssystemd-timesyn   681       106.337338       345   120         0.000000       105.737478         0.000000 0 0 /autogroup-31
+ S     sd-resolve   871       111.236680      1116   120         0.000000       110.714280         0.000000 0 0 /autogroup-31
+ S       vmtoolsd   702      1402.653356     32757   120         0.000000      2629.209801         0.000000 0 0 /autogroup-35
+ S   HangDetector   769      1396.523541      2966   120         0.000000        85.921866         0.000000 0 0 /autogroup-35
+ S       dhclient   722        70.121457        14   120         0.000000         1.830132         0.000000 0 0 /autogroup-57
+ S       dhclient   723        69.914569         9   120         0.000000         0.201849         0.000000 0 0 /autogroup-57
+ S     irqbalance   726        86.905607       286   120         0.000000       125.614301         0.000000 0 0 /autogroup-41
+ Snetworkd-dispat   727        95.453680       355   120         0.000000       100.558164         0.000000 0 0 /autogroup-42
+ S       rsyslogd   728        38.547640        34   120         0.000000         5.948217         0.000000 0 0 /autogroup-43
+ S    in:imuxsock   760        49.356708      1395   120         0.000000        58.423950         0.000000 0 0 /autogroup-43
+ S systemd-logind   736        54.076333       518   120         0.000000        66.753480         0.000000 0 0 /autogroup-46
+ S            atd   950         0.027062         4   120         0.000000         1.781963         0.000000 0 0 /autogroup-65
+ S           cron   951         4.022082        39   120         0.000000         3.458247         0.000000 0 0 /autogroup-63
+ S           cron   952         4.124299        36   120         0.000000         2.202901         0.000000 0 0 /autogroup-63
+ S             sh   972     19301.804432      5603   120         0.000000       820.765667         0.000000 0 0 /autogroup-69
+ S        systemd   985        12.913456        77   120         0.000000        58.832609         0.000000 0 0 /autogroup-77
+ S         mysqld  1003      1027.107351       215   120         0.000000       391.276019         0.000000 0 0 /autogroup-81
+ S     ib_io_ibuf  1019      1378.706245      5577   120         0.000000        72.018831         0.000000 0 0 /autogroup-81
+ S      ib_io_log  1020      1378.704933      5577   120         0.000000        63.009022         0.000000 0 0 /autogroup-81
+ S     ib_io_rd-1  1021      1378.720272      5579   120         0.000000        69.892327         0.000000 0 0 /autogroup-81
+ S     ib_io_rd-2  1022      1378.703961      5579   120         0.000000        68.714279         0.000000 0 0 /autogroup-81
+ S     ib_io_rd-3  1023      1378.704402      5582   120         0.000000        72.068444         0.000000 0 0 /autogroup-81
+ S     ib_io_rd-4  1024      1378.703500      5578   120         0.000000        65.521339         0.000000 0 0 /autogroup-81
+ S     ib_io_wr-2  1026      1378.653206      5636   120         0.000000        98.145249         0.000000 0 0 /autogroup-81
+ S     ib_io_wr-4  1028      1378.671140      5660   120         0.000000       112.269483         0.000000 0 0 /autogroup-81
+ S ib_pg_flush_co  1029      1378.646173      3004   120         0.000000       140.658973         0.000000 0 0 /autogroup-81
+ Sib_log_wr_notif  1033      1384.740239     28681   120         0.000000       633.883230         0.000000 0 0 /autogroup-81
+ S ib_srv_lock_to  1037      1378.644800      2810   120         0.000000        81.413447         0.000000 0 0 /autogroup-81
+ S ib_srv_err_mon  1038      1378.520537      2789   120         0.000000        98.545810         0.000000 0 0 /autogroup-81
+ S     ib_srv_mon  1039      1377.788822       559   120         0.000000        17.783055         0.000000 0 0 /autogroup-81
+ S  ib_buf_resize  1042       430.456105         1   120         0.000000         0.029335         0.000000 0 0 /autogroup-81
+ S    ib_src_main  1043      1378.720092      2791   120         0.000000       267.148806         0.000000 0 0 /autogroup-81
+ S  ib_dict_stats  1044      1376.439230       279   120         0.000000        10.211367         0.000000 0 0 /autogroup-81
+ S   xpl_worker-2  1046      1371.387461        55   120         0.000000         0.805968         0.000000 0 0 /autogroup-81
+ S   xpl_worker-1  1047      1371.398432        48   120         0.000000         1.523374         0.000000 0 0 /autogroup-81
+ S    ib_buf_dump  1052       470.045083         3   120         0.000000         0.575370         0.000000 0 0 /autogroup-81
+ S      evt_sched  1058       525.563612         2   120         0.000000         0.742211         0.000000 0 0 /autogroup-81
+ S    sig_handler  1059       531.586456         4   120         0.000000         0.037109         0.000000 0 0 /autogroup-81
+ S   xpl_accept-2  1060       531.584066         2   120         0.000000         0.022993         0.000000 0 0 /autogroup-81
+ S     connection  1927       995.411149       388   120         0.000000        72.970277         0.000000 0 0 /autogroup-81
+ S     connection  1928       999.947114       435   120         0.000000        83.855264         0.000000 0 0 /autogroup-81
+ S     connection  1929       999.206306       348   120         0.000000        65.000221         0.000000 0 0 /autogroup-81
+ S     connection  2877      1003.920062       128   120         0.000000        26.714009         0.000000 0 0 /autogroup-81
+ S         screen  1006         5.103524        11   120         0.000000         1.373896         0.000000 0 0 /autogroup-82
+ S           bash  1008        24.710265        37   120         0.000000        18.170738         0.000000 0 0 /autogroup-83
+ S             su  1985        24.748355        29   120         0.000000         5.797812         0.000000 0 0 /autogroup-73
+ S      gdbserver  1987        10.038321        13   120         0.000000         2.498829         0.000000 0 0 /autogroup-103
+ I    kworker/1:2  3624    191480.430187     20325   120         0.000000       970.866561         0.000000 0 0 /
+ S        apache2  4713      6462.443976     15207   120         0.000000      2167.952013         0.000000 0 0 /autogroup-80
+ S        apache2  5834      6457.444519     11206   120         0.000000      1587.222946         0.000000 0 0 /autogroup-80
+ S        apache2  7378      6461.831131      6732   120         0.000000       950.617112         0.000000 0 0 /autogroup-80
+ R        apache2  7379      6462.225041      7063   120         0.000000       996.883149         0.000000 0 0 /autogroup-80
+ S        apache2  7395      6461.819821      6466   120         0.000000       926.619881         0.000000 0 0 /autogroup-80
+ R        apache2  7677      6462.393155      6528   120         0.000000       913.687291         0.000000 0 0 /autogroup-80
+ S        apache2  7683      6462.156132      6235   120         0.000000       905.787706         0.000000 0 0 /autogroup-80
+ S        apache2  7818      6457.498050      6353   120         0.000000       890.452168         0.000000 0 0 /autogroup-80
+ S        apache2  7829      6461.893557      6305   120         0.000000       885.342375         0.000000 0 0 /autogroup-80
+ S        apache2  7830      6462.041259      6266   120         0.000000       895.328873         0.000000 0 0 /autogroup-80
+ R        apache2  7837      6462.411254      6420   120         0.000000       918.923330         0.000000 0 0 /autogroup-80
+ S        apache2  7840      6462.116508      6257   120         0.000000       883.256461         0.000000 0 0 /autogroup-80
+ S        apache2  7844      6457.483252      6083   120         0.000000       847.160495         0.000000 0 0 /autogroup-80
+ S        apache2  7850      6462.010711      6091   120         0.000000       865.942888         0.000000 0 0 /autogroup-80
+ S        apache2  7869      6461.905608      6235   120         0.000000       878.464748         0.000000 0 0 /autogroup-80
+ R        apache2  7873      6462.401957      6322   120         0.000000       892.105994         0.000000 0 0 /autogroup-80
+ S        apache2  7887      6461.971237      6328   120         0.000000       882.793518         0.000000 0 0 /autogroup-80
+ R        apache2  7890      6462.256544      6108   120         0.000000       853.441858         0.000000 0 0 /autogroup-80
+ S        apache2  7972      6461.789322      5966   120         0.000000       864.207350         0.000000 0 0 /autogroup-80
+ I    kworker/1:1  8099    137284.929251         4   120         0.000000         0.156635         0.000000 0 0 /
+ R        apache2  8141      6462.720972      5458   120         0.000000       794.506549         0.000000 0 0 /autogroup-80
+ S        apache2  8186      6461.912325      5652   120         0.000000       792.365381         0.000000 0 0 /autogroup-80
+ R        apache2  8409      6463.255595      4533   120         0.000000       637.408084         0.000000 0 0 /autogroup-80
+ S        apache2  8460      6461.985328      4390   120         0.000000       615.226122         0.000000 0 0 /autogroup-80
+ R        apache2  8463      6462.586138      4276   120         0.000000       609.820500         0.000000 0 0 /autogroup-80
+ R        apache2  8464      6462.924678      3847   120         0.000000       566.219321         0.000000 0 0 /autogroup-80
+ S        apache2  8502      6457.498311      3700   120         0.000000       553.332284         0.000000 0 0 /autogroup-80
+ S        apache2  8588      6463.423048      3569   120         0.000000       522.638325         0.000000 0 0 /autogroup-80
+ S        apache2  8592      6462.066194      3728   120         0.000000       526.035470         0.000000 0 0 /autogroup-80
+ S        apache2  8674      6457.471401      3327   120         0.000000       475.207865         0.000000 0 0 /autogroup-80
+ R        apache2  8680      6463.363549      3421   120         0.000000       480.143484         0.000000 0 0 /autogroup-80
+ S        apache2  8705      6461.552240      2728   120         0.000000       406.972142         0.000000 0 0 /autogroup-80
+ S        apache2  8783      6462.080664      2644   120         0.000000       373.869471         0.000000 0 0 /autogroup-80
+ R        apache2  8787      6462.351076      2592   120         0.000000       380.260417         0.000000 0 0 /autogroup-80
+ S        apache2  8806      6462.733215      2524   120         0.000000       364.600488         0.000000 0 0 /autogroup-80
+ S        apache2  8846      6461.842293      2564   120         0.000000       362.193581         0.000000 0 0 /autogroup-80
+ R        apache2  8850      6462.485275      2228   120         0.000000       331.765386         0.000000 0 0 /autogroup-80
+ S        apache2  8854      6462.267917      2367   120         0.000000       329.263266         0.000000 0 0 /autogroup-80
+ S        apache2  8856      6457.480276      2364   120         0.000000       341.806544         0.000000 0 0 /autogroup-80
+ R        apache2  8917      6462.819797      1844   120         0.000000       264.625319         0.000000 0 0 /autogroup-80
+ S        apache2  8954      6462.205907      2025   120         0.000000       300.586461         0.000000 0 0 /autogroup-80
+ R        apache2  8957      6463.420981      2089   120         0.000000       292.803132         0.000000 0 0 /autogroup-80
+ R        apache2  8958      6463.033213      1769   120         0.000000       273.719526         0.000000 0 0 /autogroup-80
+ S        apache2  8984      6462.934400      1941   120         0.000000       275.736628         0.000000 0 0 /autogroup-80
+ S        apache2  8985      6457.461983      1632   120         0.000000       237.668948         0.000000 0 0 /autogroup-80
+ S        apache2  9002      6462.006921      1560   120         0.000000       231.117651         0.000000 0 0 /autogroup-80
+ R        apache2  9012      6462.819316      1803   120         0.000000       252.796476         0.000000 0 0 /autogroup-80
+ S        apache2  9089      6461.855887      1304   120         0.000000       182.630854         0.000000 0 0 /autogroup-80
+ R        apache2  9109      6462.798899      1168   120         0.000000       174.492238         0.000000 0 0 /autogroup-80
+ S        apache2  9119      6457.827478      1119   120         0.000000       171.222717         0.000000 0 0 /autogroup-80
+ R        apache2  9159      6462.529251      1139   120         0.000000       173.988604         0.000000 0 0 /autogroup-80
+ S        apache2  9163      6462.446385      1062   120         0.000000       152.032503         0.000000 0 0 /autogroup-80
+ R        apache2  9164      6462.594354      1133   120         0.000000       164.600652         0.000000 0 0 /autogroup-80
+ S        apache2  9199      6457.612873       724   120         0.000000       109.901341         0.000000 0 0 /autogroup-80
+ S        apache2  9203      6462.026704       875   120         0.000000       132.976992         0.000000 0 0 /autogroup-80
+ R        apache2  9242      6462.415380       706   120         0.000000       108.585896         0.000000 0 0 /autogroup-80
+ R        apache2  9247      6462.389825       621   120         0.000000        97.814010         0.000000 0 0 /autogroup-80
+ R        apache2  9263      6462.971604       585   120         0.000000        83.497213         0.000000 0 0 /autogroup-80
+ S        apache2  9269      6461.821280       620   120         0.000000        94.822468         0.000000 0 0 /autogroup-80
+ R        apache2  9272      6462.336481       528   120         0.000000        76.999351         0.000000 0 0 /autogroup-80
+ R        apache2  9274      6462.732968       505   120         0.000000        74.127113         0.000000 0 0 /autogroup-80
+ R        apache2  9354      6462.760481       212   120         0.000000        36.978551         0.000000 0 0 /autogroup-80
+ S        apache2  9363      6462.096086       192   120         0.000000        32.430339         0.000000 0 0 /autogroup-80
+ R        apache2  9364      6462.248295       186   120         0.000000        29.180794         0.000000 0 0 /autogroup-80
+ S        apache2  9366      6462.069489       186   120         0.000000        26.835045         0.000000 0 0 /autogroup-80
+>R        apache2  9401      6459.882340         6   120         0.000000         3.795847         0.000000 0 0 /autogroup-80
+ S        apache2  9405      6461.342645         3   120         0.000000         1.061180         0.000000 0 0 /autogroup-80
+
+
+[Q] Read files manually ? (y/N) : 
+
+
+proc/1/cmdline  :   /sbin/init auto automatic-ubiquity noprompt 
+proc/486/cmdline  :   /lib/systemd/systemd-journald 
+proc/519/cmdline  :   /lib/systemd/systemd-udevd 
+proc/536/cmdline  :   /lib/systemd/systemd-networkd 
+proc/659/cmdline  :   /sbin/multipathd -d -s 
+proc/660/cmdline  :   /sbin/multipathd -d -s 
+proc/661/cmdline  :   /sbin/multipathd -d -s 
+proc/662/cmdline  :   /sbin/multipathd -d -s 
+proc/663/cmdline  :   /sbin/multipathd -d -s 
+proc/664/cmdline  :   /sbin/multipathd -d -s 
+proc/665/cmdline  :   /sbin/multipathd -d -s 
+proc/681/cmdline  :   /lib/systemd/systemd-timesyncd 
+proc/699/cmdline  :   /usr/bin/VGAuthService 
+proc/702/cmdline  :   /usr/bin/vmtoolsd 
+proc/712/cmdline  :   /sbin/dhclient -1 -4 -v -i -pf /run/dhclient.eth0.pid -lf /var/lib/dhcp/dhclient.eth0.leases -I -df /var/lib/dhcp/dhclient6.eth0.leases eth0 
+proc/716/cmdline  :   /usr/lib/accountsservice/accounts-daemon 
+proc/717/cmdline  :   /usr/bin/dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only 
+proc/722/cmdline  :   /sbin/dhclient -1 -4 -v -i -pf /run/dhclient.eth0.pid -lf /var/lib/dhcp/dhclient.eth0.leases -I -df /var/lib/dhcp/dhclient6.eth0.leases eth0 
+proc/723/cmdline  :   /sbin/dhclient -1 -4 -v -i -pf /run/dhclient.eth0.pid -lf /var/lib/dhcp/dhclient.eth0.leases -I -df /var/lib/dhcp/dhclient6.eth0.leases eth0 
+proc/724/cmdline  :   /sbin/dhclient -1 -4 -v -i -pf /run/dhclient.eth0.pid -lf /var/lib/dhcp/dhclient.eth0.leases -I -df /var/lib/dhcp/dhclient6.eth0.leases eth0 
+proc/726/cmdline  :   /usr/sbin/irqbalance --foreground 
+proc/727/cmdline  :   /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers 
+proc/728/cmdline  :   /usr/sbin/rsyslogd -n -iNONE 
+proc/731/cmdline  :   /usr/sbin/irqbalance --foreground 
+proc/733/cmdline  :   /usr/lib/accountsservice/accounts-daemon 
+proc/736/cmdline  :   /lib/systemd/systemd-logind 
+proc/760/cmdline  :   /usr/sbin/rsyslogd -n -iNONE 
+proc/761/cmdline  :   /usr/sbin/rsyslogd -n -iNONE 
+proc/762/cmdline  :   /usr/sbin/rsyslogd -n -iNONE 
+proc/769/cmdline  :   /usr/bin/vmtoolsd 
+proc/770/cmdline  :   /usr/bin/vmtoolsd 
+proc/779/cmdline  :   /usr/lib/accountsservice/accounts-daemon 
+proc/781/cmdline  :   /usr/bin/vmtoolsd 
+proc/838/cmdline  :   /usr/lib/policykit-1/polkitd --no-debug 
+proc/840/cmdline  :   /usr/lib/policykit-1/polkitd --no-debug 
+proc/842/cmdline  :   /usr/lib/policykit-1/polkitd --no-debug 
+proc/871/cmdline  :   /lib/systemd/systemd-timesyncd 
+proc/894/cmdline  :   /lib/systemd/systemd-resolved 
+proc/940/cmdline  :   /usr/sbin/cron -f 
+proc/950/cmdline  :   /usr/sbin/atd -f 
+proc/951/cmdline  :   /usr/sbin/CRON -f 
+proc/952/cmdline  :   /usr/sbin/CRON -f 
+proc/972/cmdline  :   /bin/sh -c while true;do sleep 1;find /var/run/screen/S-root/ -empty -exec screen -dmS root \;; done 
+proc/976/cmdline  :   /bin/sh -c while true;do su user -c "cd /home/user;gdbserver --once 0.0.0.0:1337 /bin/true;"; done 
+proc/982/cmdline  :   /sbin/agetty -o -p -- \u --noclear tty1 linux 
+proc/983/cmdline  :   sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups 
+proc/985/cmdline  :   /lib/systemd/systemd --user 
+proc/986/cmdline  :   (sd-pam) 
+proc/993/cmdline  :   /usr/sbin/apache2 -k start 
