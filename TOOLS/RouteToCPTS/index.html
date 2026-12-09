@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=22" />
 </head>
 <body>
   <a class="skip" href="#main-workspace">Saltar al contenido</a>
@@ -19,18 +19,14 @@
     <header class="topbar">
       <div class="brand">
         <h1>Ruta CPTS + OSCP+</h1>
-        <div class="brand-progress" aria-live="polite">
+        <button type="button" class="brand-progress" id="readiness-btn" aria-live="polite" title="Ver resumen de preparación para examen">
           <span class="progress-numbers" id="overall-progress"></span>
           <div class="progress-track" role="progressbar" aria-label="Máquinas completadas" aria-valuemin="0" aria-valuemax="185" aria-valuenow="0" id="progress-bar">
             <div class="progress-fill" id="progress-fill"></div>
           </div>
-        </div>
+          <span class="sim-badge" id="sim-badge" hidden>Simulacro</span>
+        </button>
       </div>
-
-      <button type="button" class="active-timer-pill" id="active-timer-pill" hidden title="Abrir máquina con sesión activa">
-        <svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
-        <span id="active-timer-label"></span>
-      </button>
 
       <div class="view-tabs" role="tablist" aria-label="Vista principal">
         <button type="button" class="view-tab" role="tab" id="tab-tree" aria-controls="view-tree" data-view="tree" aria-selected="true">
@@ -48,6 +44,17 @@
           <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
         </button>
         <div class="menu-popover" id="options-menu" role="menu" hidden>
+          <button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="false" id="exam-sim-btn">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6.5v5.5c0 4.8 3.4 8.6 8 10 4.6-1.4 8-5.2 8-10V6.5L12 3z"/></svg>
+            <span>Modo simulacro</span>
+            <span class="menu-check-pip" id="exam-sim-state">Off</span>
+          </button>
+          <button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="false" id="preview-all-btn">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Explorar árbol completo</span>
+            <span class="menu-check-pip" id="preview-all-state">Off</span>
+          </button>
+          <div class="menu-sep" role="separator"></div>
           <button type="button" class="menu-item" role="menuitem" id="export-btn">
             <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
             <span>Exportar respaldo (.json)</span>
@@ -123,7 +130,6 @@
 
               <div class="route-options" role="group" aria-label="Filtros de estado">
                 <button type="button" class="seg-btn" id="pending-only" aria-pressed="false">Pendientes</button>
-                <button type="button" class="seg-btn" id="hint-only" aria-pressed="false">Con pista</button>
                 <button type="button" class="seg-btn" id="noted-only" aria-pressed="false">Con notas</button>
               </div>
             </div>
@@ -164,7 +170,10 @@
     <button type="button" class="toast-action" id="toast-action" hidden></button>
   </div>
 
+  <div class="machine-hover-card" id="machine-hover-card" role="dialog" aria-label="Información rápida de máquina" hidden></div>
+
   <script src="./oscp-catalog.js"></script>
+  <script src="./machine-checks.js"></script>
   <script>
 
     const CPTS_MACHINES = [
@@ -347,8 +356,7 @@
       arrowDown: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>`,
       fogEye: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>`,
       copy: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="9" y="9" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
-      clock: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>`,
-      pause: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`,
+      branch: `<svg class="ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>`,
       rotate: `<svg class="ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>`
     };
 
@@ -404,6 +412,124 @@
       ad: MACHINES.filter((m) => m.cat === "ad").length
     };
 
+    const METHOD_STEPS = [
+      { key: "recon", label: "Recon" },
+      { key: "enum", label: "Enum" },
+      { key: "foothold", label: "Foothold" },
+      { key: "privesc", label: "PrivEsc" },
+      { key: "report", label: "Reporte" }
+    ];
+    const VALID_STEP_KEYS = new Set(METHOD_STEPS.map((s) => s.key));
+
+    // Complejidad real (1-10) revisada para las 185 máquinas (HTB matrix + cadena técnica)
+    const COMPLEXITY_MAP = {
+      // === EASY (1-5/10) ===
+      lame: 1, blue: 1, "oscp-legacy": 1, bashed: 1, devel: 1, "oscp-netmon": 1,
+      nibbles: 2, shocker: 2, granny: 2, "oscp-grandpa": 2, optimum: 2, "oscp-swagshop": 2,
+      "oscp-photobomb": 2, "oscp-squashed": 2, "oscp-backdoor": 2, "oscp-crafty": 2,
+      active: 2, "oscp-cicada": 2,
+      bounty: 3, "oscp-traverxec": 3, "oscp-headless": 3, "oscp-heist": 3, "oscp-paper": 3,
+      "oscp-driver": 3, "oscp-love": 3, "oscp-opensource": 3, "oscp-inject": 3, "oscp-redpanda": 3,
+      enigma: 3, networked: 3, tabby: 3, remote: 3, sauna: 3, return: 3, forest: 3,
+      beep: 4, sense: 4, valentine: 4, friendzone: 4, openadmin: 4, academy: 4,
+      arctic: 4, buff: 4, "oscp-servmon": 4, "oscp-mailing": 4, "oscp-bountyhunter": 4,
+      "oscp-scriptkiddie": 4, "oscp-late": 4, "oscp-trick": 4, support: 4, timelapse: 4,
+      "oscp-toolbox": 5, "oscp-haystack": 5, "oscp-goodgames": 5, "oscp-pandora": 5,
+      "oscp-admirer": 5, "oscp-teacher": 5, "oscp-laboratory": 5, "oscp-shoppy": 5, escapetwo: 5,
+
+      // === MEDIUM (5-7/10) ===
+      cronos: 5, popcorn: 5, aragog: 5, "oscp-europa": 5, "oscp-haircut": 5, "oscp-lazy": 5,
+      "oscp-passage": 5, "oscp-secnotes": 5, "oscp-giddy": 5, "oscp-chatterbox": 5,
+      "oscp-shared": 5, "oscp-zipping": 5, "oscp-hospital": 5, "oscp-outdated": 5,
+      "oscp-thenotebook": 5, "oscp-cache": 5, "oscp-celestial": 5, "oscp-book": 5, "oscp-apocalyst": 5,
+      bastard: 5, silo: 5, "oscp-worker": 5, "oscp-bart": 5, jeeves: 6,
+      jarvis: 6, solidstate: 6, sneakymailer: 6, mango: 6, time: 6, pit: 6, ready: 6, seal: 6, clicker: 6,
+      "oscp-epsilon": 6, "oscp-flustered": 6, "oscp-shibboleth": 6, "oscp-backend": 6,
+      "oscp-nineveh": 6, "oscp-writer": 6, "oscp-meta": 6, "oscp-obscurity": 6, "oscp-waldo": 6,
+      "oscp-faculty": 6, "oscp-health": 6, "oscp-ambassador": 6, "oscp-runner": 6,
+      cascade: 6, resolute: 6, "oscp-intelligence": 6, monteverde: 6, querier: 6, manager: 6, administrator: 6, "oscp-fuse": 6, "oscp-babytwo": 6,
+      poison: 7, forge: 7, tartarsauce: 7, "oscp-retired": 7, "oscp-noter": 7, "oscp-json": 7,
+      "oscp-sniper": 7, "oscp-atom": 7, "oscp-updown": 7, "oscp-pov": 7, "oscp-compiled": 7,
+      escape: 7, certified: 7, overwatch: 7, puppy: 7, "oscp-jab": 7, "oscp-streamio": 7, "oscp-scrambled": 7,
+
+      // === HARD (7-9/10) ===
+      "oscp-tally": 7, "oscp-conceal": 7, "oscp-control": 7, "oscp-hancliffe": 7,
+      "oscp-dab": 7, "oscp-holiday": 7, "oscp-static": 7, "oscp-player": 7, "oscp-phoenix": 7,
+      "oscp-search": 7, "oscp-reel": 7, "oscp-object": 7, "oscp-axlle": 7, "oscp-office": 7, "oscp-jewel": 6,
+      ellingson: 8, blackfield: 8, mantis: 8, haze: 8, "oscp-tentacle": 8, "oscp-monitors": 8,
+      "oscp-earlyaccess": 8, "oscp-pressed": 8, "oscp-travel": 8, "oscp-altered": 8,
+      "oscp-charon": 8, "oscp-shrek": 8, "oscp-flujab": 8, "oscp-zetta": 8, "oscp-joker": 8,
+      "oscp-breadcrumbs": 8, "oscp-helpline": 8, "oscp-re": 8, "oscp-reel2": 8, "oscp-acute": 8,
+      "oscp-analysis": 8, "oscp-blazorized": 8, "oscp-freelancer": 8,
+      "oscp-carpediem": 9, "oscp-overgraph": 9,
+
+      // === INSANE (9-10/10) ===
+      "oscp-mischief": 9, "oscp-brainfuck": 9, "oscp-jail": 9, "oscp-bookworm": 9,
+      "oscp-bankrobber": 9, "oscp-fighter": 9, "oscp-hackback": 9, "oscp-sizzle": 9,
+      "oscp-fulcrum": 10, "oscp-anubis": 10, "oscp-apt": 10, "oscp-multimaster": 10
+    };
+
+    function getComplexity(m) {
+      if (!m) return 5;
+      return COMPLEXITY_MAP[m.id] ?? (m.difficulty === "Easy" ? 3 : m.difficulty === "Medium" ? 6 : m.difficulty === "Hard" ? 8 : 10);
+    }
+
+    function isValidProofToken(val) {
+      if (typeof val !== "string") return false;
+      const t = val.trim();
+      return /^verified:[a-f0-9]{12}$/i.test(t) || /^[a-fA-F0-9]{32}$/.test(t);
+    }
+
+    function sha256Hex(input) {
+      const K = [
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+      ];
+      const bytes = new TextEncoder().encode(String(input));
+      const bitLen = bytes.length * 8;
+      const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
+      const buf = new Uint8Array(paddedLen);
+      buf.set(bytes);
+      buf[bytes.length] = 0x80;
+      const view = new DataView(buf.buffer);
+      view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+      view.setUint32(paddedLen - 4, bitLen >>> 0, false);
+
+      let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+      let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+      const w = new Uint32Array(64);
+      const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+
+      for (let off = 0; off < paddedLen; off += 64) {
+        for (let i = 0; i < 16; i++) w[i] = view.getUint32(off + i * 4, false);
+        for (let i = 16; i < 64; i++) {
+          const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+          const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+          w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+        }
+        let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+        for (let i = 0; i < 64; i++) {
+          const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+          const ch = (e & f) ^ ((~e) & g);
+          const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+          const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const t2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + t1) >>> 0;
+          d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+        h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+      }
+      return [h0, h1, h2, h3, h4, h5, h6, h7].map((n) => n.toString(16).padStart(8, "0")).join("");
+    }
+
     function loadInitialProgress() {
       const validNames = new Map(MACHINES.map((m) => [m.name.toLowerCase(), m.id]));
       const validIds = new Set(MACHINES.map((m) => m.id));
@@ -411,6 +537,9 @@
       const hints = new Set();
       const notes = {};
       const times = {};
+      const steps = {};
+      const flags = {};
+      let examSim = false;
 
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -429,7 +558,23 @@
               if (validIds.has(id) && Number.isFinite(n) && n > 0) times[id] = n;
             });
           }
-          return { done, hints, notes, times };
+          if (parsed.steps && typeof parsed.steps === "object") {
+            Object.entries(parsed.steps).forEach(([id, arr]) => {
+              if (validIds.has(id) && Array.isArray(arr)) {
+                const clean = arr.filter((k) => VALID_STEP_KEYS.has(k));
+                if (clean.length) steps[id] = clean;
+              }
+            });
+          }
+          if (parsed.flags && typeof parsed.flags === "object") {
+            Object.entries(parsed.flags).forEach(([id, val]) => {
+              if (validIds.has(id) && isValidProofToken(val)) {
+                flags[id] = val.trim().toLowerCase();
+              }
+            });
+          }
+          if (typeof parsed.examSim === "boolean") examSim = parsed.examSim;
+          return { done, hints, notes, times, steps, flags, examSim };
         }
         const legacyRaw = localStorage.getItem(LEGACY_CPTS_KEY);
         if (legacyRaw) {
@@ -442,135 +587,328 @@
           }
         }
       } catch {}
-      return { done, hints, notes, times };
+      return { done, hints, notes, times, steps, flags, examSim };
     }
 
-    // === SKILL TREE (34 NODOS CIRCULARES · 185/185 MÁQUINAS · FOG OF WAR) ===
+    // === SKILL TREE (FUNDAMENTALS -> REQUISITO -> BOSS REAL · 29 JEFES PROFUNDOS · 185/185) ===
+    const TIER_META = {
+      easy:   { roman: "I",   title: "Fundamentos",          range: "Easy · 1–4/10",   desc: "Enumeración base, servicios Linux/Windows, IIS, SMB y primeras escaladas." },
+      medium: { roman: "II",  title: "Dominio Intermedio",   range: "Medium · 5–7/10", desc: "Bases de datos, deserialización, contenedores, SSRF, correo y explotación web profunda." },
+      ad:     { roman: "III", title: "Active Directory",     range: "AD · 2–7/10",     desc: "Kerberos, LDAP, ACLs/GPO, BloodHound, MSSQL en dominio y certificados ADCS." },
+      hard:   { roman: "IV",  title: "Asalto Avanzado",      range: "Hard · 7–9/10",   desc: "Cadenas multi-salto, pivoteo profundo, binarios, XML/SQL complejos y AD corporativo." },
+      insane: { roman: "V",   title: "Élite Insane",         range: "Insane · 9–10/10",desc: "Retos multi-vector de máximo nivel hasta la corona CPTS + OSCP+." }
+    };
+
     function buildSkillTree() {
-      const used = new Set();
-      const bossIds = ["cronos", "jeeves", "jarvis", "poison", "forge", "cascade", "resolute", "escape", "certified", "ellingson", "blackfield", "mantis", "oscp-multimaster"];
-      bossIds.forEach((id) => { if (machinesById.has(id)) used.add(id); });
-
-      const claim = (ids) => {
-        const out = [];
-        for (const id of ids) {
-          if (machinesById.has(id) && !used.has(id)) {
-            used.add(id);
-            out.push(id);
-          }
-        }
-        return out;
+      const iconForCat = (cat) => (cat === "ad" ? "adNode" : cat === "windows" ? "windowsNode" : "linuxNode");
+      const mk = (id, row, tier, parents, boss, reqGroups = [], opts = {}) => {
+        const bm = machinesById.get(boss);
+        const isCapstone = Boolean(opts.capstone);
+        const validGroups = reqGroups
+          .map((g) => ({
+            req: machinesById.has(g.req) ? g.req : null,
+            refs: (g.refs || []).filter((mid) => machinesById.has(mid))
+          }))
+          .filter((g) => g.req);
+        const validReqs = validGroups.map((g) => g.req);
+        const validRefs = validGroups.flatMap((g) => g.refs);
+        const allMachines = [...validRefs, ...validReqs, ...(bm ? [boss] : [])];
+        return {
+          id,
+          row,
+          tier,
+          kind: isCapstone ? "boss" : "skill",
+          isCapstone,
+          icon: opts.icon || (isCapstone ? "shield" : iconForCat(bm?.cat)),
+          label: bm ? bm.name : id,
+          desc: opts.desc || (bm ? (bm.desc || `Jefe de rama (${bm.difficulty})`) : ""),
+          parents,
+          boss,
+          reqGroups: validGroups,
+          reqs: validReqs,
+          refs: validRefs,
+          machines: allMachines,
+          req: validReqs.length + 1
+        };
       };
-      const claimRest = (pred, limit = 999) => {
-        const out = [];
-        for (const m of MACHINES) {
-          if (out.length >= limit) break;
-          if (!used.has(m.id) && pred(m)) {
-            used.add(m.id);
-            out.push(m.id);
-          }
-        }
-        return out;
-      };
 
-      const nodes = [
-        // Fila 0: Raíz
-        { id: "root", row: 0, kind: "skill", icon: "compass", label: "Fundamentos", desc: "Primeros pasos en enumeración de red, SMB y reconocimiento en Linux y Windows.", parents: [], machines: claim(["lame", "blue", "beep"]), req: 3 },
+      return [
+        // =========================================================================
+        // TIER I: EASY — FUNDAMENTOS (Comp 1-4/10) — 7 Jefes · 42 máquinas
+        // =========================================================================
+        mk("b-enigma", 0, "easy", [], "enigma", [
+          { req: "shocker", refs: ["bashed"] },
+          { req: "oscp-squashed", refs: ["lame"] }
+        ], { icon: "compass", desc: "Inicio del árbol: enumeración Linux, servicios de red, ejecución de comandos y NFS." }),
 
-        // Fila 1: 3 Ramas iniciales (elige tu camino)
-        { id: "linux-red", row: 1, kind: "skill", icon: "linuxNode", label: "Linux · Red y SMB", desc: "Servicios de red, CGI, TLS y escalada básica en sistemas Linux.", parents: ["root"], machines: claim(["enigma", "shocker", "sense", "valentine"]), req: 3 },
-        { id: "web-base", row: 1, kind: "skill", icon: "globe", label: "Web y CMS", desc: "Enumeración web, paneles CMS, virtual hosts y aplicaciones PHP/Laravel.", parents: ["root"], machines: claim(["bashed", "nibbles", "friendzone", "academy"]), req: 3 },
-        { id: "win-iis", row: 1, kind: "skill", icon: "windowsNode", label: "Windows · IIS", desc: "FTP, IIS, WebDAV, carga de archivos y parches en Windows.", parents: ["root"], machines: claim(["devel", "optimum", "bounty", "granny"]), req: 3 },
+        mk("b-tabby", 1, "easy", ["b-enigma"], "tabby", [
+          { req: "oscp-inject", refs: ["oscp-backdoor"] },
+          { req: "nibbles", refs: ["oscp-swagshop"] },
+          { req: "oscp-paper", refs: ["oscp-photobomb"] }
+        ], { icon: "globe", desc: "Rama Web Linux inicial: CMS, lectura de archivos (LFI), vhosts y contenedores." }),
 
-        // Fila 2: Profundización Easy
-        { id: "linux-extra", row: 2, kind: "skill", icon: "linuxNode", label: "Servicios Linux", desc: "Refuerzo práctico en enumeración de servicios y permisos locales Linux.", parents: ["linux-red"], machines: claimRest((x) => x.difficulty === "Easy" && x.cat === "linux" && !["networked", "openadmin", "tabby"].includes(x.id), 12), req: 3 },
-        { id: "web-archivos", row: 2, kind: "skill", icon: "globe", label: "Archivos y Rutas", desc: "Subidas, lectura de archivos, contenedores y paneles locales.", parents: ["web-base"], machines: [...claim(["networked", "openadmin", "tabby"]), ...claimRest((x) => x.difficulty === "Easy" && x.cat === "linux")], req: 3 },
-        { id: "win-tokens", row: 2, kind: "skill", icon: "windowsNode", label: "Tokens Windows", desc: "Servicios locales Windows, NFS, port forwarding y privilegios de token.", parents: ["win-iis"], machines: [...claim(["arctic", "remote", "buff"]), ...claimRest((x) => x.difficulty === "Easy" && x.cat === "windows")], req: 3 },
+        mk("b-friendzone", 1, "easy", ["b-enigma"], "friendzone", [
+          { req: "oscp-late", refs: ["oscp-traverxec"] },
+          { req: "oscp-trick", refs: ["networked"] }
+        ], { icon: "globe", desc: "Virtual hosts, DNS interno, SMB en Linux y explotación de aplicaciones web." }),
 
-        // Fila 3: Primeros Retos Integradores (Medium)
-        { id: "boss-cronos", row: 3, kind: "boss", icon: "shield", label: "Cronos", desc: "Reto integrador Medium Linux: DNS interno, SQL y tareas cron.", parents: ["linux-extra", "web-archivos"], machines: ["cronos"], req: 1 },
-        { id: "boss-jeeves", row: 3, kind: "boss", icon: "shield", label: "Jeeves", desc: "Reto integrador Medium Windows: Jenkins, NTFS ADS, KeePass y tokens.", parents: ["win-tokens"], machines: ["jeeves"], req: 1 },
+        mk("b-bounty", 1, "easy", ["b-enigma"], "bounty", [
+          { req: "granny", refs: ["devel", "oscp-grandpa"] },
+          { req: "optimum", refs: ["blue", "oscp-legacy", "oscp-netmon"] }
+        ], { desc: "Rama Windows inicial: IIS, SMB clásico, servicios de monitoreo y escalada de privilegios." }),
 
-        // Fila 4: Ramas Medium
-        { id: "med-sql", row: 4, kind: "skill", icon: "globe", label: "SQL y Web Med", desc: "Bases de datos SQL/NoSQL, XXE y aplicaciones web de nivel intermedio.", parents: ["boss-cronos"], machines: [...claim(["popcorn", "mango", "aragog"]), ...claimRest((x) => x.difficulty === "Medium" && x.cat === "linux" && !["solidstate", "sneakymailer", "tartarsauce", "time", "pit", "ready", "seal", "clicker"].includes(x.id), 10)], req: 3 },
-        { id: "med-pivoting", row: 4, kind: "skill", icon: "linuxNode", label: "Proxies y Túneles", desc: "Proxies inversos, contenedores, SNMP y reenvío de puertos.", parents: ["boss-cronos", "boss-jeeves"], machines: [...claim(["ready", "seal", "pit"]), ...claimRest((x) => x.difficulty === "Medium" && x.cat === "linux" && !["solidstate", "sneakymailer", "tartarsauce", "time", "clicker"].includes(x.id), 10)], req: 3 },
-        { id: "med-win", row: 4, kind: "skill", icon: "windowsNode", label: "Windows Medium", desc: "CMS Windows, Oracle/MSSQL y auditoría intermedia de servicios Windows.", parents: ["boss-jeeves"], machines: [...claim(["bastard", "silo"]), ...claimRest((x) => x.difficulty === "Medium" && x.cat === "windows")], req: 3 },
+        mk("b-openadmin", 2, "easy", ["b-tabby", "b-friendzone"], "openadmin", [
+          { req: "academy", refs: ["oscp-opensource"] },
+          { req: "oscp-scriptkiddie", refs: ["oscp-headless"] }
+        ], { desc: "Servicios internos, port forwarding en Linux y pivote entre usuarios locales." }),
 
-        // Fila 5: Retos Medium Encadenados
-        { id: "boss-jarvis", row: 5, kind: "boss", icon: "shield", label: "Jarvis", desc: "Reto integrador Medium: SQL relacional, web y unidades systemd.", parents: ["med-sql"], machines: ["jarvis"], req: 1 },
-        { id: "boss-poison", row: 5, kind: "boss", icon: "shield", label: "Poison", desc: "Reto integrador Medium FreeBSD: LFI, logs HTTP y túneles SSH.", parents: ["med-pivoting", "med-win"], machines: ["poison"], req: 1 },
+        mk("b-valentine", 2, "easy", ["b-friendzone"], "valentine", [
+          { req: "sense", refs: ["beep"] },
+          { req: "oscp-bountyhunter", refs: ["oscp-redpanda"] }
+        ], { desc: "Criptografía aplicada, enumeración de servicios, XXE/XML y lectura segura de archivos." }),
 
-        // Fila 6: Servicios y Serialización Medium (equilibrado 7 y 6)
-        { id: "med-mail-cms", row: 6, kind: "skill", icon: "linuxNode", label: "Correo y CMS", desc: "Servicios SMTP/IMAP, repositorios internos y comodines en Unix.", parents: ["boss-jarvis"], machines: [...claim(["solidstate", "sneakymailer", "tartarsauce"]), ...claimRest((x) => x.difficulty === "Medium" && x.cat === "linux" && !["time", "clicker"].includes(x.id), 4)], req: 3 },
-        { id: "med-deser", row: 6, kind: "skill", icon: "globe", label: "Deserialización", desc: "Serialización segura, timers systemd y correlación multi-capa.", parents: ["boss-poison"], machines: [...claim(["time", "clicker"]), ...claimRest((x) => x.difficulty === "Medium" && x.cat === "linux")], req: 3 },
+        mk("b-buff", 2, "easy", ["b-bounty"], "buff", [
+          { req: "arctic", refs: ["remote", "oscp-driver"] },
+          { req: "oscp-servmon", refs: ["oscp-love"] },
+          { req: "oscp-mailing", refs: ["oscp-heist"] }
+        ], { desc: "Web Windows, port forwarding hacia servicios locales y primeros desbordamientos de binarios." }),
 
-        // Fila 7: Checkpoint Infraestructura & SSRF
-        { id: "boss-forge", row: 7, kind: "boss", icon: "shield", label: "Forge", desc: "Reto integrador Medium: SSRF, servicios internos y depuración Python.", parents: ["med-mail-cms", "med-deser"], machines: ["forge"], req: 1 },
+        // =========================================================================
+        // TIER II: MEDIUM — DOMINIO INTERMEDIO (Comp 5-7/10) — 10 Jefes · 61 máquinas
+        // =========================================================================
+        mk("b-cronos", 3, "medium", ["b-openadmin", "b-valentine", "b-buff"], "cronos", [
+          { req: "oscp-goodgames", refs: ["oscp-haystack", "oscp-pandora"] },
+          { req: "oscp-shoppy", refs: ["oscp-teacher", "oscp-admirer"] }
+        ], { capstone: true, desc: "Jefe integrador de nivel intermedio: DNS, bases de datos, inyección de comandos y tareas cron." }),
 
-        // Fila 8: Ramas Active Directory Base
-        { id: "ad-base", row: 8, kind: "skill", icon: "adNode", label: "AD · Kerberos", desc: "SYSVOL, LDAP, Kerberos y enumeración inicial de Active Directory.", parents: ["boss-forge"], machines: claim(["active", "forest", "sauna", "oscp-cicada"]), req: 3 },
-        { id: "ad-ident", row: 8, kind: "skill", icon: "adNode", label: "AD · Identidades", desc: "Grupos privilegiados, certificados PKCS#12, LAPS y delegaciones.", parents: ["boss-forge"], machines: [...claim(["return", "support", "timelapse", "escapetwo"]), ...claimRest((x) => x.difficulty === "Easy" && x.cat === "ad")], req: 3 },
+        mk("b-jarvis", 4, "medium", ["b-cronos"], "jarvis", [
+          { req: "popcorn", refs: ["oscp-apocalyst", "oscp-zipping"] },
+          { req: "oscp-passage", refs: ["oscp-book"] },
+          { req: "oscp-shared", refs: ["oscp-europa"] }
+        ], { icon: "globe", desc: "Inyección SQL, subida de archivos, lectura arbitraria y escalada en Linux." }),
 
-        // Fila 9: Retos Active Directory Base
-        { id: "boss-cascade", row: 9, kind: "boss", icon: "shield", label: "Cascade", desc: "Reto integrador Medium AD: SMB heredado y papelera de reciclaje AD.", parents: ["ad-base"], machines: ["cascade"], req: 1 },
-        { id: "boss-resolute", row: 9, kind: "boss", icon: "shield", label: "Resolute", desc: "Reto integrador Medium AD: LDAP, WinRM y grupo DNSAdmins.", parents: ["ad-ident"], machines: ["resolute"], req: 1 },
+        mk("b-time", 4, "medium", ["b-cronos"], "time", [
+          { req: "ready", refs: ["oscp-cache", "oscp-thenotebook"] },
+          { req: "oscp-jewel", refs: ["oscp-celestial"] },
+          { req: "aragog", refs: ["oscp-laboratory"] }
+        ], { desc: "Deserialización insegura, XXE, escape de contenedores y abuso de servicios internos." }),
 
-        // Fila 10: Ramas AD Corporativo
-        { id: "ad-mssql", row: 10, kind: "skill", icon: "adNode", label: "AD · MSSQL y ADCS", desc: "Bases de datos en dominio, Azure AD Connect y plantillas ADCS.", parents: ["boss-cascade"], machines: [...claim(["monteverde", "querier", "manager"]), ...claimRest((x) => x.difficulty === "Medium" && x.cat === "ad" && !["administrator", "overwatch", "puppy"].includes(x.id), 6)], req: 3 },
-        { id: "ad-acls", row: 10, kind: "skill", icon: "adNode", label: "AD · ACLs y GPO", desc: "Assume-breach, cadenas de DACLs, ADIDNS y protección DPAPI.", parents: ["boss-resolute"], machines: [...claim(["administrator", "overwatch", "puppy"]), ...claimRest((x) => x.difficulty === "Medium" && x.cat === "ad")], req: 3 },
+        mk("b-silo", 4, "medium", ["b-cronos"], "silo", [
+          { req: "oscp-secnotes", refs: ["oscp-giddy"] },
+          { req: "oscp-bart", refs: ["oscp-worker"] }
+        ], { desc: "Windows intermedio I: Oracle/MSSQL, virtual hosts IIS y abuso de credenciales web." }),
 
-        // Fila 11: Retos AD Corporativo
-        { id: "boss-escape", row: 11, kind: "boss", icon: "shield", label: "Escape", desc: "Reto integrador Medium AD: MSSQL empresarial y certificados ADCS.", parents: ["ad-mssql"], machines: ["escape"], req: 1 },
-        { id: "boss-certified", row: 11, kind: "boss", icon: "shield", label: "Certified", desc: "Reto integrador Medium AD: cadenas WriteOwner/GenericAll y ADCS.", parents: ["ad-acls"], machines: ["certified"], req: 1 },
+        mk("b-mango", 5, "medium", ["b-jarvis"], "mango", [
+          { req: "oscp-backend", refs: ["oscp-ambassador"] },
+          { req: "oscp-writer", refs: ["oscp-faculty"] }
+        ], { icon: "globe", desc: "Bases de datos NoSQL/SQL, vhosts encadenados y explotación de backends." }),
 
-        // Fila 12: Ramas Hard
-        { id: "hard-linux", row: 12, kind: "skill", icon: "linuxNode", label: "Linux Hard", desc: "Escenarios Linux exigentes: pivoting avanzado, web complejo y binarios.", parents: ["boss-escape"], machines: claimRest((x) => x.difficulty === "Hard" && x.cat === "linux"), req: 3 },
-        { id: "hard-ad", row: 12, kind: "skill", icon: "adNode", label: "AD Hard", desc: "Dominios complejos con gMSA, Shadow Credentials y delegaciones.", parents: ["boss-escape", "boss-certified"], machines: [...claim(["haze"]), ...claimRest((x) => x.difficulty === "Hard" && x.cat === "ad")], req: 3 },
-        { id: "hard-win", row: 12, kind: "skill", icon: "windowsNode", label: "Windows Hard", desc: "Análisis binario Windows, servicios internos y auditoría profunda.", parents: ["boss-certified"], machines: claimRest((x) => x.difficulty === "Hard" && x.cat === "windows"), req: 3 },
+        mk("b-pit", 5, "medium", ["b-jarvis", "b-time"], "pit", [
+          { req: "sneakymailer", refs: ["solidstate"] },
+          { req: "oscp-shibboleth", refs: ["oscp-haircut"] },
+          { req: "oscp-epsilon", refs: ["oscp-lazy"] }
+        ], { desc: "Servicios de infraestructura Linux: SNMP, correo electrónico, monitoreo y paneles administrativos." }),
 
-        // Fila 13: Retos Hard
-        { id: "boss-ellingson", row: 13, kind: "boss", icon: "shield", label: "Ellingson", desc: "Reto Hard Linux: depurador Werkzeug y fundamentos binarios x86-64.", parents: ["hard-linux"], machines: ["ellingson"], req: 1 },
-        { id: "boss-blackfield", row: 13, kind: "boss", icon: "shield", label: "Blackfield", desc: "Reto Hard AD: auditoría forense de respaldos, Kerberos y SeBackupPrivilege.", parents: ["hard-ad"], machines: ["blackfield"], req: 1 },
-        { id: "boss-mantis", row: 13, kind: "boss", icon: "shield", label: "Mantis", desc: "Reto Hard AD: múltiples servicios web, MSSQL y Kerberos avanzado.", parents: ["hard-win"], machines: ["mantis"], req: 1 },
+        mk("b-jeeves", 5, "medium", ["b-silo"], "jeeves", [
+          { req: "bastard", refs: ["oscp-chatterbox"] },
+          { req: "oscp-toolbox", refs: ["oscp-crafty"] }
+        ], { desc: "Windows intermedio II: paneles CI/CD (Jenkins), servicios internos y tokens SeImpersonate." }),
 
-        // Fila 14: Ramas Insane
-        { id: "insane-sys", row: 14, kind: "skill", icon: "linuxNode", label: "Insane · Sistemas", desc: "Desafíos de máxima dificultad en Linux y Windows sin pistas.", parents: ["boss-ellingson", "boss-blackfield"], machines: claimRest((x) => x.difficulty === "Insane" && x.cat !== "ad"), req: 2 },
-        { id: "insane-ad", row: 14, kind: "skill", icon: "adNode", label: "Insane · Dominio", desc: "Dominios empresariales nivel Insane: ADCS, Kerberos y red interna.", parents: ["boss-blackfield", "boss-mantis"], machines: claimRest((x) => x.difficulty === "Insane" && x.cat === "ad"), req: 2 },
+        mk("b-tartarsauce", 6, "medium", ["b-mango", "b-pit"], "tartarsauce", [
+          { req: "poison", refs: ["oscp-nineveh", "oscp-retired"] },
+          { req: "oscp-updown", refs: ["oscp-obscurity"] },
+          { req: "oscp-noter", refs: ["clicker"] }
+        ], { desc: "Explotación web profunda en Linux: LFI encadenado, bypass de subida, tunelización y cron/backups." }),
 
-        // Fila 15: Corona Final
-        { id: "boss-final", row: 15, kind: "boss", icon: "crown", label: "MultiMaster", desc: "Prueba final multi-vector CPTS / OSCP+ nivel Insane.", parents: ["insane-sys", "insane-ad"], machines: ["oscp-multimaster"], req: 1 }
+        mk("b-forge", 6, "medium", ["b-pit"], "forge", [
+          { req: "seal", refs: ["oscp-flustered", "oscp-health"] },
+          { req: "oscp-meta", refs: ["oscp-runner", "oscp-waldo"] }
+        ], { desc: "SSRF, bypass de filtros, proxies internos y encadenamiento de microservicios." }),
+
+        mk("b-sniper", 6, "medium", ["b-jeeves"], "oscp-sniper", [
+          { req: "oscp-pov", refs: ["oscp-compiled"] },
+          { req: "oscp-json", refs: ["oscp-atom"] }
+        ], { desc: "Windows avanzado previo a AD: LFI sobre SMB, deserialización .NET y movimiento lateral." }),
+
+        // =========================================================================
+        // TIER III: ACTIVE DIRECTORY (Comp 2-7/10) — 5 Jefes · 30 máquinas
+        // =========================================================================
+        mk("b-support", 7, "ad", ["b-tartarsauce", "b-forge", "b-sniper"], "support", [
+          { req: "forest", refs: ["active"] },
+          { req: "sauna", refs: ["return"] },
+          { req: "timelapse", refs: ["oscp-cicada"] }
+        ], { capstone: true, desc: "Puerta de entrada a Active Directory: enumeración LDAP/SMB, AS-REP Roasting, Kerberoasting y ACLs." }),
+
+        mk("b-monteverde", 8, "ad", ["b-support"], "monteverde", [
+          { req: "querier", refs: ["escapetwo"] },
+          { req: "cascade", refs: ["oscp-hospital", "oscp-fuse"] }
+        ], { desc: "Bases de datos en dominio (MSSQL/Azure AD Connect), SMB y recuperación de credenciales." }),
+
+        mk("b-administrator", 8, "ad", ["b-support"], "administrator", [
+          { req: "resolute", refs: ["oscp-outdated"] },
+          { req: "oscp-babytwo", refs: ["oscp-intelligence"] }
+        ], { desc: "Abuso de ACLs, GPO, BloodHound, delegación y pivoteo dentro del bosque Active Directory." }),
+
+        mk("b-certified", 9, "ad", ["b-monteverde", "b-administrator"], "certified", [
+          { req: "escape", refs: ["manager"] },
+          { req: "oscp-search", refs: ["oscp-streamio"] }
+        ], { desc: "Especialización ADCS: plantillas de certificados vulnerables (ESC1-ESC8) y escalada de dominio." }),
+
+        mk("b-puppy", 9, "ad", ["b-administrator"], "puppy", [
+          { req: "oscp-scrambled", refs: ["oscp-jab"] },
+          { req: "oscp-office", refs: ["oscp-axlle"] },
+          { req: "oscp-reel", refs: ["oscp-object"] }
+        ], { desc: "Kerberos avanzado, tickets Silver/Golden, deserialización en dominio y abuso de permisos." }),
+
+        // =========================================================================
+        // TIER IV: HARD — ASALTO AVANZADO (Comp 7-9/10) — 5 Jefes · 38 máquinas
+        // =========================================================================
+        mk("b-ellingson", 10, "hard", ["b-certified"], "ellingson", [
+          { req: "oscp-monitors", refs: ["oscp-phoenix", "oscp-player"] },
+          { req: "oscp-joker", refs: ["oscp-dab", "oscp-static"] },
+          { req: "oscp-travel", refs: ["oscp-pressed", "oscp-shrek"] }
+        ], { desc: "Hard Linux: explotación web compleja, túneles encadenados, deserialización y análisis de binarios." }),
+
+        mk("b-breadcrumbs", 10, "hard", ["b-certified", "b-puppy"], "oscp-breadcrumbs", [
+          { req: "oscp-tally", refs: ["oscp-control", "oscp-conceal"] },
+          { req: "oscp-re", refs: ["oscp-hancliffe", "oscp-helpline"] }
+        ], { desc: "Hard Windows: servicios corporativos, certificados, XML/SQL y explotación binaria." }),
+
+        mk("b-blackfield", 10, "hard", ["b-puppy"], "blackfield", [
+          { req: "haze", refs: ["overwatch"] },
+          { req: "oscp-blazorized", refs: ["oscp-reel2"] }
+        ], { capstone: true, desc: "Hard Active Directory: forense de memoria, SeBackupPrivilege, Kerberos híbrido y ACLs complejas." }),
+
+        mk("b-overgraph", 11, "hard", ["b-ellingson"], "oscp-overgraph", [
+          { req: "oscp-carpediem", refs: ["oscp-earlyaccess", "oscp-altered"] },
+          { req: "oscp-charon", refs: ["oscp-flujab", "oscp-zetta", "oscp-holiday"] }
+        ], { desc: "Antesala Insane en Linux: SQLi avanzado, contenedores, pivoteo interno y cadenas de varios saltos." }),
+
+        mk("b-mantis", 11, "hard", ["b-breadcrumbs", "b-blackfield"], "mantis", [
+          { req: "oscp-freelancer", refs: ["oscp-analysis"] },
+          { req: "oscp-tentacle", refs: ["oscp-acute"] }
+        ], { capstone: true, desc: "Llave a nivel Insane: MSSQL en dominio, Kerberos avanzado y pivoteo multi-interfaz." }),
+
+        // =========================================================================
+        // TIER V: INSANE — ÉLITE & CAPSTONE FINAL (Comp 9-10/10) — 3 Jefes · 14 máquinas
+        // =========================================================================
+        mk("b-fulcrum", 12, "insane", ["b-overgraph", "b-mantis"], "oscp-fulcrum", [
+          { req: "oscp-bookworm", refs: ["oscp-mischief"] },
+          { req: "oscp-brainfuck", refs: ["oscp-jail"] }
+        ], { desc: "Jefe Insane Linux/Híbrido: pivoteo profundo, XML, LFI, contenedores y explotación de bajo nivel." }),
+
+        mk("b-anubis", 12, "insane", ["b-mantis"], "oscp-anubis", [
+          { req: "oscp-hackback", refs: ["oscp-fighter", "oscp-bankrobber"] },
+          { req: "oscp-apt", refs: ["oscp-sizzle"] }
+        ], { desc: "Jefe Insane Windows/AD: evasión, certificados, IPv6/Kerberos y movimiento lateral multi-host." }),
+
+        mk("b-final", 13, "insane", ["b-fulcrum", "b-anubis"], "oscp-multimaster", [], { capstone: true, icon: "crown", desc: "Corona final CPTS + OSCP+: Active Directory multi-vector con evasión WAF, SQLi, Kerberos y pivoteo completo." })
       ];
-
-      return nodes;
     }
 
     const SKILL_TREE = buildSkillTree();
     const treeNodeById = new Map(SKILL_TREE.map((n) => [n.id, n]));
-    const bossMachineIds = new Set(SKILL_TREE.filter((n) => n.kind === "boss").flatMap((n) => n.machines));
+    const bossMachineIds = new Set(SKILL_TREE.filter((n) => n.isCapstone).map((n) => n.boss));
     const machineToNode = new Map();
     SKILL_TREE.forEach((n) => n.machines.forEach((mid) => machineToNode.set(mid, n)));
 
+    // Familias de procedimientos y metodologías compartidas entre máquinas (185/185)
+    const METHOD_FAMILIES = [
+      { id: "ad-kerb",      label: "Kerberos / ADCS",    color: "#5da9c8", match: /active directory|kerberos|ldap|adcs|certificados|acls|gpo|permisos de dominio/i },
+      { id: "deserial-xml", label: "Deserial / XML",     color: "#d97757", match: /deserial|xml|xxe/i },
+      { id: "proxy-ssrf",   label: "Proxies / SSRF",     color: "#b388eb", match: /proxies|ssrf|port forwarding/i },
+      { id: "sqli-db",      label: "SQLi / Bases de datos", color: "#d99b43", match: /bases de datos/i },
+      { id: "lfi-upload",   label: "LFI / Upload",       color: "#d6b25e", match: /inclusión|lectura de archivos|subida de archivos/i },
+      { id: "dns-vhost",    label: "DNS / VHosts",       color: "#8ea8d6", match: /dns|virtual hosts/i },
+      { id: "bin-cont",     label: "Binarios / Contenedores", color: "#c48793", match: /binarios|contenedores/i },
+      { id: "smb-net",      label: "SMB / Servicios",    color: "#7fa89b", match: /smb|samba|nfs|ftp|iis|snmp|correo|monitoreo|servicios y red|enumeración de servicios/i },
+      { id: "web-cmd",      label: "Web / RCE",          color: "#a2a88c", match: /web|cms|cgi|inyección de comandos|ejecución de comandos|permisos|privilegios|auditoría|configuración/i }
+    ];
+    const methodFamilyById = new Map(METHOD_FAMILIES.map((f) => [f.id, f]));
+    const machineMethodsMap = new Map();
+    MACHINES.forEach((m) => {
+      const txt = [...(m.skills || []), ...(m.topics || []), m.desc || ""].join(" | ");
+      const matched = METHOD_FAMILIES
+        .filter((f) => f.id !== "web-cmd" && f.match.test(txt))
+        .map((f) => f.id);
+      if (!matched.length) matched.push("web-cmd");
+      else if (METHOD_FAMILIES[8].match.test(txt) && matched.length === 1 && matched[0] === "smb-net" && /web|cms|cgi|comandos/i.test(txt)) {
+        matched.push("web-cmd");
+      }
+      machineMethodsMap.set(m.id, matched);
+    });
+
+    const METHOD_RANK_LABELS = [
+      { level: 0, roman: "",    name: "Sin práctica",  veinDesc: "hilo inicial" },
+      { level: 1, roman: "I",   name: "Base",          veinDesc: "trazo inicial" },
+      { level: 2, roman: "II",  name: "Consolidada",   veinDesc: "vena firme" },
+      { level: 3, roman: "III", name: "Especialista",  veinDesc: "vena reforzada" },
+      { level: 4, roman: "IV",  name: "Maestría",      veinDesc: "vena forjada doble" }
+    ];
+    const methodMachinesByFam = new Map(METHOD_FAMILIES.map((f) => [
+      f.id,
+      MACHINES.filter((m) => (machineMethodsMap.get(m.id) || []).includes(f.id)).map((m) => m.id)
+    ]));
+
+    function getMethodMastery(famId, doneSet = state.done) {
+      const ids = methodMachinesByFam.get(famId) || [];
+      const total = ids.length;
+      let done = 0;
+      for (const id of ids) if (doneSet.has(id)) done++;
+      const pct = total > 0 ? done / total : 0;
+      let level = 0;
+      if (done >= 14 || (total > 0 && pct >= 0.72)) level = 4;
+      else if (done >= 7 || (total > 0 && pct >= 0.42)) level = 3;
+      else if (done >= 3 || (total > 0 && pct >= 0.18)) level = 2;
+      else if (done >= 1) level = 1;
+      const meta = METHOD_RANK_LABELS[level];
+      return { famId, done, total, pct, level, roman: meta.roman, rankName: meta.name, veinDesc: meta.veinDesc };
+    }
+
+    function getClusterCrownRank(node) {
+      const total = node.machines.length || 1;
+      const verified = node.machines.filter((id) => Boolean(state.flags[id])).length;
+      const bossVerified = Boolean(state.flags[node.boss]);
+      if (bossVerified && verified / total >= 0.5) return { key: "gold", label: "Maestría de Oro (flags root.txt verificadas)" };
+      if (bossVerified || verified >= 1) return { key: "silver", label: "Maestría de Plata (con prueba root.txt)" };
+      return { key: "bronze", label: "Maestría de Bronce (100 % del clúster)" };
+    }
+
     function evaluateTree(doneSet = state.done) {
       const evalById = new Map();
+      const previewAll = Boolean(state.previewAll);
       for (const node of SKILL_TREE) {
-        const doneCount = node.machines.filter((id) => doneSet.has(id)).length;
+        const parentsCompleted = node.parents.length === 0 || node.parents.every((pid) => evalById.get(pid)?.isCompleted);
+        const isUnlocked = previewAll || parentsCompleted;
+        const reqsDone = node.reqs.filter((id) => doneSet.has(id)).length;
+        const reqsTotal = node.reqs.length;
+        const areReqsDone = reqsDone >= reqsTotal;
+        const isBossUnlocked = previewAll || (isUnlocked && areReqsDone);
+        // Un jefe solo cuenta como completado mientras sus padres y requisitos sigan completos
+        const bossDone = isBossUnlocked && doneSet.has(node.boss);
+        const isCompleted = bossDone;
+        const refsDone = node.refs.filter((id) => doneSet.has(id)).length;
+        const doneCount = reqsDone + (bossDone ? 1 : 0) + refsDone;
         const total = node.machines.length;
-        const req = Math.min(node.req, total);
-        const isCompleted = doneCount >= req;
-        const isMastered = doneCount >= total;
-        const isUnlocked = node.parents.length === 0 || node.parents.every((pid) => evalById.get(pid)?.isCompleted);
+        const req = reqsTotal + 1;
+        const mandatoryDone = reqsDone + (bossDone ? 1 : 0);
+        const isMastered = isCompleted && areReqsDone && refsDone >= node.refs.length;
         const hasVisibleParent = node.parents.some((pid) => {
           const pe = evalById.get(pid);
           return pe && (pe.isUnlocked || pe.isCompleted);
         });
-        // Strict Fog of War: visible ONLY if completed, unlocked, or direct child of an unlocked/completed node
-        const isVisible = isCompleted || isUnlocked || hasVisibleParent;
+        const isVisible = previewAll || isUnlocked || hasVisibleParent;
         evalById.set(node.id, {
           node,
           doneCount,
           total,
           req,
-          pct: req > 0 ? Math.min(1, doneCount / req) : 0,
+          reqsDone,
+          reqsTotal,
+          areReqsDone,
+          isBossUnlocked,
+          bossDone,
+          pct: req > 0 ? Math.min(1, mandatoryDone / req) : 0,
           isCompleted,
           isMastered,
           isUnlocked,
@@ -582,26 +920,35 @@
 
     const loaded = loadInitialProgress();
     const PAGE_SIZE = 10;
+    const ZOOM_STEPS = [0.55, 0.7, 0.85, 1, 1.15, 1.3];
     const state = {
       view: "tree",
       menuOpen: false,
+      previewAll: false,
+      methodFilter: "all",
+      zoom: 1,
       activeNodeId: null,
       nodeSearch: "",
       detailMachineId: null,
+      flagMachineId: null,
       detailSource: "tree",
+      codexTab: "summary",
+      showReadiness: false,
       search: "",
       cat: "all",
       level: "all",
       origin: "all",
       pendingOnly: false,
-      hintOnly: false,
       notedOnly: false,
       page: 0,
       confirmReset: false,
       done: loaded.done,
       hints: loaded.hints,
       notes: loaded.notes,
-      times: loaded.times
+      times: loaded.times,
+      steps: loaded.steps,
+      flags: loaded.flags,
+      examSim: loaded.examSim
     };
 
     const viewTreeEl = document.getElementById("view-tree");
@@ -620,21 +967,24 @@
     const levelFilterEl = document.getElementById("level-filter");
     const originFilterEl = document.getElementById("origin-filter");
     const pendingBtn = document.getElementById("pending-only");
-    const hintOnlyBtn = document.getElementById("hint-only");
     const notedOnlyBtn = document.getElementById("noted-only");
     const menuToggleBtn = document.getElementById("menu-toggle");
     const optionsMenuEl = document.getElementById("options-menu");
+    const examSimBtn = document.getElementById("exam-sim-btn");
+    const examSimStateEl = document.getElementById("exam-sim-state");
+    const previewAllBtn = document.getElementById("preview-all-btn");
+    const previewAllStateEl = document.getElementById("preview-all-state");
     const resetBtn = document.getElementById("reset-progress");
     const resetLabel = document.getElementById("reset-label");
     const exportBtn = document.getElementById("export-btn");
     const exportMdBtn = document.getElementById("export-md-btn");
     const importBtn = document.getElementById("import-btn");
     const importFileEl = document.getElementById("import-file");
+    const readinessBtn = document.getElementById("readiness-btn");
+    const simBadgeEl = document.getElementById("sim-badge");
     const overallProgressEl = document.getElementById("overall-progress");
     const progressBarEl = document.getElementById("progress-bar");
     const progressFillEl = document.getElementById("progress-fill");
-    const activeTimerPillEl = document.getElementById("active-timer-pill");
-    const activeTimerLabelEl = document.getElementById("active-timer-label");
     const resultsCountEl = document.getElementById("results-count");
     const clearAllFiltersBtn = document.getElementById("clear-all-filters");
     const paginationEl = document.getElementById("list-pagination");
@@ -652,102 +1002,8 @@
     let lastModalTrigger = null;
     let recentlyUnlockedIds = new Set();
     let unlockAnimTimer = null;
-
-    // Silent per-machine session timer
-    const activeSession = { machineId: null, startedAt: 0, interval: null, ticks: 0 };
-
-    function formatDuration(totalSec) {
-      const s = Math.max(0, Math.floor(totalSec || 0));
-      const h = Math.floor(s / 3600);
-      const m = Math.floor((s % 3600) / 60);
-      const sec = s % 60;
-      const pad = (v) => String(v).padStart(2, "0");
-      return h > 0 ? `${h}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
-    }
-
-    function formatCompactDuration(totalSec) {
-      const s = Math.max(0, Math.floor(totalSec || 0));
-      if (!s) return "";
-      const h = Math.floor(s / 3600);
-      const m = Math.floor((s % 3600) / 60);
-      if (h > 0) return m > 0 ? `${h}h ${m}m` : `${h}h`;
-      return m > 0 ? `${m}m` : `${s}s`;
-    }
-
-    function getMachineSeconds(id) {
-      let base = state.times[id] || 0;
-      if (activeSession.machineId === id && activeSession.startedAt) {
-        base += Math.floor((Date.now() - activeSession.startedAt) / 1000);
-      }
-      return base;
-    }
-
-    function flushActiveSession(stop = false) {
-      if (!activeSession.machineId) return;
-      const id = activeSession.machineId;
-      const elapsed = Math.floor((Date.now() - activeSession.startedAt) / 1000);
-      if (elapsed > 0) {
-        state.times[id] = (state.times[id] || 0) + elapsed;
-        activeSession.startedAt = Date.now();
-        saveProgress();
-      }
-      if (stop) {
-        clearInterval(activeSession.interval);
-        activeSession.machineId = null;
-        activeSession.startedAt = 0;
-        activeSession.interval = null;
-        activeSession.ticks = 0;
-      }
-      syncTimerUI();
-    }
-
-    function toggleSessionTimer(id) {
-      if (activeSession.machineId === id) {
-        flushActiveSession(true);
-        renderInspector(false);
-        return;
-      }
-      if (activeSession.machineId) {
-        flushActiveSession(true);
-      }
-      activeSession.machineId = id;
-      activeSession.startedAt = Date.now();
-      activeSession.ticks = 0;
-      activeSession.interval = setInterval(() => {
-        activeSession.ticks += 1;
-        if (activeSession.ticks % 15 === 0) flushActiveSession(false);
-        else syncTimerUI();
-      }, 1000);
-      syncTimerUI();
-      renderInspector(false);
-    }
-
-    function resetSessionTimer(id) {
-      if (activeSession.machineId === id) flushActiveSession(true);
-      delete state.times[id];
-      saveProgress();
-      syncTimerUI();
-      render(false);
-    }
-
-    function syncTimerUI() {
-      if (activeSession.machineId) {
-        const m = machinesById.get(activeSession.machineId);
-        const sec = getMachineSeconds(activeSession.machineId);
-        activeTimerPillEl.hidden = false;
-        activeTimerLabelEl.textContent = `${m ? m.name : ""} · ${formatDuration(sec)}`;
-      } else {
-        activeTimerPillEl.hidden = true;
-        activeTimerLabelEl.textContent = "";
-      }
-      const codexClock = inspectorContentEl.querySelector("[data-timer-readout]");
-      if (codexClock) {
-        const cid = codexClock.dataset.timerReadout;
-        codexClock.textContent = formatDuration(getMachineSeconds(cid));
-      }
-    }
-
-    window.addEventListener("beforeunload", () => flushActiveSession(false));
+    let recentlyLeveledMethods = new Set();
+    let levelUpAnimTimer = null;
 
     function copyTextToClipboard(text) {
       if (navigator.clipboard?.writeText) {
@@ -780,15 +1036,14 @@
       const concepts = getStudyConcepts(m);
       const report = getMachineReport(m);
       const savedNote = (state.notes[m.id] || "").trim();
-      const timeSec = getMachineSeconds(m.id);
-      const mode = state.done.has(m.id) ? (state.hints.has(m.id) ? "Con pista" : "A ciegas") : "Pendiente";
+      const status = state.done.has(m.id) ? (state.flags[m.id] ? "Completada (flag verificada)" : "Completada") : "Pendiente";
 
       return [
         `# ${m.name} (${m.difficulty} · ${env})`,
         "",
         `- **HTB:** ${getMachineUrl(m)}`,
         `- **Track:** ${track} · **Rama:** ${nodeLabel}`,
-        `- **Estado:** ${mode}${timeSec ? ` · **Tiempo:** ${formatDuration(timeSec)}` : ""}`,
+        `- **Estado:** ${status}`,
         m.skills.length ? `- **Temas clave:** ${m.skills.join(", ")}` : null,
         "",
         `## Qué estudiar`,
@@ -807,36 +1062,23 @@
       const cptsDone = scheduledMachines.filter((m) => state.done.has(m.id)).length;
       const oscpDone = oscpOnlyMachines.filter((m) => state.done.has(m.id)).length;
       const doneList = MACHINES.filter((m) => state.done.has(m.id));
-      const hintList = doneList.filter((m) => state.hints.has(m.id));
       const notedList = MACHINES.filter((m) => (state.notes[m.id] || "").trim());
-      const totalSec = Object.keys(state.times).reduce((acc, id) => acc + getMachineSeconds(id), 0);
 
       const lines = [
         `# Bitácora de Progreso CPTS + OSCP+`,
         "",
         `- **Fecha:** ${today}`,
         `- **Progreso total:** ${state.done.size}/${MACHINES.length} (CPTS Core: ${cptsDone}/${scheduledMachines.length} · OSCP+: ${oscpDone}/${oscpOnlyMachines.length})`,
-        `- **Resueltas a ciegas:** ${doneList.length - hintList.length} · **Con pista (para repasar):** ${hintList.length}`,
-        totalSec ? `- **Tiempo acumulado registrado:** ${formatDuration(totalSec)}` : null,
         ""
-      ].filter((l) => l !== null);
+      ];
 
       if (doneList.length) {
-        lines.push("## Máquinas completadas", "", "| Máquina | Entorno | Dificultad | Modalidad | Tiempo |", "| --- | --- | --- | --- | --- |");
+        lines.push("## Máquinas completadas", "", "| Máquina | Entorno | Dificultad | Complejidad | Flag |", "| --- | --- | --- | --- | --- |");
         doneList.forEach((m) => {
           const env = m.os || catMeta(m.cat).label;
-          const mode = state.hints.has(m.id) ? "Con pista" : "A ciegas";
-          const t = formatCompactDuration(getMachineSeconds(m.id)) || "—";
-          lines.push(`| ${m.name} | ${env} | ${m.difficulty} | ${mode} | ${t} |`);
-        });
-        lines.push("");
-      }
-
-      if (hintList.length) {
-        lines.push("## Cola de repaso a ciegas (resueltas con pista)", "");
-        hintList.forEach((m) => {
-          const reinf = findBlindReinforcement(m);
-          lines.push(`- **${m.name}** (${m.difficulty})${reinf ? ` → reforzar a ciegas en **${reinf.name}** (${reinf.difficulty})` : ""}`);
+          const comp = `${getComplexity(m)}/10`;
+          const hasFlag = state.flags[m.id] ? "Verificada" : "—";
+          lines.push(`| ${m.name} | ${env} | ${m.difficulty} | ${comp} | ${hasFlag} |`);
         });
         lines.push("");
       }
@@ -876,22 +1118,6 @@
       return "Registra puertos y aplicaciones descubiertas, la evidencia reproducible del acceso inicial y las medidas concretas para cerrar la escalada de privilegios en Linux.";
     }
 
-    function findBlindReinforcement(machine) {
-      if (!machine) return null;
-      for (const alt of machine.alternatives || []) {
-        const altId = machineIdsByName.get(alt.name.toLowerCase());
-        if (altId && altId !== machine.id && !state.done.has(altId)) {
-          return machinesById.get(altId);
-        }
-      }
-      return MACHINES.find((cand) =>
-        cand.id !== machine.id &&
-        !state.done.has(cand.id) &&
-        cand.cat === machine.cat &&
-        cand.difficulty === machine.difficulty
-      ) || null;
-    }
-
     function setMenuOpen(open) {
       state.menuOpen = open;
       optionsMenuEl.hidden = !open;
@@ -904,16 +1130,22 @@
       Object.entries(state.notes).forEach(([id, txt]) => {
         if (typeof txt === "string" && txt.trim()) cleanNotes[id] = txt;
       });
-      const cleanTimes = {};
-      Object.entries(state.times).forEach(([id, sec]) => {
-        const n = Math.floor(Number(sec));
-        if (Number.isFinite(n) && n > 0) cleanTimes[id] = n;
+      const cleanSteps = {};
+      Object.entries(state.steps).forEach(([id, arr]) => {
+        if (Array.isArray(arr) && arr.length) cleanSteps[id] = arr.filter((k) => VALID_STEP_KEYS.has(k));
+      });
+      const cleanFlags = {};
+      Object.entries(state.flags).forEach(([id, val]) => {
+        if (isValidProofToken(val)) {
+          cleanFlags[id] = val.trim().toLowerCase();
+        }
       });
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         done: [...state.done],
-        hints: [...state.hints].filter((id) => state.done.has(id)),
         notes: cleanNotes,
-        times: cleanTimes
+        steps: cleanSteps,
+        flags: cleanFlags,
+        examSim: Boolean(state.examSim)
       }));
     }
 
@@ -961,15 +1193,262 @@
       progressBarEl.setAttribute("aria-valuenow", String(completed));
       progressFillEl.style.transform = `scaleX(${completed / total})`;
 
+      simBadgeEl.hidden = !state.examSim;
+      examSimBtn.setAttribute("aria-checked", String(Boolean(state.examSim)));
+      examSimStateEl.textContent = state.examSim ? "On" : "Off";
+      examSimStateEl.classList.toggle("is-on", Boolean(state.examSim));
+
+      if (previewAllBtn && previewAllStateEl) {
+        previewAllBtn.setAttribute("aria-checked", String(Boolean(state.previewAll)));
+        previewAllStateEl.textContent = state.previewAll ? "On" : "Off";
+        previewAllStateEl.classList.toggle("is-on", Boolean(state.previewAll));
+      }
+
       const hasNotes = Object.values(state.notes).some((v) => v && v.trim());
-      const hasTimes = Object.values(state.times).some((v) => v > 0);
-      const hasAnyProgress = state.done.size > 0 || state.hints.size > 0 || hasNotes || hasTimes;
+      const hasSteps = Object.values(state.steps).some((arr) => Array.isArray(arr) && arr.length > 0);
+      const hasFlags = Object.keys(state.flags).length > 0;
+      const hasAnyProgress = state.done.size > 0 || hasNotes || hasSteps || hasFlags;
       resetBtn.disabled = !hasAnyProgress;
       if (!hasAnyProgress) clearResetConfirm();
-      syncTimerUI();
     }
 
-    // === SKILL TREE RENDERING & DYNAMIC SVG CURVED BRANCHES ===
+    function getNodeSplit(node) {
+      const trunk = [...node.reqs, node.boss].map((id) => machinesById.get(id)).filter(Boolean);
+      const branches = node.refs.map((id) => machinesById.get(id)).filter(Boolean);
+      return {
+        trunk,
+        branches,
+        reqs: node.reqs.map((id) => machinesById.get(id)).filter(Boolean),
+        refs: branches,
+        boss: machinesById.get(node.boss) || null
+      };
+    }
+
+    // === SKILL TREE RENDERING & DYNAMIC 5-TIER ESCALATING SVG ARCHITECTURE ===
+    function renderBossFrameSvg(tier, isCapstone, isMastered = false) {
+      const masteryTicks = isMastered
+        ? `<path class="boss-mastery-ticks" d="M 50 1 V 5.5 M 50 94.5 V 99 M 1 50 H 5.5 M 94.5 50 H 99 M 15.3 15.3 L 18.5 18.5 M 81.5 81.5 L 84.7 84.7 M 84.7 15.3 L 81.5 18.5 M 18.5 81.5 L 15.3 84.7" />`
+        : "";
+      if (tier === "easy") {
+        const base = isCapstone
+          ? `<circle class="boss-frame tier-easy" cx="50" cy="50" r="48.5" stroke-dasharray="6 4" />`
+          : (isMastered ? `<circle class="boss-frame tier-easy" cx="50" cy="50" r="48.5" />` : "");
+        return base + masteryTicks;
+      }
+      if (tier === "medium") {
+        return `
+          <circle class="boss-frame tier-medium" cx="50" cy="50" r="48.5" />
+          <path class="boss-frame-accent tier-medium" d="M 50 0.5 V 6 M 50 94 V 99.5 M 0.5 50 H 6 M 94 50 H 99.5" />
+          ${masteryTicks}
+        `;
+      }
+      if (tier === "ad") {
+        return `
+          <polygon class="boss-frame tier-ad" points="50,1.5 92,25.7 92,74.3 50,98.5 8,74.3 8,25.7" />
+          <circle class="boss-frame-dot tier-ad" cx="50" cy="1.5" r="2.2" />
+          <circle class="boss-frame-dot tier-ad" cx="92" cy="25.7" r="1.8" />
+          <circle class="boss-frame-dot tier-ad" cx="92" cy="74.3" r="1.8" />
+          <circle class="boss-frame-dot tier-ad" cx="50" cy="98.5" r="2.2" />
+          <circle class="boss-frame-dot tier-ad" cx="8" cy="74.3" r="1.8" />
+          <circle class="boss-frame-dot tier-ad" cx="8" cy="25.7" r="1.8" />
+          ${masteryTicks}
+        `;
+      }
+      if (tier === "hard") {
+        return `
+          <polygon class="boss-frame tier-hard" points="30,2 70,2 98,30 98,70 70,98 30,98 2,70 2,30" />
+          <polygon class="boss-frame-inner tier-hard" points="33,6.5 67,6.5 93.5,33 93.5,67 67,93.5 33,93.5 6.5,67 6.5,33" />
+          <path class="boss-frame-accent tier-hard" d="M 50 0.5 V 7 M 50 93 V 99.5 M 0.5 50 H 7 M 93 50 H 99.5" />
+          ${masteryTicks}
+        `;
+      }
+      // Tier V: Insane — Sovereign double octagonal-star reliquary frame
+      return `
+        <polygon class="boss-frame tier-insane" points="50,1 85,15 99,50 85,85 50,99 15,85 1,50 15,15" />
+        <polygon class="boss-frame-gold tier-insane" points="29,4 71,4 96,29 96,71 71,96 29,96 4,71 4,29" />
+        <path class="boss-frame-accent tier-insane" d="M 46 3 L 50 0.5 L 54 3 M 46 97 L 50 99.5 L 54 97 M 3 46 L 0.5 50 L 3 54 M 97 46 L 99.5 50 L 97 54" />
+        ${masteryTicks}
+      `;
+    }
+
+    function buildMethodArcPath(a, b, famIndex, totalSpread = 1) {
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const dist = Math.hypot(dx, dy) || 1;
+      // Gentle outward lateral sweep so constellation arcs glide cleanly around nodes
+      const dir = ((famIndex % 2 === 0 ? 1 : -1) * (dx >= 0 ? 1 : -1)) || 1;
+      const bow = Math.min(92, Math.max(22, dist * 0.22)) * dir * totalSpread;
+      const nx = -dy / dist;
+      const ny = dx / dist;
+      const cx1 = a.x + dx * 0.32 + nx * bow;
+      const cy1 = a.y + dy * 0.32 + ny * bow * 0.45;
+      const cx2 = a.x + dx * 0.68 + nx * bow;
+      const cy2 = a.y + dy * 0.68 + ny * bow * 0.45;
+      return `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} C ${cx1.toFixed(1)} ${cy1.toFixed(1)}, ${cx2.toFixed(1)} ${cy2.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+    }
+
+    function getTreeZoom() {
+      return Number.isFinite(state.zoom) && state.zoom > 0 ? state.zoom : 1;
+    }
+
+    function applyTreeZoom(nextZoom) {
+      const clamped = Math.max(0.45, Math.min(1.35, Math.round(nextZoom * 100) / 100));
+      state.zoom = clamped;
+      const viewport = skillTreeHostEl.querySelector(".tree-viewport");
+      const stage = skillTreeHostEl.querySelector(".tree-stage");
+      const canvas = skillTreeHostEl.querySelector(".tree-canvas");
+      const readout = skillTreeHostEl.querySelector("[data-zoom-reset]");
+      if (readout) readout.textContent = `${Math.round(clamped * 100)}%`;
+      if (typeof hideMachineHoverCard === "function") hideMachineHoverCard();
+      if (!canvas || !stage) return;
+
+      // Preserve current horizontal center ratio before resizing
+      const hadOverflow = viewport && viewport.scrollWidth > viewport.clientWidth + 4;
+      const centerRatio = hadOverflow
+        ? (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth
+        : 0.5;
+
+      // Measure true unscaled base dimensions cleanly (never compound previous zoom!)
+      canvas.style.width = "";
+      canvas.style.transform = "";
+      stage.style.minWidth = "";
+      stage.style.height = "";
+      const baseW = Math.max(viewport ? viewport.clientWidth : 0, canvas.scrollWidth || canvas.offsetWidth);
+      const naturalH = canvas.scrollHeight || canvas.offsetHeight;
+
+      if (clamped !== 1) {
+        canvas.style.width = `${baseW}px`;
+        canvas.style.transform = `scale(${clamped})`;
+        stage.style.height = `${Math.ceil(naturalH * clamped)}px`;
+        stage.style.minWidth = clamped > 1 ? `${Math.ceil(baseW * clamped)}px` : "";
+      }
+
+      if (viewport) {
+        const canPan = viewport.scrollWidth > viewport.clientWidth + 4;
+        viewport.classList.toggle("is-zoomed", canPan);
+        if (canPan) {
+          const targetScroll = Math.round(centerRatio * viewport.scrollWidth - viewport.clientWidth / 2);
+          viewport.scrollLeft = Math.max(0, Math.min(viewport.scrollWidth - viewport.clientWidth, targetScroll));
+        } else {
+          viewport.scrollLeft = 0;
+        }
+      }
+      requestAnimationFrame(() => drawTreeConnectors());
+    }
+
+    function fitTreeToViewport() {
+      const viewport = skillTreeHostEl.querySelector(".tree-viewport");
+      const stage = skillTreeHostEl.querySelector(".tree-stage");
+      const canvas = skillTreeHostEl.querySelector(".tree-canvas");
+      if (!viewport || !stage || !canvas) return;
+      canvas.style.width = "";
+      canvas.style.transform = "";
+      stage.style.minWidth = "";
+      stage.style.height = "";
+      const naturalW = Math.max(viewport.clientWidth, canvas.scrollWidth || canvas.offsetWidth);
+      const naturalH = canvas.scrollHeight || canvas.offsetHeight;
+      if (!naturalW || !naturalH) return;
+      const availW = Math.max(320, viewport.clientWidth - 16);
+      const availH = Math.max(420, window.innerHeight - 230);
+      const fitW = availW / naturalW;
+      const fitH = availH / naturalH;
+      const target = Math.max(0.45, Math.min(1, Math.min(fitW, fitH)));
+      applyTreeZoom(target);
+    }
+
+    function getEffectiveCanvasScale(canvas, cRect) {
+      if (canvas?.offsetWidth > 0 && cRect?.width > 0) {
+        return cRect.width / canvas.offsetWidth;
+      }
+      return getTreeZoom();
+    }
+
+    function collectVisibleMachineOrbs(canvas, cRect) {
+      const z = getEffectiveCanvasScale(canvas, cRect);
+      const orbs = [];
+      canvas.querySelectorAll("[data-machine-orb]").forEach((el) => {
+        const mid = el.dataset.machineOrb;
+        const clusterId = el.dataset.clusterId || "";
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const methods = machineMethodsMap.get(mid) || [];
+        orbs.push({
+          id: mid,
+          clusterId,
+          el,
+          x: (r.left + r.width / 2 - cRect.left) / z,
+          y: (r.top + r.height / 2 - cRect.top) / z,
+          r: (r.width / 2) / z,
+          methods,
+          primary: methods[0] || "web-cmd"
+        });
+      });
+      orbs.sort((a, b) => (a.y - b.y) || (a.x - b.x));
+      return orbs;
+    }
+
+    function applyMethodHoverHighlight(machineId) {
+      const canvas = skillTreeHostEl.querySelector(".tree-canvas");
+      const svg = skillTreeHostEl.querySelector(".tree-svg-links");
+      if (!canvas || !svg) return;
+      const hoverLayer = svg.querySelector(".tree-method-hover-layer");
+      canvas.querySelectorAll(".is-method-hover-peer, .is-method-hover-source").forEach((el) => {
+        el.classList.remove("is-method-hover-peer", "is-method-hover-source");
+      });
+      if (!hoverLayer) return;
+
+      if (!machineId || state.methodFilter === "off") {
+        hoverLayer.innerHTML = "";
+        canvas.classList.remove("has-method-hover");
+        return;
+      }
+
+      const cRect = canvas.getBoundingClientRect();
+      const orbs = collectVisibleMachineOrbs(canvas, cRect);
+      const src = orbs.find((o) => o.id === machineId);
+      if (!src || !src.methods.length) {
+        hoverLayer.innerHTML = "";
+        canvas.classList.remove("has-method-hover");
+        return;
+      }
+
+      // Connect hovered machine to unlocked peer machines in OTHER clusters sharing its procedure families
+      const targetFams = state.methodFilter !== "all" && src.methods.includes(state.methodFilter)
+        ? [state.methodFilter]
+        : src.methods.slice(0, 2);
+
+      const hoverPaths = [];
+      const peerEls = new Set();
+
+      targetFams.forEach((famId) => {
+        const fam = methodFamilyById.get(famId);
+        if (!fam) return;
+        const famIdx = METHOD_FAMILIES.findIndex((f) => f.id === famId);
+        const peers = orbs
+          .filter((o) => o.id !== src.id && o.clusterId !== src.clusterId && o.methods.includes(famId))
+          .sort((a, b) => Math.hypot(a.x - src.x, a.y - src.y) - Math.hypot(b.x - src.x, b.y - src.y))
+          .slice(0, 6);
+
+        peers.forEach((peer, idx) => {
+          peerEls.add(peer.el);
+          const d = buildMethodArcPath(src, peer, famIdx + idx, 0.85);
+          hoverPaths.push(`<path class="tree-edge-method-hover" style="stroke:${fam.color}" d="${d}" />`);
+          hoverPaths.push(`<circle class="tree-method-dot" style="fill:${fam.color}" cx="${peer.x.toFixed(1)}" cy="${peer.y.toFixed(1)}" r="2.6" />`);
+        });
+      });
+
+      if (!hoverPaths.length) {
+        hoverLayer.innerHTML = "";
+        canvas.classList.remove("has-method-hover");
+        return;
+      }
+
+      src.el.classList.add("is-method-hover-source");
+      peerEls.forEach((el) => el.classList.add("is-method-hover-peer"));
+      canvas.classList.add("has-method-hover");
+      hoverLayer.innerHTML = hoverPaths.join("");
+    }
+
     function drawTreeConnectors() {
       const canvas = skillTreeHostEl.querySelector(".tree-canvas");
       const svg = skillTreeHostEl.querySelector(".tree-svg-links");
@@ -977,22 +1456,165 @@
 
       const cRect = canvas.getBoundingClientRect();
       if (!cRect.width || !cRect.height) return;
-      svg.setAttribute("viewBox", `0 0 ${cRect.width} ${cRect.height}`);
-      svg.setAttribute("width", String(cRect.width));
-      svg.setAttribute("height", String(cRect.height));
+      const z = getEffectiveCanvasScale(canvas, cRect);
+      const viewW = canvas.offsetWidth || (cRect.width / z);
+      const viewH = canvas.offsetHeight || (cRect.height / z);
+      svg.setAttribute("viewBox", `0 0 ${viewW.toFixed(1)} ${viewH.toFixed(1)}`);
+      svg.setAttribute("width", String(viewW.toFixed(1)));
+      svg.setAttribute("height", String(viewH.toFixed(1)));
 
       const evalById = evaluateTree();
+      const methodPaths = [];
+      const underPaths = [];
       const paths = [];
       const joints = [];
+
+      // 0) Subtle Cross-Cluster Methodology Constellation Threads (ONLY among unlocked/visible machines)
+      const allOrbs = collectVisibleMachineOrbs(canvas, cRect);
+      const mf = state.methodFilter || "all";
+      const matchedOrbIds = new Set();
+
+      if (mf !== "off" && allOrbs.length >= 2) {
+        const isSingleFam = mf !== "all" && methodFamilyById.has(mf);
+        const famsToDraw = isSingleFam ? [methodFamilyById.get(mf)] : METHOD_FAMILIES;
+
+        famsToDraw.forEach((fam) => {
+          const famIdx = METHOD_FAMILIES.findIndex((f) => f.id === fam.id);
+          const mastery = getMethodMastery(fam.id);
+          const lvl = mastery.level;
+          const isLeveling = recentlyLeveledMethods.has(fam.id);
+          const members = allOrbs.filter((o) => (isSingleFam ? o.methods.includes(fam.id) : o.primary === fam.id));
+          if (members.length < 2) return;
+
+          let chain = members;
+          if (!isSingleFam) {
+            const byCluster = new Map();
+            members.forEach((m) => {
+              if (!byCluster.has(m.clusterId)) byCluster.set(m.clusterId, m);
+            });
+            chain = [...byCluster.values()];
+          }
+
+          if (isSingleFam) {
+            members.forEach((m) => matchedOrbIds.add(m.id));
+          }
+
+          for (let i = 0; i < chain.length - 1; i++) {
+            const a = chain[i];
+            let b = null;
+            for (let j = i + 1; j < chain.length; j++) {
+              if (chain[j].clusterId !== a.clusterId) {
+                b = chain[j];
+                break;
+              }
+            }
+            if (!b) continue;
+            const d = buildMethodArcPath(a, b, famIdx, isSingleFam ? 0.95 : 1.05);
+            const focusCls = isSingleFam ? " is-focused" : "";
+            const animCls = isLeveling ? " is-leveling-up" : "";
+            // Level IV forged veins get a subtle outer dark casing + antique gold central filament
+            if (lvl >= 4) {
+              methodPaths.push(`<path class="tree-edge-method-casing${focusCls}" d="${d}" />`);
+            }
+            methodPaths.push(
+              `<path class="tree-edge-method method-lvl-${lvl}${focusCls}${animCls}" style="stroke:${fam.color}" data-method-fam="${fam.id}" data-method-lvl="${lvl}" d="${d}" />`
+            );
+            if (lvl >= 4) {
+              methodPaths.push(`<path class="tree-edge-method-core${focusCls}" d="${d}" />`);
+            }
+            if (isSingleFam || lvl >= 3) {
+              const dotR = isSingleFam ? 2.3 : (lvl >= 4 ? 2.1 : 1.6);
+              methodPaths.push(`<circle class="tree-method-dot method-lvl-${lvl}" style="fill:${fam.color}" cx="${a.x.toFixed(1)}" cy="${a.y.toFixed(1)}" r="${dotR}" />`);
+              methodPaths.push(`<circle class="tree-method-dot method-lvl-${lvl}" style="fill:${fam.color}" cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="${dotR}" />`);
+            }
+          }
+        });
+      }
+
+      // Sync pill filter highlight/dim classes on orbs
+      const isFilteredFam = mf !== "all" && mf !== "off" && methodFamilyById.has(mf);
+      canvas.classList.toggle("is-method-filtered", isFilteredFam);
+      allOrbs.forEach((o) => {
+        o.el.classList.toggle("is-method-match", isFilteredFam && matchedOrbIds.has(o.id));
+      });
+
+      const renderJoint = (x, y, tier, stateCls, scale = 1) => {
+        const r = (stateCls === "is-locked" ? 2.2 : 3.2) * scale;
+        if (tier === "medium" || tier === "hard") {
+          const d = (r + 1.1) * scale;
+          return `<polygon class="tree-joint tier-${tier} ${stateCls}" points="${x.toFixed(1)},${(y - d).toFixed(1)} ${(x + d).toFixed(1)},${y.toFixed(1)} ${x.toFixed(1)},${(y + d).toFixed(1)} ${(x - d).toFixed(1)},${y.toFixed(1)}" />`;
+        }
+        if (tier === "ad") {
+          const d = (r + 1.0) * scale;
+          const h = d * 0.86;
+          return `<polygon class="tree-joint tier-${tier} ${stateCls}" points="${(x - d * 0.5).toFixed(1)},${(y - h).toFixed(1)} ${(x + d * 0.5).toFixed(1)},${(y - h).toFixed(1)} ${(x + d).toFixed(1)},${y.toFixed(1)} ${(x + d * 0.5).toFixed(1)},${(y + h).toFixed(1)} ${(x - d * 0.5).toFixed(1)},${(y + h).toFixed(1)} ${(x - d).toFixed(1)},${y.toFixed(1)}" />`;
+        }
+        if (tier === "insane") {
+          const d = (r + 1.7) * scale;
+          return `<polygon class="tree-joint tier-${tier} ${stateCls}" points="${x.toFixed(1)},${(y - d).toFixed(1)} ${(x + d).toFixed(1)},${y.toFixed(1)} ${x.toFixed(1)},${(y + d).toFixed(1)} ${(x - d).toFixed(1)},${y.toFixed(1)}" /><circle class="tree-joint-core ${stateCls}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.5 * scale).toFixed(1)}" />`;
+        }
+        return `<circle class="tree-joint tier-${tier} ${stateCls}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" />`;
+      };
 
       for (const node of SKILL_TREE) {
         const childEv = evalById.get(node.id);
         if (!childEv?.isVisible) continue;
-        const childCircle = canvas.querySelector(`[data-tree-node="${node.id}"] .node-circle`);
-        if (!childCircle) continue;
-        const chR = childCircle.getBoundingClientRect();
-        const x2 = chR.left + chR.width / 2 - cRect.left;
-        const y2 = chR.top - cRect.top - 5;
+        const childBtn = canvas.querySelector(`[data-tree-node="${node.id}"]`);
+        const childCluster = childBtn?.closest(".node-cluster");
+        const childCircle = childBtn?.querySelector(".node-circle");
+        if (!childCluster || !childCircle) continue;
+
+        const tier = node.tier || "easy";
+        const chCircR = childCircle.getBoundingClientRect();
+        const bossCx = (chCircR.left + chCircR.width / 2 - cRect.left) / z;
+        const bossTop = (chCircR.top - cRect.top) / z;
+        const bossW = chCircR.width / z;
+
+        // 1) Intra-cluster edges: Fundamental(s) --dashed--> Requisito --solid--> Boss
+        const reqGroups = (childEv.isUnlocked || childEv.isCompleted) ? (node.reqGroups || []) : [];
+        const reqCount = reqGroups.length;
+        reqGroups.forEach((grp, idx) => {
+          const reqCard = childCluster.querySelector(`[data-req-card="${node.id}:${grp.req}"]`);
+          const reqOrb = childCluster.querySelector(`[data-req-orb="${node.id}:${grp.req}"]`);
+          if (!reqCard || !reqOrb) return;
+          const reqCardR = reqCard.getBoundingClientRect();
+          const reqOrbR = reqOrb.getBoundingClientRect();
+          const rx = (reqOrbR.left + reqOrbR.width / 2 - cRect.left) / z;
+          const reqTop = (reqOrbR.top - cRect.top) / z - 4;
+          const reqBottom = (reqCardR.bottom - cRect.top) / z + 3;
+          const reqDone = state.done.has(grp.req);
+
+          // 1a) Fundamental -> Requisito dashed curves
+          (grp.refs || []).forEach((refId) => {
+            const refCard = childCluster.querySelector(`[data-fund-card="${node.id}:${grp.req}:${refId}"]`);
+            const refOrb = childCluster.querySelector(`[data-fund-orb="${node.id}:${grp.req}:${refId}"]`);
+            if (!refCard || !refOrb) return;
+            const refCardR = refCard.getBoundingClientRect();
+            const refOrbR = refOrb.getBoundingClientRect();
+            const fx = (refOrbR.left + refOrbR.width / 2 - cRect.left) / z;
+            const fy = (refCardR.bottom - cRect.top) / z + 2;
+            const fDone = state.done.has(refId);
+            const midY = fy + (reqTop - fy) * 0.55;
+            const dRef = `M ${fx.toFixed(1)} ${fy.toFixed(1)} C ${fx.toFixed(1)} ${midY.toFixed(1)}, ${rx.toFixed(1)} ${midY.toFixed(1)}, ${rx.toFixed(1)} ${reqTop.toFixed(1)}`;
+            underPaths.push(`<path class="tree-edge-ref tier-${tier}${fDone ? " is-done" : ""}" d="${dRef}" />`);
+          });
+
+          // 1b) Requisito -> Boss converging solid curves
+          const spread = reqCount > 1 ? ((idx / (reqCount - 1)) - 0.5) * Math.min(28, bossW * 0.34) : 0;
+          const targetX = bossCx + spread;
+          const targetY = bossTop - 4;
+          const midY = reqBottom + (targetY - reqBottom) * 0.55;
+          const dReq = `M ${rx.toFixed(1)} ${reqBottom.toFixed(1)} C ${rx.toFixed(1)} ${midY.toFixed(1)}, ${targetX.toFixed(1)} ${midY.toFixed(1)}, ${targetX.toFixed(1)} ${targetY.toFixed(1)}`;
+          const reqStateCls = (reqDone || childEv.isCompleted) ? "is-done" : "is-active";
+          paths.push(`<path class="tree-edge-req tier-${tier} ${reqStateCls}" d="${dReq}" />`);
+          joints.push(`<circle class="tree-req-joint tier-${tier} ${reqStateCls}" cx="${targetX.toFixed(1)}" cy="${targetY.toFixed(1)}" r="2.4" />`);
+        });
+
+        // 2) Inter-Boss Tier Highways: Parent Boss -> Child Cluster entry
+        const entryEl = childCluster.querySelector(".req-groups-row") || childCircle;
+        const entryR = entryEl.getBoundingClientRect();
+        const x2 = bossCx;
+        const y2 = (entryR.top - cRect.top) / z - 10;
 
         for (const pid of node.parents) {
           const parentEv = evalById.get(pid);
@@ -1002,20 +1624,37 @@
           if (!parentBtn || !parentCircle) continue;
           const pBtnR = parentBtn.getBoundingClientRect();
           const pCircR = parentCircle.getBoundingClientRect();
-          const x1 = pCircR.left + pCircR.width / 2 - cRect.left;
-          const y1 = pBtnR.bottom - cRect.top + 7;
+          const x1 = (pCircR.left + pCircR.width / 2 - cRect.left) / z;
+          const y1 = (pBtnR.bottom - cRect.top) / z + 8;
           const midY = y1 + (y2 - y1) * 0.5;
-          const activeLink = parentEv.isCompleted && (childEv.isUnlocked || childEv.isCompleted);
+          const hashSign = ((pid.charCodeAt(0) + node.id.charCodeAt(node.id.length - 1)) % 2 === 0) ? 1 : -1;
+          const sway = hashSign * Math.min(24, Math.abs(x2 - x1) * 0.12 + 10);
+          const isMasteredLink = parentEv.isCompleted && childEv.isCompleted;
+          const activeLink = Boolean(state.previewAll) || (parentEv.isCompleted && (childEv.isUnlocked || childEv.isCompleted));
           const isNewEdge = activeLink && recentlyUnlockedIds.has(node.id);
-          const stateCls = activeLink ? "is-active" : "is-locked";
-          paths.push(`<path class="tree-edge ${stateCls}${isNewEdge ? " is-drawing" : ""}" d="M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${midY.toFixed(1)}, ${x2.toFixed(1)} ${midY.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}" />`);
-          joints.push(`<circle class="tree-joint ${stateCls}" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="2.6" />`);
-          joints.push(`<circle class="tree-joint ${stateCls}" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="2.6" />`);
+          const stateCls = isMasteredLink ? "is-mastered" : activeLink ? "is-active" : "is-locked";
+          const dStr = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + sway).toFixed(1)} ${midY.toFixed(1)}, ${(x2 - sway * 0.65).toFixed(1)} ${midY.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+
+          if ((tier === "hard" || tier === "insane") && activeLink) {
+            paths.push(`<path class="tree-edge-rail tier-${tier} ${stateCls}" d="${dStr}" />`);
+          }
+          paths.push(`<path class="tree-edge tier-${tier} ${stateCls}${isNewEdge ? " is-drawing" : ""}" d="${dStr}" />`);
+          if (tier === "insane" && activeLink) {
+            paths.push(`<path class="tree-edge-filament ${stateCls}" d="${dStr}" />`);
+          }
+          joints.push(renderJoint(x1, y1, tier, stateCls, 1));
+          joints.push(renderJoint(x2, y2, tier, stateCls, 0.92));
         }
       }
-      svg.innerHTML = paths.join("") + joints.join("");
 
-      const drawingPaths = svg.querySelectorAll(".tree-edge.is-drawing");
+      svg.innerHTML =
+        `<g class="tree-method-layer">${methodPaths.join("")}</g>` +
+        `<g class="tree-method-hover-layer"></g>` +
+        underPaths.join("") +
+        paths.join("") +
+        joints.join("");
+
+      const drawingPaths = svg.querySelectorAll(".tree-edge.is-drawing, .tree-edge-method.is-leveling-up");
       if (drawingPaths.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         drawingPaths.forEach((p) => {
           const len = p.getTotalLength();
@@ -1045,65 +1684,52 @@
       const nodeId = btn.dataset.treeNode;
       const evalById = evaluateTree();
       const ev = evalById.get(nodeId);
-      if (!ev) return;
+      if (!ev || ev.isBossUnlocked) return;
 
-      const { node, doneCount, total, req, isCompleted, isMastered, isUnlocked } = ev;
+      const { node, isUnlocked } = ev;
       let statusLine = "";
       let bodyLine = "";
 
-      if (!isUnlocked && !isCompleted) {
+      if (!isUnlocked) {
         const missingParents = node.parents
           .filter((pid) => !evalById.get(pid)?.isCompleted)
           .map((pid) => treeNodeById.get(pid)?.label)
           .filter(Boolean);
         statusLine = "Bloqueado";
-        bodyLine = `Requiere: ${formatListEs(missingParents)}`;
-      } else if (node.kind === "boss") {
-        const boss = machinesById.get(node.machines[0]);
-        statusLine = isCompleted ? "Reto dominado" : `Reto integrador · ${boss?.difficulty || ""}`;
-        bodyLine = node.desc;
-      } else if (isMastered) {
-        statusLine = `Maestría 100 % · ${doneCount}/${total}`;
-        bodyLine = "Todas las máquinas de esta rama completadas.";
-      } else if (isCompleted) {
-        const extras = total - doneCount;
-        statusLine = `Rama dominada · ${doneCount}/${total}`;
-        bodyLine = `Camino abierto · ${extras} ${extras === 1 ? "extra opcional" : "extras opcionales"} para maestría 100 %.`;
+        bodyLine = `Derrota primero a: ${formatListEs(missingParents)}`;
       } else {
-        const nextMid = node.machines.find((mid) => !state.done.has(mid));
-        const nextBox = nextMid ? machinesById.get(nextMid) : null;
-        statusLine = `Disponible · ${doneCount}/${req} para avanzar`;
-        bodyLine = nextBox ? `Siguiente sugerida: ${nextBox.name} (${nextBox.difficulty})` : node.desc;
+        const missingReqs = node.reqs
+          .filter((id) => !state.done.has(id))
+          .map((id) => machinesById.get(id)?.name)
+          .filter(Boolean);
+        statusLine = `Jefe sellado · ${ev.reqsDone}/${ev.reqsTotal} req`;
+        bodyLine = `Completa primero: ${formatListEs(missingReqs)}`;
       }
 
       tip.innerHTML = `
         <div class="tooltip-head">
           <strong>${escapeHtml(node.label)}</strong>
-          <span class="tooltip-status${isMastered ? " is-mastered" : isCompleted ? " is-done" : isUnlocked ? " is-active" : ""}">${escapeHtml(statusLine)}</span>
+          <span class="tooltip-status${isUnlocked ? " is-active" : ""}">${escapeHtml(statusLine)}</span>
         </div>
         <p class="tooltip-body">${escapeHtml(bodyLine)}</p>
       `;
       tip.hidden = false;
 
       const cRect = canvas.getBoundingClientRect();
+      const z = getEffectiveCanvasScale(canvas, cRect);
+      const canvasW = canvas.offsetWidth || (cRect.width / z);
       const circ = btn.querySelector(".node-circle") || btn;
       const bRect = circ.getBoundingClientRect();
       const tipW = tip.offsetWidth || 228;
       const tipH = tip.offsetHeight || 64;
 
-      let left = bRect.left + bRect.width / 2 - cRect.left - tipW / 2;
-      left = Math.max(8, Math.min(cRect.width - tipW - 8, left));
-
-      let top = bRect.top - cRect.top - tipH - 12;
-      let placeBelow = false;
-      if (top < 6) {
-        top = btn.getBoundingClientRect().bottom - cRect.top + 10;
-        placeBelow = true;
-      }
+      let left = (bRect.left + bRect.width / 2 - cRect.left) / z - tipW / 2;
+      left = Math.max(8, Math.min(canvasW - tipW - 8, left));
+      let top = (bRect.top - cRect.top) / z - tipH - 12;
+      if (top < 6) top = (btn.getBoundingClientRect().bottom - cRect.top) / z + 10;
 
       tip.style.left = `${left.toFixed(1)}px`;
       tip.style.top = `${top.toFixed(1)}px`;
-      tip.classList.toggle("is-below", placeBelow);
     }
 
     function renderSkillTree() {
@@ -1114,7 +1740,7 @@
       const visibleCount = allEvals.filter((e) => e.isVisible).length;
       const hiddenCount = SKILL_TREE.length - visibleCount;
 
-      // Group visible nodes by row
+      // Group VISIBLE nodes by row (progressive unlocking / optional previewAll)
       const rowsMap = new Map();
       for (const ev of allEvals) {
         if (!ev.isVisible) continue;
@@ -1124,106 +1750,392 @@
       }
       const sortedRows = [...rowsMap.keys()].sort((a, b) => a - b);
 
-      const subtitle = unlockedPending.length === 0
-        ? "Completaste todo el árbol de habilidades CPTS + OSCP+."
-        : unlockedPending.length === 1
-          ? (unlockedPending[0].node.kind === "boss"
-            ? `Reto integrador desbloqueado: ${unlockedPending[0].node.label}. Complétalo para abrir nuevas ramas.`
-            : `Completa ${unlockedPending[0].node.label} (${unlockedPending[0].doneCount}/${unlockedPending[0].req}) para ramificar el árbol.`)
-          : `Elige qué rama explorar ahora: ${unlockedPending.slice(0, 3).map((e) => e.node.label).join(" · ")}.`;
+      // Compute methodology families currently available across >=2 UNLOCKED clusters
+      const unlockedMachinesByFam = new Map();
+      const unlockedClustersByFam = new Map();
+      for (const ev of allEvals) {
+        if (!ev.isUnlocked && !ev.isCompleted) continue;
+        const visibleMids = [...ev.node.refs, ...ev.node.reqs, ...(ev.isBossUnlocked ? [ev.node.boss] : [])];
+        visibleMids.forEach((mid) => {
+          (machineMethodsMap.get(mid) || []).forEach((famId) => {
+            if (!unlockedMachinesByFam.has(famId)) unlockedMachinesByFam.set(famId, new Set());
+            if (!unlockedClustersByFam.has(famId)) unlockedClustersByFam.set(famId, new Set());
+            unlockedMachinesByFam.get(famId).add(mid);
+            unlockedClustersByFam.get(famId).add(ev.node.id);
+          });
+        });
+      }
+      const activeFamilies = METHOD_FAMILIES.filter((f) => (unlockedClustersByFam.get(f.id)?.size || 0) >= 2);
+      const discoveredFamilies = METHOD_FAMILIES.filter((f) => (unlockedClustersByFam.get(f.id)?.size || 0) >= 1);
+      if (state.methodFilter !== "all" && state.methodFilter !== "off" && !activeFamilies.some((f) => f.id === state.methodFilter)) {
+        state.methodFilter = "all";
+      }
 
-      const ringR = 44;
+      const subtitle = state.previewAll
+        ? `Vista previa · ${SKILL_TREE.length} jefes · ${MACHINES.length} máquinas`
+        : unlockedPending.length === 0
+          ? "Ruta CPTS + OSCP+ completada"
+          : unlockedPending.length === 1
+            ? `${unlockedPending[0].node.label} · ${unlockedPending[0].reqsDone}/${unlockedPending[0].reqsTotal} req`
+            : unlockedPending.slice(0, 3).map((e) => e.node.label).join(" · ");
+
+      const ringR = 42;
       const ringCirc = (2 * Math.PI * ringR).toFixed(2);
-      const showFrontierBtn = sortedRows.length >= 3 && unlockedPending.length > 0;
-      const frontierTargetId = unlockedPending[unlockedPending.length - 1]?.node.id || "";
+      const activePendingEv = unlockedPending.find((e) => e.doneCount > 0 || e.node.machines.some((mid) => state.steps[mid]?.length > 0))
+        || unlockedPending[unlockedPending.length - 1];
+      const frontierTargetId = activePendingEv?.node.id || "";
+      const showFrontierBtn = Boolean(activePendingEv && activePendingEv.node.row >= 1);
+
+      // Precompute tier summaries for architectural section banners
+      const tierStats = {};
+      for (const ev of allEvals) {
+        const t = ev.node.tier || "easy";
+        if (!tierStats[t]) tierStats[t] = { bosses: 0, bossesDone: 0, machines: 0, machinesDone: 0 };
+        tierStats[t].bosses += 1;
+        if (ev.isCompleted) tierStats[t].bossesDone += 1;
+        tierStats[t].machines += ev.node.machines.length;
+        tierStats[t].machinesDone += ev.node.machines.filter((id) => state.done.has(id)).length;
+      }
+
+      let lastRenderedTier = null;
 
       const rowsHtml = sortedRows.map((rowIdx) => {
         const rowNodes = rowsMap.get(rowIdx);
-        return `<div class="tree-row" data-row="${rowIdx}">
-          ${rowNodes.map((ev) => {
-            const { node, doneCount, total, req, pct, isCompleted, isMastered, isUnlocked } = ev;
+        const rowTier = rowNodes[0]?.node.tier || "easy";
+        let tierBannerHtml = "";
+        if (rowTier !== lastRenderedTier) {
+          lastRenderedTier = rowTier;
+          const tm = TIER_META[rowTier] || TIER_META.easy;
+          const st = tierStats[rowTier] || { bosses: 0, bossesDone: 0, machines: 0, machinesDone: 0 };
+          const isConquered = st.bosses > 0 && st.bossesDone >= st.bosses;
+          tierBannerHtml = `
+            <div class="tree-tier-banner tier-${rowTier}${isConquered ? " is-conquered" : ""}" data-tier-section="${rowTier}">
+              <span class="tier-banner-line" aria-hidden="true"></span>
+              <div class="tier-banner-core">
+                <span class="tier-roman mono-num">${tm.roman}</span>
+                <div class="tier-banner-copy">
+                  <span class="tier-banner-title">${escapeHtml(tm.title)}</span>
+                  <span class="tier-banner-meta mono-num">${escapeHtml(tm.range)} · ${st.bossesDone}/${st.bosses} jefes · ${st.machinesDone}/${st.machines} máq</span>
+                  ${isConquered ? `<span class="tier-conquered-seal mono-num">Conquistado</span>` : ""}
+                </div>
+              </div>
+              <span class="tier-banner-line" aria-hidden="true"></span>
+            </div>
+          `;
+        }
+
+        const rowBodyHtml = `<div class="tree-row tier-${rowTier}" data-row="${rowIdx}">
+          ${rowNodes.map((ev, colIdx) => {
+            const { node, doneCount, reqsDone, reqsTotal, areReqsDone, isBossUnlocked, pct, isCompleted, isMastered, isUnlocked } = ev;
+            const bossMachine = machinesById.get(node.boss);
+            const bossComp = bossMachine ? getComplexity(bossMachine) : 5;
+            const bossDiff = bossMachine?.difficulty || "";
+            const bossUrl = bossMachine ? getMachineUrl(bossMachine) : "#";
+            const tier = node.tier || "easy";
+            const hasActiveInNode = !isCompleted && isUnlocked && (
+              doneCount > 0 ||
+              node.machines.some((mid) => (state.steps[mid]?.length > 0))
+            );
             const stateCls = isCompleted
               ? (isMastered ? "is-mastered" : "is-done")
-              : isUnlocked
+              : isBossUnlocked
                 ? "is-unlocked"
-                : "is-locked";
-            const kindCls = node.kind === "boss" ? "is-boss" : "is-skill";
+                : isUnlocked
+                  ? "is-boss-sealed"
+                  : "is-locked";
+            const kindCls = node.isCapstone ? "is-boss" : "is-skill";
             const newCls = recentlyUnlockedIds.has(node.id) ? " is-newly-unlocked" : "";
+            const progCls = hasActiveInNode ? " is-in-progress" : "";
             const dashOffset = (ringCirc * (1 - pct)).toFixed(2);
-            const innerIcon = !isUnlocked && !isCompleted
+            const innerIcon = !isBossUnlocked && !isCompleted
               ? ICONS.lock
               : isCompleted
                 ? ICONS.check
                 : (ICONS[node.icon] || ICONS.compass);
-            const metaText = !isUnlocked && !isCompleted
+            const metaText = !isUnlocked
               ? "Bloqueado"
-              : node.kind === "boss"
-                ? (isCompleted ? "Reto dominado" : `Reto · ${machinesById.get(node.machines[0])?.difficulty || ""}`)
+              : !isBossUnlocked
+                ? `Req ${reqsDone}/${reqsTotal} · ${bossComp}/10`
                 : isCompleted
-                  ? `${doneCount}/${total}`
-                  : `${doneCount}/${req}`;
+                  ? `${bossDiff} · ${bossComp}/10`
+                  : reqsTotal > 0 && areReqsDone
+                    ? `Listo · ${bossComp}/10`
+                    : `Jefe · ${bossComp}/10`;
+
+            // Subtle organic vertical stagger so rows never feel flat or mechanical
+            let idHash = 0;
+            for (let i = 0; i < node.id.length; i++) idHash = (idHash * 31 + node.id.charCodeAt(i)) | 0;
+            const absHash = Math.abs(idHash);
+            const oy = rowNodes.length === 1
+              ? 0
+              : rowNodes.length === 2
+                ? (colIdx === 0 ? (rowIdx % 2 === 0 ? 0 : 28) : (rowIdx % 2 === 0 ? 28 : 0))
+                : colIdx === 0
+                  ? (rowIdx % 2 === 1 ? 4 : 30) + (absHash % 10)
+                  : colIdx === 1
+                    ? (rowIdx % 2 === 1 ? 38 : 0) + (absHash % 10)
+                    : (rowIdx % 2 === 1 ? 16 : 36) + (absHash % 10);
+
+            const reqGroups = (isUnlocked || isCompleted) ? (node.reqGroups || []) : [];
+            const nextReqId = node.reqs.find((id) => !state.done.has(id)) || null;
+
+            const renderMiniNode = (m, subTier, parentReqId = "") => {
+              const mDone = state.done.has(m.id);
+              const mNext = subTier === "req" && !mDone && m.id === nextReqId;
+              const comp = getComplexity(m);
+              const htbUrl = getMachineUrl(m);
+              const osGlyph = catMeta(m.cat).icon;
+              const cardAttr = subTier === "req"
+                ? `data-req-card="${node.id}:${m.id}"`
+                : `data-fund-card="${node.id}:${parentReqId}:${m.id}"`;
+              const orbAttr = subTier === "req"
+                ? `data-req-orb="${node.id}:${m.id}"`
+                : `data-fund-orb="${node.id}:${parentReqId}:${m.id}"`;
+              return `
+                <div class="mini-node is-${subTier} tier-${tier}${mDone ? " is-done" : ""}${mNext ? " is-next" : ""}" ${cardAttr}>
+                  <div class="mini-node-orb-wrap">
+                    <a
+                      class="mini-node-orb"
+                      ${orbAttr}
+                      data-machine-orb="${m.id}"
+                      data-cluster-id="${node.id}"
+                      href="${escapeHtml(htbUrl)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-machine-hover="${m.id}"
+                      aria-label="${escapeHtml(`${m.name} (${subTier === "req" ? "Requisito" : "Fundamental"} · ${m.difficulty} ${comp}/10)`)}"
+                    >
+                      ${osGlyph}
+                    </a>
+                    <button
+                      type="button"
+                      class="mini-check-pip${mDone ? " is-done" : ""}"
+                      data-canvas-toggle="${m.id}"
+                      aria-label="Marcar ${escapeHtml(m.name)} como completada"
+                      aria-pressed="${mDone}"
+                      title="${mDone ? "Completada (desmarcar)" : "Validar root.txt y completar"}"
+                    >${ICONS.check}</button>
+                  </div>
+                  <a
+                    class="mini-node-label"
+                    href="${escapeHtml(htbUrl)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-machine-hover="${m.id}"
+                  >${escapeHtml(m.name)}</a>
+                  <span class="mini-node-comp mono-num diff-${m.difficulty.toLowerCase()}">${comp}/10</span>
+                </div>
+              `;
+            };
+
+            const hasReqs = reqGroups.length > 0;
+            const prepHtml = hasReqs
+              ? `<div class="req-groups-row" aria-label="Requisitos y fundamentals de ${escapeHtml(node.label)}">
+                  ${reqGroups.map((grp) => {
+                    const reqM = machinesById.get(grp.req);
+                    if (!reqM) return "";
+                    const refMs = (grp.refs || []).map((id) => machinesById.get(id)).filter(Boolean);
+                    return `
+                      <div class="req-group">
+                        ${refMs.length ? `
+                          <div class="ref-row" aria-label="Fundamentals de ${escapeHtml(reqM.name)}">
+                            ${refMs.map((rm) => renderMiniNode(rm, "ref", grp.req)).join("")}
+                          </div>
+                        ` : ""}
+                        ${renderMiniNode(reqM, "req")}
+                      </div>
+                    `;
+                  }).join("")}
+                </div>`
+              : "";
+
+            const crownRank = isMastered ? getClusterCrownRank(node) : null;
+            const bossMedallionCore = `
+              <span class="node-circle"${isBossUnlocked ? ` data-machine-orb="${node.boss}" data-cluster-id="${node.id}"` : ""}>
+                <svg class="node-ring" viewBox="0 0 100 100" aria-hidden="true">
+                  ${renderBossFrameSvg(tier, node.isCapstone, isMastered)}
+                  <circle class="ring-bg" cx="50" cy="50" r="${ringR}"></circle>
+                  ${isUnlocked || isCompleted ? `<circle class="ring-fill tier-${tier}" cx="50" cy="50" r="${ringR}" style="stroke-dasharray:${ringCirc};stroke-dashoffset:${dashOffset}"></circle>` : ""}
+                </svg>
+                <span class="node-core">${innerIcon}</span>
+                ${isMastered ? `<span class="mastery-pip rank-${crownRank.key}" aria-label="${escapeHtml(crownRank.label)}" title="${escapeHtml(crownRank.label)}">${ICONS.crownPip}</span>` : ""}
+                ${hasActiveInNode && !isBossUnlocked ? `<span class="progress-pip" aria-label="En progreso" title="En progreso"></span>` : ""}
+              </span>
+              <span class="node-title">${escapeHtml(node.label)}</span>
+              <span class="node-meta">${escapeHtml(metaText)}</span>
+            `;
+
+            const bossNodeHtml = isBossUnlocked
+              ? `<div class="boss-orb-shell tier-${tier}">
+                  <a
+                    class="tree-node ${kindCls} tier-${tier} ${stateCls}${newCls}${progCls}"
+                    href="${escapeHtml(bossUrl)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-tree-node="${node.id}"
+                    data-machine-hover="${node.boss}"
+                    aria-label="${escapeHtml(`Jefe ${node.label} · ${metaText}`)}"
+                  >
+                    ${bossMedallionCore}
+                  </a>
+                  <button
+                    type="button"
+                    class="boss-check-pip${isCompleted ? " is-done" : ""}"
+                    data-canvas-toggle="${node.boss}"
+                    aria-label="Validar root.txt de ${escapeHtml(node.label)}"
+                    aria-pressed="${isCompleted}"
+                    title="${isCompleted ? "Jefe completado (desmarcar)" : "Validar root.txt y completar jefe"}"
+                  >${ICONS.check}</button>
+                </div>`
+              : `<div class="boss-orb-shell tier-${tier}">
+                  <button
+                    type="button"
+                    class="tree-node ${kindCls} tier-${tier} ${stateCls}${newCls}${progCls}"
+                    data-tree-node="${node.id}"
+                    ${isUnlocked ? `data-machine-hover="${node.boss}"` : ""}
+                    aria-label="${escapeHtml(`Jefe ${node.label} · ${metaText}`)}"
+                  >
+                    ${bossMedallionCore}
+                  </button>
+                </div>`;
 
             return `
-              <button type="button" class="tree-node ${kindCls} ${stateCls}${newCls}" data-tree-node="${node.id}" aria-label="${escapeHtml(`${node.label} · ${metaText}`)}">
-                <span class="node-circle">
-                  <svg class="node-ring" viewBox="0 0 100 100" aria-hidden="true">
-                    <circle class="ring-bg" cx="50" cy="50" r="${ringR}"></circle>
-                    ${isUnlocked || isCompleted ? `<circle class="ring-fill" cx="50" cy="50" r="${ringR}" style="stroke-dasharray:${ringCirc};stroke-dashoffset:${dashOffset}"></circle>` : ""}
-                  </svg>
-                  <span class="node-core">${innerIcon}</span>
-                  ${isMastered ? `<span class="mastery-pip" aria-label="Maestría 100 %" title="Maestría 100 %">${ICONS.crownPip}</span>` : ""}
-                </span>
-                <span class="node-title">${escapeHtml(node.label)}</span>
-                <span class="node-meta">${escapeHtml(metaText)}</span>
-              </button>
+              <div class="node-cluster tier-${tier}${hasReqs ? " has-prep" : ""}" style="--oy:${oy}px">
+                ${prepHtml}
+                ${bossNodeHtml}
+              </div>
             `;
           }).join("")}
         </div>`;
+
+        return tierBannerHtml + rowBodyHtml;
       }).join("");
+
+      const activeMethodFam = methodFamilyById.get(state.methodFilter) || null;
+      const activeMethodStat = activeMethodFam ? getMethodMastery(activeMethodFam.id) : null;
+      const hasActiveVeins = activeFamilies.length > 0;
+      const veinBtnLabel = !hasActiveVeins
+        ? "Venas"
+        : state.methodFilter === "off"
+          ? "Venas: Off"
+          : activeMethodFam
+            ? `${activeMethodFam.label.split(" / ")[0]}${activeMethodStat?.roman ? ` ${activeMethodStat.roman}` : ""}`
+            : "Venas";
+
+      const veinMenuHtml = `
+        <div class="vein-menu-wrap">
+          <button
+            type="button"
+            class="toolbar-btn${activeMethodFam ? " is-selected" : ""}${!hasActiveVeins ? " is-dormant" : ""}"
+            data-vein-menu-toggle
+            aria-haspopup="menu"
+            aria-expanded="false"
+            title="${hasActiveVeins ? "Seleccionar venas de habilidad en el lienzo" : "Habilidades activas en este nodo · las venas se conectan al desbloquear más ramas"}"
+          >
+            ${activeMethodFam
+              ? `<i class="method-pill-vein lvl-${activeMethodStat.level}" style="--vc:${activeMethodFam.color}" aria-hidden="true"></i>`
+              : `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c4-8 12-8 16-14"/><path d="M4 11c5-2 10 2 16-2"/></svg>`}
+            <span>${escapeHtml(veinBtnLabel)}</span>
+            <svg class="ui-icon-xs vein-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="vein-popover" role="menu" hidden>
+            ${hasActiveVeins ? `
+              <div class="vein-popover-modes">
+                <button type="button" class="vein-mode-btn${state.methodFilter === "all" ? " is-active" : ""}" data-method-filter="all" aria-pressed="${state.methodFilter === "all"}">Sutiles</button>
+                <button type="button" class="vein-mode-btn${state.methodFilter === "off" ? " is-active" : ""}" data-method-filter="off" aria-pressed="${state.methodFilter === "off"}">Ocultar</button>
+              </div>
+              <div class="vein-popover-sep" role="separator"></div>
+              <div class="vein-popover-list">
+                ${activeFamilies.map((f) => {
+                  const mStat = getMethodMastery(f.id);
+                  const active = state.methodFilter === f.id;
+                  return `
+                    <button type="button" class="vein-menu-row${active ? " is-active" : ""}" role="menuitemradio" aria-checked="${active}" data-method-filter="${f.id}">
+                      <i class="method-pill-vein lvl-${mStat.level}" style="--vc:${f.color}" aria-hidden="true"></i>
+                      <span class="vein-row-label">${escapeHtml(f.label)}</span>
+                      ${mStat.roman ? `<span class="method-pill-rank mono-num">${mStat.roman}</span>` : ""}
+                      <span class="vein-row-count mono-num">${mStat.done}/${mStat.total}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            ` : `
+              <p class="vein-popover-note">Las venas conectan nodos que comparten técnica al derrotar a tu primer jefe.</p>
+              ${discoveredFamilies.length ? `
+                <div class="vein-popover-sep" role="separator"></div>
+                <div class="vein-popover-list">
+                  ${discoveredFamilies.map((f) => {
+                    const mStat = getMethodMastery(f.id);
+                    return `
+                      <div class="vein-menu-row is-preview" role="presentation">
+                        <i class="method-pill-vein lvl-${mStat.level}" style="--vc:${f.color}" aria-hidden="true"></i>
+                        <span class="vein-row-label">${escapeHtml(f.label)}</span>
+                        ${mStat.roman ? `<span class="method-pill-rank mono-num">${mStat.roman}</span>` : ""}
+                        <span class="vein-row-count mono-num">${mStat.done}/${mStat.total}</span>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              ` : ""}
+            `}
+          </div>
+        </div>
+      `;
 
       const cptsDone = scheduledMachines.filter((m) => state.done.has(m.id)).length;
       const oscpDone = oscpOnlyMachines.filter((m) => state.done.has(m.id)).length;
       const linuxDone = MACHINES.filter((m) => m.cat === "linux" && state.done.has(m.id)).length;
       const winDone = MACHINES.filter((m) => m.cat === "windows" && state.done.has(m.id)).length;
       const adDone = MACHINES.filter((m) => m.cat === "ad" && state.done.has(m.id)).length;
-      const blindDone = [...state.done].filter((id) => !state.hints.has(id)).length;
-      const hintDone = state.hints.size;
+
+      const zoomPct = Math.round(getTreeZoom() * 100);
 
       skillTreeHostEl.innerHTML = `
         <div class="tree-header">
           <div class="tree-header-copy">
             <h2>Árbol de habilidades</h2>
-            <p class="map-subtitle">${escapeHtml(subtitle)}</p>
+            <span class="map-subtitle mono-num">${escapeHtml(subtitle)}</span>
           </div>
           <div class="tree-header-tools">
-            <div class="map-legend" aria-label="Estados del árbol">
-              <span class="legend-item"><i class="legend-swatch is-do" aria-hidden="true"></i>Disponible</span>
-              <span class="legend-item"><i class="legend-swatch is-locked" aria-hidden="true"></i>Próximo</span>
-              <span class="legend-item"><i class="legend-swatch is-done" aria-hidden="true"></i>Dominado</span>
+            ${veinMenuHtml}
+            <button type="button" class="toolbar-btn" data-open-radar title="Ver radar táctico de dominio por habilidad">
+              <svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 20.5 7 20.5 17 12 22 3.5 17 3.5 7"/><polygon points="12 7 16.5 9.6 16.5 14.4 12 17 7.5 14.4 7.5 9.6"/></svg>
+              <span>Perfil</span>
+            </button>
+            <span class="toolbar-sep" aria-hidden="true"></span>
+            <div class="tree-zoom-group" role="group" aria-label="Zoom del lienzo">
+              <button type="button" class="zoom-btn" data-zoom-step="-1" aria-label="Alejar" title="Alejar (Ctrl + rueda)">−</button>
+              <button type="button" class="zoom-btn zoom-readout mono-num" data-zoom-reset aria-label="Restablecer zoom al 100%" title="Restablecer al 100%">${zoomPct}%</button>
+              <button type="button" class="zoom-btn" data-zoom-step="1" aria-label="Acercar" title="Acercar (Ctrl + rueda)">+</button>
+              <button type="button" class="zoom-btn zoom-fit-btn" data-zoom-fit aria-label="Ajustar árbol a la vista" title="Ajustar árbol al ancho/alto visible">Ajustar</button>
             </div>
             ${showFrontierBtn ? `
-              <button type="button" class="frontier-jump-btn" data-jump-frontier="${frontierTargetId}">
-                ${ICONS.arrowDown}<span>Ir a frontera activa</span>
+              <button type="button" class="frontier-jump-btn" data-jump-frontier="${frontierTargetId}" title="Ir a la frontera activa">
+                ${ICONS.arrowDown}<span>Frontera</span>
               </button>
             ` : ""}
           </div>
         </div>
 
-        <div class="tree-canvas">
-          <svg class="tree-svg-links" aria-hidden="true"></svg>
-          <div class="tree-rows">${rowsHtml}</div>
-          ${hiddenCount > 0 ? `
-            <div class="tree-fog-horizon" aria-label="Ramas ocultas en la niebla de guerra">
-              ${ICONS.fogEye}
-              <span><strong class="mono-num">${hiddenCount}</strong> ${hiddenCount === 1 ? "rama aún oculta" : "ramas aún ocultas"} en la niebla · domina tus ramas activas para expandir el árbol</span>
+        <div class="tree-viewport">
+          <div class="tree-stage">
+            <div class="tree-canvas">
+              <svg class="tree-svg-links" aria-hidden="true"></svg>
+              <div class="tree-rows">${rowsHtml}</div>
+              ${hiddenCount > 0 ? `
+                <div class="tree-fog-horizon" aria-label="Jefes ocultos en la niebla de guerra">
+                  ${ICONS.fogEye}
+                  <span><strong class="mono-num">${hiddenCount}</strong> ${hiddenCount === 1 ? "jefe aún oculto" : "jefes aún ocultos"} en la niebla · derrota a los jefes activos para expandir el árbol</span>
+                </div>
+              ` : ""}
+              <div class="tree-tooltip" id="tree-tooltip" role="tooltip" hidden></div>
             </div>
-          ` : ""}
-          <div class="tree-tooltip" id="tree-tooltip" role="tooltip" hidden></div>
+          </div>
         </div>
 
         <div class="tree-footer">
           <div class="domain-strip" aria-label="Progreso por dominio">
-            <span><strong>Ramas</strong> ${completedNodes}/${SKILL_TREE.length}</span>
+            <span><strong>Jefes</strong> ${completedNodes}/${SKILL_TREE.length}</span>
             <span class="domain-sep" aria-hidden="true">·</span>
             <span><strong>CPTS</strong> ${cptsDone}/${scheduledMachines.length}</span>
             <span><strong>OSCP+</strong> ${oscpDone}/${oscpOnlyMachines.length}</span>
@@ -1231,17 +2143,26 @@
             <span>Linux ${linuxDone}/${domainTotals.linux}</span>
             <span>Windows ${winDone}/${domainTotals.windows}</span>
             <span>AD ${adDone}/${domainTotals.ad}</span>
-            ${state.done.size ? `<span class="domain-sep" aria-hidden="true">·</span><span>A ciegas ${blindDone}${hintDone ? ` · Con pista ${hintDone}` : ""}</span>` : ""}
+          </div>
+          <div class="map-legend" aria-label="Jerarquía del árbol">
+            <span class="legend-item"><i class="legend-swatch is-ref" aria-hidden="true"></i>Fundamental</span>
+            <span class="legend-item"><i class="legend-swatch is-do" aria-hidden="true"></i>Requisito → Jefe</span>
+            <span class="legend-item"><i class="legend-swatch is-done" aria-hidden="true"></i>Dominado</span>
           </div>
         </div>
       `;
 
       requestAnimationFrame(() => {
-        drawTreeConnectors();
+        applyTreeZoom(getTreeZoom());
         const canvas = skillTreeHostEl.querySelector(".tree-canvas");
         if (treeResizeObserver) treeResizeObserver.disconnect();
         if (canvas && typeof ResizeObserver !== "undefined") {
-          treeResizeObserver = new ResizeObserver(() => drawTreeConnectors());
+          treeResizeObserver = new ResizeObserver(() => {
+            const stage = skillTreeHostEl.querySelector(".tree-stage");
+            const z = getTreeZoom();
+            if (stage && z !== 1) stage.style.height = `${Math.ceil(canvas.scrollHeight * z)}px`;
+            drawTreeConnectors();
+          });
           treeResizeObserver.observe(canvas);
         }
       });
@@ -1260,88 +2181,118 @@
       const unlockCopy = ev.isCompleted
         ? (ev.isMastered
           ? "Habilidad dominada al 100 %."
-          : `Ramas desbloqueadas (${ev.doneCount}/${ev.req}) · puedes completar los extras para maestría total.`)
-        : `Completa ${remaining} ${remaining === 1 ? "máquina" : "máquinas"} para desbloquear ${children.length ? formatListEs(children.map((c) => c.label)) : "el cierre del árbol"}.`;
+          : `Ramas desbloqueadas (${ev.doneCount}/${ev.req}) · puedes completar las ramificaciones de refuerzo.`)
+        : `Completa ${remaining} ${remaining === 1 ? "máquina" : "máquinas"} del tronco principal para desbloquear ${children.length ? formatListEs(children.map((c) => c.label)) : "el cierre del árbol"}.`;
 
-      // #5 Smart ordering: Pending first (CPTS Core prioritized), then completed
-      const nodeMachines = node.machines.map((mid) => machinesById.get(mid)).filter(Boolean);
-      const pendingAll = nodeMachines
-        .filter((m) => !state.done.has(m.id))
-        .sort((a, b) => Number(cptsIds.has(b.id)) - Number(cptsIds.has(a.id)));
-      const doneAll = nodeMachines.filter((m) => state.done.has(m.id));
-      const recommendedId = pendingAll[0]?.id || null;
+      const { trunk: trunkMachines, branches: branchMachines } = getNodeSplit(node, ev.req);
 
-      const showBranchSearch = nodeMachines.length >= 8;
+      const recommendedId = trunkMachines.find((m) => !state.done.has(m.id))?.id
+        || branchMachines.find((m) => !state.done.has(m.id))?.id
+        || null;
+
+      const totalShownPool = trunkMachines.length + branchMachines.length;
+      const showBranchSearch = totalShownPool >= 8;
       const q = showBranchSearch && state.nodeSearch ? normalizeSearch(state.nodeSearch) : "";
       const filterBox = (m) => {
         if (!q) return true;
         const hay = `${m.name} ${m.os || ""} ${m.difficulty} ${m.skills.join(" ")} ${state.notes[m.id] || ""}`;
         return normalizeSearch(hay).includes(q);
       };
-      const pendingShown = pendingAll.filter(filterBox);
-      const doneShown = doneAll.filter(filterBox);
+      const trunkShown = trunkMachines.filter(filterBox);
+      const branchShown = branchMachines.filter(filterBox);
 
-      const renderBranchRow = (m) => {
+      const renderSubtreeRow = (m, isTrunk, idx, listLen) => {
         const mid = m.id;
         const checked = state.done.has(mid);
-        const isHint = checked && state.hints.has(mid);
         const hasNote = Boolean(state.notes[mid]?.trim());
         const isNext = !checked && mid === recommendedId;
-        const timeStr = formatCompactDuration(getMachineSeconds(mid));
         const environment = m.os || catMeta(m.cat).label;
         const trackLabel = cptsIds.has(mid) ? "CPTS" : "OSCP+";
         const htbUrl = getMachineUrl(m);
-        const altCount = (m.alternatives || []).length;
+        const complexity = getComplexity(m);
+        const isFirst = idx === 0;
+        const isLast = idx === listLen - 1;
+        const stateCls = checked ? "is-done" : isNext ? "is-next-box" : "";
+
+        const connectorSvg = isTrunk
+          ? `<svg class="branch-svg-trunk" viewBox="0 0 28 56" preserveAspectRatio="none" aria-hidden="true">
+              ${!isFirst ? `<line class="twig-line is-trunk ${checked ? "is-done" : ""}" x1="14" y1="0" x2="14" y2="28" />` : ""}
+              ${!isLast ? `<line class="twig-line is-trunk ${checked ? "is-done" : ""}" x1="14" y1="28" x2="14" y2="56" />` : ""}
+              <circle class="twig-joint ${checked ? "is-done" : isNext ? "is-next" : ""}" cx="14" cy="28" r="${isNext || checked ? "4.5" : "3.5"}" />
+            </svg>`
+          : `<svg class="branch-svg-twig" viewBox="0 0 32 56" preserveAspectRatio="none" aria-hidden="true">
+              <line class="twig-line is-spine" x1="8" y1="0" x2="8" y2="${isLast ? "24" : "56"}" />
+              <path class="twig-line is-offshoot ${checked ? "is-done" : ""}" d="M 8 18 Q 8 28 18 28 L 30 28" />
+              <circle class="twig-joint ${checked ? "is-done" : ""}" cx="30" cy="28" r="3" />
+            </svg>`;
+
         return `
-          <li class="modal-machine-row${checked ? " is-done" : ""}${isNext ? " is-next-box" : ""}" data-row-id="${mid}">
-            <label class="step-node" data-stop-select>
-              <input type="checkbox" id="nchk-${mid}" class="sr-only node-machine-check" data-id="${mid}" ${checked ? "checked" : ""}>
-              <span class="step-circle" aria-hidden="true">${ICONS.check}</span>
-              <span class="sr-only">Marcar ${escapeHtml(m.name)} como completada</span>
-            </label>
+          <li class="subtree-row ${isTrunk ? "is-trunk" : "is-twig"} ${stateCls}" data-row-id="${mid}">
+            <span class="subtree-connector">${connectorSvg}</span>
+            <div class="modal-machine-row ${stateCls}">
+              <label class="step-node" data-stop-select>
+                <input type="checkbox" id="nchk-${mid}" class="sr-only node-machine-check" data-id="${mid}" ${checked ? "checked" : ""}>
+                <span class="step-circle" aria-hidden="true">${ICONS.check}</span>
+                <span class="sr-only">Marcar ${escapeHtml(m.name)} como completada</span>
+              </label>
 
-            <button type="button" class="modal-machine-main" data-open-machine="${mid}">
-              <span class="row-title-wrap">
-                <span class="row-name">${escapeHtml(m.name)}</span>
-                ${isNext ? `<span class="row-next-tag">Siguiente</span>` : ""}
-                <span class="row-track">${trackLabel}</span>
-                ${isHint ? `<span class="row-hint-tag">Con pista</span>` : ""}
-                ${hasNote ? `<span class="row-note-icon" title="Tiene notas guardadas">${ICONS.note}</span>` : ""}
-              </span>
-              <span class="modal-machine-sub">
-                <span>${escapeHtml(environment)}${m.cat === "ad" && environment !== "AD" ? " · AD" : ""}</span>
-                <span class="sub-dot">·</span>
-                <span class="diff-${m.difficulty.toLowerCase()}">${m.difficulty}</span>
-                ${timeStr ? `<span class="sub-dot">·</span><span class="mono-num">${timeStr}</span>` : ""}
-                ${altCount ? `<span class="sub-dot">·</span><span>${altCount} refuerzos</span>` : ""}
-              </span>
-            </button>
-
-            <div class="modal-row-actions">
-              <button type="button" class="row-action-btn" data-open-machine="${mid}" aria-label="Más información de ${escapeHtml(m.name)}" title="Guía, notas y refuerzos">
-                ${ICONS.info}<span>Info</span>
-              </button>
-              <a class="row-action-btn is-htb" href="${escapeHtml(htbUrl)}" target="_blank" rel="noopener noreferrer" data-stop-select aria-label="Abrir ${escapeHtml(m.name)} en Hack The Box" title="Ir a ${escapeHtml(m.name)} en HTB">
-                <span>HTB</span>${ICONS.external}
+              <a
+                class="modal-machine-main"
+                href="${escapeHtml(htbUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-machine-hover="${mid}"
+              >
+                <span class="row-title-wrap">
+                  <span class="row-name">${escapeHtml(m.name)}</span>
+                  ${isNext ? `<span class="row-next-tag">Siguiente</span>` : ""}
+                  <span class="row-track">${trackLabel}</span>
+                  ${hasNote ? `<span class="row-note-icon" title="Tiene notas guardadas">${ICONS.note}</span>` : ""}
+                </span>
+                <span class="modal-machine-sub">
+                  <span>${escapeHtml(environment)}${m.cat === "ad" && environment !== "AD" ? " · AD" : ""}</span>
+                  <span class="sub-dot">·</span>
+                  <span class="diff-${m.difficulty.toLowerCase()}">${m.difficulty} · ${complexity}/10</span>
+                </span>
               </a>
             </div>
           </li>
         `;
       };
 
-      const rowsContent = (!pendingShown.length && !doneShown.length)
+      const rowsContent = (!trunkShown.length && !branchShown.length)
         ? `<div class="modal-empty">No hay máquinas que coincidan con «${escapeHtml(state.nodeSearch)}» en esta rama.</div>`
-        : `<ul class="modal-machine-list" aria-label="Máquinas de ${escapeHtml(node.label)}">
-            ${pendingShown.map(renderBranchRow).join("")}
-            ${pendingShown.length && doneShown.length ? `<li class="modal-group-divider" role="presentation"><span>Completadas (${doneShown.length})</span></li>` : ""}
-            ${doneShown.map(renderBranchRow).join("")}
-          </ul>`;
+        : `<div class="branch-diagram">
+            ${trunkShown.length ? `
+              <section class="branch-group" aria-label="Tronco principal">
+                <div class="branch-group-head">
+                  <span class="branch-group-title">Tronco principal · Requisito</span>
+                  <span class="branch-group-meta mono-num">${trunkMachines.filter((m) => state.done.has(m.id)).length}/${trunkMachines.length}</span>
+                </div>
+                <ul class="subtree-list is-trunk-list">
+                  ${trunkShown.map((m, i) => renderSubtreeRow(m, true, i, trunkShown.length)).join("")}
+                </ul>
+              </section>
+            ` : ""}
+            ${branchShown.length ? `
+              <section class="branch-group is-twigs-group" aria-label="Ramificaciones de refuerzo">
+                <div class="branch-group-head">
+                  <span class="branch-group-title">${ICONS.branch}<span>Ramificaciones de refuerzo</span></span>
+                  <span class="branch-group-meta mono-num">${branchMachines.filter((m) => state.done.has(m.id)).length}/${branchMachines.length}</span>
+                </div>
+                <ul class="subtree-list is-twigs-list">
+                  ${branchShown.map((m, i) => renderSubtreeRow(m, false, i, branchShown.length)).join("")}
+                </ul>
+              </section>
+            ` : ""}
+          </div>`;
 
       inspectorContentEl.innerHTML = `
         <header class="modal-head">
           <div class="modal-head-main">
             <div class="node-panel-medallion${ev.isCompleted ? " is-done" : ""}${ev.isMastered ? " is-mastered" : ""}">
               <svg class="node-ring" viewBox="0 0 100 100" aria-hidden="true">
+                ${node.kind === "boss" ? `<polygon class="boss-frame" points="50,3 83,17 97,50 83,83 50,97 17,83 3,50 17,17" />` : ""}
                 <circle class="ring-bg" cx="50" cy="50" r="${ringR}"></circle>
                 <circle class="ring-fill" cx="50" cy="50" r="${ringR}" style="stroke-dasharray:${ringCirc};stroke-dashoffset:${dashOffset}"></circle>
               </svg>
@@ -1368,7 +2319,7 @@
           </div>
           ${showBranchSearch ? `
             <div class="modal-branch-search">
-              <input type="search" class="branch-search-input" data-branch-search value="${escapeHtml(state.nodeSearch)}" placeholder="Filtrar en ${escapeHtml(node.label)} (${nodeMachines.length} máquinas)..." aria-label="Filtrar máquinas en esta rama" autocomplete="off" />
+              <input type="search" class="branch-search-input" data-branch-search value="${escapeHtml(state.nodeSearch)}" placeholder="Filtrar en ${escapeHtml(node.label)} (${totalShownPool} máquinas)..." aria-label="Filtrar máquinas en esta rama" autocomplete="off" />
             </div>
           ` : ""}
         </div>
@@ -1379,8 +2330,6 @@
 
     function renderMachineCodex(m) {
       const isDone = state.done.has(m.id);
-      const isHint = isDone && state.hints.has(m.id);
-      const reinforcement = isHint ? findBlindReinforcement(m) : null;
       const savedNote = state.notes[m.id] || "";
       const meta = catMeta(m.cat);
       const concepts = getStudyConcepts(m);
@@ -1395,9 +2344,85 @@
         : cptsIds.has(m.id)
           ? "CPTS Core"
           : (m.oscpLabels?.length ? `OSCP+ · ${m.oscpLabels.join(" · ")}` : "Complemento OSCP+");
-      const alts = m.alternatives || [];
-      const elapsedSec = getMachineSeconds(m.id);
-      const isRunning = activeSession.machineId === m.id;
+      const complexity = getComplexity(m);
+      const hideGuide = state.examSim && !isDone;
+      let activeTab = state.codexTab === "guide" && !hideGuide ? "guide" : "summary";
+      const stepSet = new Set(state.steps[m.id] || []);
+      const stepsDoneCount = METHOD_STEPS.filter((s) => stepSet.has(s.key)).length;
+
+      let tabBodyHtml = "";
+      if (activeTab === "summary") {
+        tabBodyHtml = `
+          <section class="method-section" aria-label="Metodología">
+            <div class="method-head">
+              <h3>Metodología</h3>
+              <span class="method-count mono-num">${stepsDoneCount}/${METHOD_STEPS.length}</span>
+            </div>
+            <div class="method-checklist">
+              ${METHOD_STEPS.map((step) => {
+                const isStepDone = stepSet.has(step.key);
+                return `
+                  <button
+                    type="button"
+                    class="method-step-btn${isStepDone ? " is-done" : ""}"
+                    data-toggle-step="${step.key}"
+                    data-id="${m.id}"
+                    aria-pressed="${isStepDone}"
+                  >
+                    <span class="method-step-check" aria-hidden="true">${ICONS.check}</span>
+                    <span>${step.label}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </section>
+
+          ${m.skills.length ? `<ul class="detail-topics-list" aria-label="Temas clave">
+            ${m.skills.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
+          </ul>` : ""}
+
+          <section class="personal-notes-section">
+            <div class="personal-notes-head">
+              <h3><label for="note-${m.id}">Mis notas y hallazgos</label></h3>
+              <div class="notes-head-actions">
+                <span class="note-status" data-note-status aria-live="polite">${savedNote ? "Guardado" : ""}</span>
+                <button type="button" class="btn-secondary btn-xs" data-copy-md="${m.id}" title="Copiar plantilla Markdown para Obsidian / Notion">
+                  ${ICONS.copy}<span>Plantilla MD</span>
+                </button>
+              </div>
+            </div>
+            <textarea
+              id="note-${m.id}"
+              class="detail-notes-input"
+              data-note-id="${m.id}"
+              rows="4"
+              placeholder="Anota vector inicial, comandos clave, qué faltó enumerar o la ruta a tu nota en Obsidian..."
+            >${escapeHtml(savedNote)}</textarea>
+          </section>
+        `;
+      } else {
+        tabBodyHtml = `
+          ${concepts.length ? `<section>
+            <h3>Qué estudiar</h3>
+            <ul class="study-list">
+              ${concepts.map((c) => `<li>${formatInlineCode(c)}</li>`).join("")}
+            </ul>
+          </section>` : ""}
+
+          <section>
+            <h3>Qué documentar (criterio CPTS / OSCP+)</h3>
+            <p class="study-report-text">${escapeHtml(report)}</p>
+          </section>
+
+          ${m.writeup ? `
+            <div class="guide-video-row">
+              <a class="btn-secondary btn-compact" href="${escapeHtml(m.writeup)}" target="_blank" rel="noopener noreferrer">
+                ${ICONS.play}<span>Ver guía en video</span>${ICONS.external}
+              </a>
+            </div>
+          ` : ""}
+        `;
+      }
 
       inspectorContentEl.innerHTML = `
         <header class="codex-bar">
@@ -1411,14 +2436,6 @@
             `}
           </div>
           <div class="codex-bar-right">
-            <button type="button" class="btn-secondary btn-compact" data-copy-md="${m.id}" title="Copiar plantilla de notas en Markdown (Obsidian / Notion)">
-              ${ICONS.copy}<span>Plantilla MD</span>
-            </button>
-            ${m.writeup ? `
-              <a class="btn-secondary btn-compact" href="${escapeHtml(m.writeup)}" target="_blank" rel="noopener noreferrer" title="Referencia en video si te atoras">
-                ${ICONS.play}<span>Guía</span>
-              </a>
-            ` : ""}
             <a class="btn-htb-primary btn-compact" href="${escapeHtml(htbUrl)}" target="_blank" rel="noopener noreferrer">
               <span>Ir a HTB</span>${ICONS.external}
             </a>
@@ -1432,7 +2449,7 @@
           <div class="detail-badges">
             <span class="os-meta">${meta.icon}<span>${escapeHtml(m.os || meta.full)}</span></span>
             <span class="detail-sep">·</span>
-            <span class="os-meta"><i aria-hidden="true" class="level-dot diff-${m.difficulty.toLowerCase()}"></i><span class="diff-${m.difficulty.toLowerCase()}">${m.difficulty}</span></span>
+            <span class="os-meta"><i aria-hidden="true" class="level-dot diff-${m.difficulty.toLowerCase()}"></i><span class="diff-${m.difficulty.toLowerCase()}">${m.difficulty} · ${complexity}/10</span></span>
             <span class="detail-sep">·</span>
             <span class="origin-tag">${escapeHtml(originLabel)}</span>
             ${parentNode && parentNode.kind === "skill" ? `<span class="detail-sep">·</span><span class="origin-tag">${escapeHtml(parentNode.label)}</span>` : ""}
@@ -1445,103 +2462,279 @@
               <button type="button" class="btn-primary${isDone ? " is-completed" : ""}" data-toggle-done data-id="${m.id}" aria-pressed="${isDone}">
                 ${isDone ? ICONS.check : ""}<span>${isDone ? "Completada (desmarcar)" : "Marcar completada"}</span>
               </button>
-              ${isDone ? `
-                <div class="solve-mode-group" role="group" aria-label="Cómo la resolviste">
-                  <button type="button" class="solve-mode-btn${!isHint ? " is-active" : ""}" data-solve-mode="blind" data-id="${m.id}" aria-pressed="${!isHint}">A ciegas</button>
-                  <button type="button" class="solve-mode-btn is-hint${isHint ? " is-active" : ""}" data-solve-mode="hint" data-id="${m.id}" aria-pressed="${isHint}">Con pista</button>
-                </div>
-              ` : ""}
-              <div class="session-timer-group${isRunning ? " is-running" : ""}" role="group" aria-label="Cronómetro de sesión">
-                <span class="timer-display mono-num" data-timer-readout="${m.id}">${formatDuration(elapsedSec)}</span>
-                <button type="button" class="timer-toggle-btn" data-toggle-timer="${m.id}" aria-pressed="${isRunning}">
-                  ${isRunning ? ICONS.pause : ICONS.clock}<span>${isRunning ? "Pausar" : "Sesión"}</span>
-                </button>
-                ${elapsedSec > 0 ? `
-                  <button type="button" class="timer-reset-btn" data-reset-timer="${m.id}" aria-label="Reiniciar cronómetro de ${escapeHtml(m.name)}" title="Reiniciar tiempo">
-                    ${ICONS.rotate}
-                  </button>
-                ` : ""}
-              </div>
             </div>
-            ${reinforcement ? `
-              <div class="hint-reinforce-bar">
-                <span>Resuelta con pista · refuerza la técnica a ciegas en:</span>
-                <button type="button" class="gate-chip" data-open-alt="${reinforcement.id}">
-                  <span>${escapeHtml(reinforcement.name)}</span><small class="diff-${reinforcement.difficulty.toLowerCase()}">${reinforcement.difficulty}</small>${ICONS.chevronRight}
-                </button>
-              </div>
-            ` : ""}
+            ${hideGuide ? `<p class="sim-banner">Modo simulacro activo — guía y pistas ocultas hasta completar la máquina.</p>` : ""}
           </div>
 
-          ${m.skills.length ? `<ul class="detail-topics-list" aria-label="Temas clave">
-            ${m.skills.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
-          </ul>` : ""}
+          <div class="codex-tabs" role="tablist" aria-label="Secciones de la máquina">
+            <button type="button" class="codex-tab" role="tab" data-codex-tab="summary" aria-selected="${activeTab === "summary"}">Resumen y notas</button>
+            ${hideGuide ? "" : `<button type="button" class="codex-tab" role="tab" data-codex-tab="guide" aria-selected="${activeTab === "guide"}">Guía y reporte</button>`}
+          </div>
 
-          <div class="study-notes">
-            ${concepts.length ? `<section>
-              <h3>Qué estudiar</h3>
-              <ul class="study-list">
-                ${concepts.map((c) => `<li>${formatInlineCode(c)}</li>`).join("")}
-              </ul>
-            </section>` : ""}
-
-            <section>
-              <h3>Qué documentar (criterio CPTS / OSCP+)</h3>
-              <p class="study-report-text">${escapeHtml(report)}</p>
-            </section>
-
-            <section class="personal-notes-section">
-              <div class="personal-notes-head">
-                <h3><label for="note-${m.id}">Mis notas y hallazgos</label></h3>
-                <span class="note-status" data-note-status aria-live="polite">${savedNote ? "Guardado localmente" : ""}</span>
-              </div>
-              <textarea
-                id="note-${m.id}"
-                class="detail-notes-input"
-                data-note-id="${m.id}"
-                rows="3"
-                placeholder="Anota vector inicial, comandos clave, qué faltó enumerar o la ruta a tu nota en Obsidian..."
-              >${escapeHtml(savedNote)}</textarea>
-            </section>
-
-            ${alts.length ? `<section>
-              <h3>Ramas y refuerzo a ciegas</h3>
-              <div class="detail-alts">
-                ${alts.map(({ name, focus, level, os, url }) => {
-                  const altId = machineIdsByName.get(name.toLowerCase());
-                  const altDone = altId ? state.done.has(altId) : false;
-                  const altMeta = `${os ? os + " · " : ""}${level}${altDone ? " · completada" : ""}`;
-                  const altHref = url || (altId ? getMachineUrl(machinesById.get(altId)) : `${HTB_BASE}${encodeURIComponent(name)}`);
-                  return `
-                    <div class="detail-alt-row${altDone ? " is-done" : ""}">
-                      ${altId ? `
-                        <button type="button" class="detail-alt-open" data-open-alt="${altId}">
-                          <span class="detail-alt-main"><strong>${escapeHtml(name)}</strong><span>${escapeHtml(focus)}</span></span>
-                          <span class="detail-alt-meta">${escapeHtml(altMeta)}</span>
-                        </button>
-                      ` : `
-                        <a class="detail-alt-open" href="${escapeHtml(altHref)}" target="_blank" rel="noopener noreferrer">
-                          <span class="detail-alt-main"><strong>${escapeHtml(name)}</strong><span>${escapeHtml(focus)}</span></span>
-                          <span class="detail-alt-meta">${escapeHtml(altMeta)}</span>
-                        </a>
-                      `}
-                      <a class="row-action-btn is-htb" href="${escapeHtml(altHref)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${escapeHtml(name)} en HTB" title="Ir a ${escapeHtml(name)} en HTB">
-                        <span>HTB</span>${ICONS.external}
-                      </a>
-                    </div>
-                  `;
-                }).join("")}
-              </div>
-            </section>` : ""}
+          <div class="codex-tab-panel" role="tabpanel">
+            ${tabBodyHtml}
           </div>
         </div>
       `;
     }
 
+    function renderOperatorRadarSvg(methodStats) {
+      const cx = 180;
+      const cy = 148;
+      const maxR = 96;
+      const count = methodStats.length;
+      const rings = [0.25, 0.5, 0.75, 1];
+      const pt = (idx, ratio) => {
+        const ang = (-Math.PI / 2) + (idx * 2 * Math.PI) / count;
+        return { x: cx + Math.cos(ang) * maxR * ratio, y: cy + Math.sin(ang) * maxR * ratio, ang };
+      };
+
+      const ringPolys = rings.map((r) => {
+        const pts = methodStats.map((_, i) => {
+          const p = pt(i, r);
+          return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+        }).join(" ");
+        return `<polygon class="radar-ring${r === 1 ? " is-outer" : ""}" points="${pts}" />`;
+      }).join("");
+
+      const axes = methodStats.map((m, i) => {
+        const p = pt(i, 1);
+        return `<line class="radar-axis" x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" />`;
+      }).join("");
+
+      const dataPoints = methodStats.map((m, i) => {
+        // Subtle minimum radius (0.08) so a clean central core always anchors the polygon
+        const ratio = Math.max(0.08, m.pct);
+        return { ...pt(i, ratio), m };
+      });
+      const dataPoly = dataPoints.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+
+      const dots = dataPoints.map((p) => `
+        <circle class="radar-vertex lvl-${p.m.level}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.m.level >= 3 ? 4.2 : 3.2}" style="fill:${p.m.color}" />
+      `).join("");
+
+      const labels = methodStats.map((m, i) => {
+        const lp = pt(i, 1.24);
+        const anchor = Math.abs(Math.cos(lp.ang)) < 0.22 ? "middle" : (Math.cos(lp.ang) > 0 ? "start" : "end");
+        const dy = Math.sin(lp.ang) > 0.6 ? 6 : (Math.sin(lp.ang) < -0.6 ? -2 : 3);
+        const shortName = m.label.split(" / ")[0];
+        const lvlTxt = m.roman ? ` ${m.roman}` : "";
+        return `
+          <text class="radar-label${m.level > 0 ? " is-active" : ""}" x="${lp.x.toFixed(1)}" y="${(lp.y + dy).toFixed(1)}" text-anchor="${anchor}" data-radar-fam="${m.famId}">
+            ${escapeHtml(shortName)}${lvlTxt}
+          </text>
+        `;
+      }).join("");
+
+      return `
+        <svg class="operator-radar-svg" viewBox="0 0 360 296" role="img" aria-label="Radar táctico de dominio por metodología">
+          ${ringPolys}
+          ${axes}
+          <polygon class="radar-area" points="${dataPoly}" />
+          ${dots}
+          ${labels}
+        </svg>
+      `;
+    }
+
+    function renderReadinessModal() {
+      const totalDone = state.done.size;
+      const totalPct = Math.round((totalDone / MACHINES.length) * 100);
+      const cptsDone = [...cptsIds].filter((id) => state.done.has(id)).length;
+      const evalAll = [...evaluateTree().values()];
+      const completedBosses = evalAll.filter((e) => e.isCompleted).length;
+      const masteredBosses = evalAll.filter((e) => e.isMastered).length;
+      const flagsVerified = Object.keys(state.flags).length;
+
+      const methodStats = METHOD_FAMILIES.map((f) => ({
+        ...getMethodMastery(f.id),
+        label: f.label,
+        color: f.color
+      }));
+      const sortedMethods = [...methodStats].sort((a, b) => b.pct - a.pct || b.done - a.done);
+
+      const domains = [
+        { key: "linux", label: "Linux" },
+        { key: "windows", label: "Windows" },
+        { key: "ad", label: "Active Directory" }
+      ].map((d) => {
+        const list = MACHINES.filter((m) => m.cat === d.key);
+        const done = list.filter((m) => state.done.has(m.id)).length;
+        const pct = list.length ? Math.round((done / list.length) * 100) : 0;
+        return { ...d, done, total: list.length, pct };
+      });
+
+      inspectorContentEl.innerHTML = `
+        <header class="codex-bar">
+          <div class="codex-bar-left">
+            <span class="modal-kicker">Perfil de Operador · CPTS / OSCP+</span>
+          </div>
+          <div class="codex-bar-right">
+            <button type="button" class="icon-btn modal-close-btn" data-close-modal aria-label="Cerrar ventana" title="Cerrar (Esc)">
+              ${ICONS.close}
+            </button>
+          </div>
+        </header>
+
+        <div class="modal-scroll-body readiness-body">
+          <h2 id="inspector-title" class="codex-title">Radar táctico de habilidades</h2>
+          <p class="detail-desc">La forma real de tu aprendizaje según las máquinas que has dominado. Haz clic en cualquier habilidad para iluminar sus venas en el árbol.</p>
+
+          <div class="readiness-grid">
+            <div class="readiness-stat">
+              <span class="readiness-label">Progreso total</span>
+              <strong class="readiness-value mono-num">${totalDone}/${MACHINES.length} <small>(${totalPct}%)</small></strong>
+              <span class="readiness-sub mono-num">CPTS ${cptsDone}/${cptsIds.size} · Flags ${flagsVerified}</span>
+            </div>
+            <div class="readiness-stat">
+              <span class="readiness-label">Jefes derrotados</span>
+              <strong class="readiness-value mono-num">${completedBosses}/${SKILL_TREE.length}</strong>
+              <span class="readiness-sub mono-num">Maestría 100 % en ${masteredBosses} clústeres</span>
+            </div>
+          </div>
+
+          <section class="readiness-section radar-section">
+            ${renderOperatorRadarSvg(methodStats)}
+          </section>
+
+          <section class="readiness-section">
+            <h3>Nivel de venas por procedimiento</h3>
+            <div class="radar-skill-list">
+              ${sortedMethods.map((m) => {
+                const pctInt = Math.round(m.pct * 100);
+                return `
+                  <button type="button" class="radar-skill-row" data-radar-fam="${m.famId}" title="Iluminar vena de ${escapeHtml(m.label)} en el árbol">
+                    <span class="radar-skill-name">
+                      <i class="method-pill-vein lvl-${m.level}" style="--vc:${m.color}" aria-hidden="true"></i>
+                      <span>${escapeHtml(m.label)}</span>
+                    </span>
+                    <span class="radar-skill-rank mono-num lvl-${m.level}">${m.roman ? `Nivel ${m.roman}` : "Base"}</span>
+                    <span class="readiness-row-bar" aria-hidden="true"><span style="width:${pctInt}%;background:${m.color}"></span></span>
+                    <span class="readiness-row-num mono-num">${m.done}/${m.total}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </section>
+
+          <section class="readiness-section">
+            <h3>Dominio por entorno</h3>
+            <div class="readiness-rows">
+              ${domains.map((d) => `
+                <div class="readiness-row">
+                  <span class="readiness-row-name">${escapeHtml(d.label)}</span>
+                  <span class="readiness-row-bar" aria-hidden="true"><span style="width:${d.pct}%"></span></span>
+                  <span class="readiness-row-num mono-num">${d.done}/${d.total} (${d.pct}%)</span>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderFlagModal(m) {
+      const htbUrl = getMachineUrl(m);
+      const check = (typeof MACHINE_CHECKS !== "undefined" && MACHINE_CHECKS[m.id]) || null;
+
+      if (!check) {
+        inspectorContentEl.innerHTML = `
+          <header class="codex-bar">
+            <div class="codex-bar-left">
+              <span class="modal-kicker">Sin reto de verificación</span>
+            </div>
+            <div class="codex-bar-right">
+              <a class="btn-htb-primary btn-compact" href="${escapeHtml(htbUrl)}" target="_blank" rel="noopener noreferrer">
+                <span>Ir a HTB</span>${ICONS.external}
+              </a>
+              <button type="button" class="icon-btn modal-close-btn" data-close-flag aria-label="Cerrar ventana" title="Cerrar (Esc)">
+                ${ICONS.close}
+              </button>
+            </div>
+          </header>
+
+          <div class="modal-scroll-body flag-modal-body">
+            <h2 id="inspector-title" class="codex-title">Completar ${escapeHtml(m.name)}</h2>
+            <p class="detail-desc">
+              Esta máquina aún no cuenta con un reto de verificación registrado (HTB rota las flags por instancia). Puedes marcarla como completada directamente al terminarla.
+            </p>
+            <div class="flag-actions">
+              <button type="button" class="btn-primary" data-skip-flag="${m.id}">
+                ${ICONS.check}<span>Marcar como completada</span>
+              </button>
+              <button type="button" class="btn-ghost" data-close-flag>Cancelar</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      inspectorContentEl.innerHTML = `
+        <header class="codex-bar">
+          <div class="codex-bar-left">
+            <span class="modal-kicker">Verificación técnica · evidencia real</span>
+          </div>
+          <div class="codex-bar-right">
+            <a class="btn-htb-primary btn-compact" href="${escapeHtml(htbUrl)}" target="_blank" rel="noopener noreferrer">
+              <span>Ir a HTB</span>${ICONS.external}
+            </a>
+            <button type="button" class="icon-btn modal-close-btn" data-close-flag aria-label="Cerrar ventana" title="Cerrar (Esc)">
+              ${ICONS.close}
+            </button>
+          </div>
+        </header>
+
+        <form class="modal-scroll-body flag-modal-body" data-flag-form="${m.id}" novalidate>
+          <h2 id="inspector-title" class="codex-title">Verificar ${escapeHtml(m.name)}</h2>
+          <p class="detail-desc">
+            HTB rota los hashes de <code>root.txt</code> por sesión. Confirma que completaste la máquina con el dato real del entorno:
+          </p>
+
+          <label class="flag-field">
+            <span class="flag-label">${escapeHtml(check.q)}</span>
+            <input
+              type="text"
+              id="flag-input"
+              class="branch-search-input mono-num"
+              placeholder="Formato: ${escapeHtml(check.hint)}"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="80"
+            />
+          </label>
+          <p class="flag-error" id="flag-error" role="alert" hidden></p>
+
+          <div class="flag-actions">
+            <button type="submit" class="btn-primary">
+              ${ICONS.check}<span>Verificar y completar</span>
+            </button>
+            <button type="button" class="btn-ghost" data-close-flag>Cancelar</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function requestCompleteMachine(id) {
+      if (!machinesById.has(id)) return;
+      if (state.done.has(id)) {
+        setMachineDone(id, false);
+        return;
+      }
+      if (state.flags[id]) {
+        setMachineDone(id, true);
+        return;
+      }
+      hideMachineHoverCard();
+      state.flagMachineId = id;
+      renderInspector(true);
+      inspectorContentEl.querySelector("#flag-input")?.focus({ preventScroll: true });
+    }
+
     function renderInspector(resetScroll = false) {
-      const machine = state.detailMachineId ? machinesById.get(state.detailMachineId) : null;
-      const node = !machine && state.activeNodeId ? treeNodeById.get(state.activeNodeId) : null;
-      const isOpen = Boolean(machine || node);
+      const flagMachine = state.flagMachineId ? machinesById.get(state.flagMachineId) : null;
+      const machine = !flagMachine && state.detailMachineId ? machinesById.get(state.detailMachineId) : null;
+      const node = !flagMachine && !machine && !state.showReadiness && state.activeNodeId ? treeNodeById.get(state.activeNodeId) : null;
+      const isOpen = Boolean(flagMachine || state.showReadiness || machine || node);
 
       inspectorBackdropEl.hidden = !isOpen;
       document.body.classList.toggle("modal-open", isOpen);
@@ -1551,8 +2744,12 @@
         return;
       }
 
-      inspectorModalEl.classList.toggle("is-codex", Boolean(machine));
-      if (machine) {
+      inspectorModalEl.classList.toggle("is-codex", Boolean(flagMachine || machine || state.showReadiness));
+      if (flagMachine) {
+        renderFlagModal(flagMachine);
+      } else if (state.showReadiness) {
+        renderReadinessModal();
+      } else if (machine) {
         renderMachineCodex(machine);
       } else {
         renderNodeModal(node);
@@ -1568,6 +2765,8 @@
       state.activeNodeId = null;
       state.nodeSearch = "";
       state.detailMachineId = null;
+      state.flagMachineId = null;
+      state.showReadiness = false;
       renderInspector();
       if (restoreFocus && lastModalTrigger && document.contains(lastModalTrigger)) {
         lastModalTrigger.focus({ preventScroll: true });
@@ -1583,7 +2782,6 @@
       if (state.origin === "oscp" && cptsIds.has(m.id)) return false;
       if (state.origin === "boss" && !bossMachineIds.has(m.id)) return false;
       if (state.pendingOnly && state.done.has(m.id)) return false;
-      if (state.hintOnly && !(state.done.has(m.id) && state.hints.has(m.id))) return false;
       if (state.notedOnly && !(state.notes[m.id] || "").trim()) return false;
       if (state.search) {
         const q = normalizeSearch(state.search);
@@ -1607,12 +2805,11 @@
       pagePrevEl.disabled = state.page === 0;
       pageNextEl.disabled = state.page >= totalPages - 1;
 
-      const hasFilter = state.cat !== "all" || state.level !== "all" || state.origin !== "all" || state.pendingOnly || state.hintOnly || state.notedOnly || state.search.length > 0;
+      const hasFilter = state.cat !== "all" || state.level !== "all" || state.origin !== "all" || state.pendingOnly || state.notedOnly || state.search.length > 0;
       catFilterEl.value = state.cat;
       levelFilterEl.value = state.level;
       originFilterEl.value = state.origin;
       pendingBtn.setAttribute("aria-pressed", String(state.pendingOnly));
-      hintOnlyBtn.setAttribute("aria-pressed", String(state.hintOnly));
       notedOnlyBtn.setAttribute("aria-pressed", String(state.notedOnly));
       searchBoxEl.classList.toggle("has-value", state.search.length > 0);
       clearAllFiltersBtn.hidden = !hasFilter;
@@ -1633,13 +2830,12 @@
           ${pageItems.map((machine) => {
             const { id, name, cat, difficulty } = machine;
             const checked = state.done.has(id);
-            const isHint = checked && state.hints.has(id);
             const hasNote = Boolean(state.notes[id]?.trim());
-            const timeStr = formatCompactDuration(getMachineSeconds(id));
             const environment = machine.os || catMeta(cat).label;
             const trackLabel = bossMachineIds.has(id) ? "Reto" : cptsIds.has(id) ? "CPTS" : "OSCP+";
             const trackCls = bossMachineIds.has(id) ? "row-track is-capstone" : "row-track";
             const htbUrl = getMachineUrl(machine);
+            const complexity = getComplexity(machine);
             return `
               <li class="machine-row ${checked ? "is-done" : ""}" id="row-${id}" data-row-id="${id}">
                 <label class="step-node" data-stop-select>
@@ -1647,19 +2843,20 @@
                   <span class="step-circle" aria-hidden="true">${ICONS.check}</span>
                   <span class="sr-only">Marcar ${escapeHtml(name)} como completada</span>
                 </label>
-                <button class="machine-open" type="button" data-machine="${id}">
+                <a
+                  class="machine-open"
+                  href="${escapeHtml(htbUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-machine-hover="${id}"
+                >
                   <span class="row-title-wrap">
                     <span class="row-name">${escapeHtml(name)}</span>
                     <span class="${trackCls}">${trackLabel}</span>
-                    ${isHint ? `<span class="row-hint-tag">Con pista</span>` : ""}
-                    ${timeStr ? `<span class="row-time-tag mono-num">${timeStr}</span>` : ""}
                     ${hasNote ? `<span class="row-note-icon" title="Tiene notas guardadas">${ICONS.note}</span>` : ""}
                   </span>
                   <span class="machine-environment">${escapeHtml(environment)}${cat === "ad" && environment !== "AD" ? " · AD" : ""}</span>
-                  <span class="machine-level diff-${difficulty.toLowerCase()}">${difficulty}</span>
-                </button>
-                <a class="row-action-btn is-htb catalog-htb" href="${escapeHtml(htbUrl)}" target="_blank" rel="noopener noreferrer" data-stop-select aria-label="Abrir ${escapeHtml(name)} en Hack The Box" title="Ir a ${escapeHtml(name)} en HTB">
-                  <span>HTB</span>${ICONS.external}
+                  <span class="machine-level diff-${difficulty.toLowerCase()}">${difficulty} · ${complexity}/10</span>
                 </a>
               </li>
             `;
@@ -1696,18 +2893,34 @@
       }, 1100);
     }
 
+    function highlightLeveledMethods(famIds) {
+      if (!famIds.length) return;
+      recentlyLeveledMethods = new Set(famIds);
+      clearTimeout(levelUpAnimTimer);
+      levelUpAnimTimer = setTimeout(() => {
+        recentlyLeveledMethods.clear();
+        skillTreeHostEl.querySelectorAll(".is-leveling-up").forEach((el) => el.classList.remove("is-leveling-up", "is-drawn"));
+      }, 1500);
+    }
+
     function setMachineDone(id, completed) {
       const evalBefore = completed ? evaluateTree(state.done) : null;
+      const levelsBefore = completed
+        ? new Map(METHOD_FAMILIES.map((f) => [f.id, getMethodMastery(f.id, state.done).level]))
+        : null;
 
       if (completed) {
         state.done.add(id);
-        if (activeSession.machineId === id) flushActiveSession(true);
       } else {
         state.done.delete(id);
-        state.hints.delete(id);
+        clearTimeout(toastTimer);
+        toastEl.classList.remove("is-visible");
+        toastActionEl.hidden = true;
+        toastActionHandler = null;
       }
 
       const newlyUnlockedNodes = [];
+      const leveledUpFams = [];
       if (completed && evalBefore) {
         const evalAfter = evaluateTree(state.done);
         for (const node of SKILL_TREE) {
@@ -1717,10 +2930,20 @@
             newlyUnlockedNodes.push(node);
           }
         }
+        for (const f of METHOD_FAMILIES) {
+          const prevLvl = levelsBefore.get(f.id) || 0;
+          const afterM = getMethodMastery(f.id, state.done);
+          if (afterM.level > prevLvl) {
+            leveledUpFams.push({ fam: f, mastery: afterM });
+          }
+        }
       }
 
       if (newlyUnlockedNodes.length) {
         highlightUnlockedNodes(newlyUnlockedNodes);
+      }
+      if (leveledUpFams.length) {
+        highlightLeveledMethods(leveledUpFams.map((x) => x.fam.id));
       }
 
       saveProgress();
@@ -1729,10 +2952,13 @@
       if (newlyUnlockedNodes.length) {
         const names = formatListEs(newlyUnlockedNodes.map((n) => n.label));
         const first = newlyUnlockedNodes[0];
+        const lvlSuffix = leveledUpFams.length
+          ? ` · ${leveledUpFams[0].fam.label} → Nivel ${leveledUpFams[0].mastery.roman}`
+          : "";
         showToast(
-          newlyUnlockedNodes.length === 1
-            ? `¡Nueva rama desbloqueada! ${names}.`
-            : `¡Nuevas ramas desbloqueadas! ${names}.`,
+          (newlyUnlockedNodes.length === 1
+            ? `¡Nueva rama desbloqueada! ${names}`
+            : `¡Nuevas ramas desbloqueadas! ${names}`) + `${lvlSuffix}.`,
           "Ver en el árbol",
           () => {
             state.view = "tree";
@@ -1742,6 +2968,18 @@
             requestAnimationFrame(() => {
               skillTreeHostEl.querySelector(`[data-tree-node="${first.id}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" });
             });
+          }
+        );
+      } else if (leveledUpFams.length) {
+        const top = leveledUpFams[0];
+        showToast(
+          `${top.fam.label} subió a Nivel ${top.mastery.roman} (${top.mastery.done}/${top.mastery.total}) — ${top.mastery.veinDesc}.`,
+          "Ver perfil",
+          () => {
+            state.activeNodeId = null;
+            state.detailMachineId = null;
+            state.showReadiness = true;
+            renderInspector(true);
           }
         );
       }
@@ -1756,13 +2994,19 @@
       return newlyUnlockedNodes;
     }
 
-    function setSolveMode(id, mode) {
-      if (!state.done.has(id)) return;
-      if (mode === "hint") state.hints.add(id);
-      else state.hints.delete(id);
+    function toggleMethodStep(id, stepKey) {
+      if (!machinesById.has(id) || !VALID_STEP_KEYS.has(stepKey)) return;
+      const current = new Set(state.steps[id] || []);
+      if (current.has(stepKey)) current.delete(stepKey);
+      else current.add(stepKey);
+      if (current.size > 0) {
+        state.steps[id] = METHOD_STEPS.map((s) => s.key).filter((k) => current.has(k));
+      } else {
+        delete state.steps[id];
+      }
       saveProgress();
       render(false);
-      inspectorContentEl.querySelector(`[data-solve-mode="${mode}"][data-id="${id}"]`)?.focus({ preventScroll: true });
+      inspectorContentEl.querySelector(`[data-toggle-step="${stepKey}"][data-id="${id}"]`)?.focus({ preventScroll: true });
     }
 
     function handleNoteInput(e) {
@@ -1798,26 +3042,45 @@
       state.level = "all";
       state.origin = "all";
       state.pendingOnly = false;
-      state.hintOnly = false;
       state.notedOnly = false;
       searchEl.value = "";
       catFilterEl.value = "all";
       levelFilterEl.value = "all";
       originFilterEl.value = "all";
       pendingBtn.setAttribute("aria-pressed", "false");
-      hintOnlyBtn.setAttribute("aria-pressed", "false");
       notedOnlyBtn.setAttribute("aria-pressed", "false");
       render();
     }
 
     // === EVENT LISTENERS ===
-    activeTimerPillEl.addEventListener("click", () => {
-      if (!activeSession.machineId || !machinesById.has(activeSession.machineId)) return;
-      lastModalTrigger = activeTimerPillEl;
+    readinessBtn.addEventListener("click", () => {
+      lastModalTrigger = readinessBtn;
       state.activeNodeId = null;
-      state.detailMachineId = activeSession.machineId;
+      state.detailMachineId = null;
+      state.showReadiness = true;
+      setMenuOpen(false);
       renderInspector(true);
       inspectorModalEl.querySelector("[data-close-modal]")?.focus({ preventScroll: true });
+    });
+
+    examSimBtn.addEventListener("click", () => {
+      state.examSim = !state.examSim;
+      saveProgress();
+      renderHeaderProgress();
+      if (state.detailMachineId) renderInspector(false);
+      setMenuOpen(false);
+      showToast(state.examSim
+        ? "Modo simulacro activado: guías y pistas ocultas hasta completar."
+        : "Modo simulacro desactivado.");
+    });
+
+    previewAllBtn?.addEventListener("click", () => {
+      state.previewAll = !state.previewAll;
+      setMenuOpen(false);
+      render(false);
+      showToast(state.previewAll
+        ? "Vista previa completa activada: explorando los 5 tiers y sus hilos."
+        : "Modo progresivo activo: el árbol se desbloquea conforme avanzas.");
     });
 
     tabButtons.forEach((btn) => {
@@ -1826,6 +3089,7 @@
         state.activeNodeId = null;
         state.nodeSearch = "";
         state.detailMachineId = null;
+        state.showReadiness = false;
         setMenuOpen(false);
         render();
       });
@@ -1846,30 +3110,306 @@
     });
     document.addEventListener("click", (e) => {
       if (state.menuOpen && !e.target.closest(".topbar-end")) setMenuOpen(false);
+      if (!e.target.closest(".vein-menu-wrap")) {
+        const pop = skillTreeHostEl.querySelector(".vein-popover");
+        const trig = skillTreeHostEl.querySelector("[data-vein-menu-toggle]");
+        if (pop && !pop.hidden) {
+          pop.hidden = true;
+          trig?.setAttribute("aria-expanded", "false");
+        }
+      }
     });
 
-    // Skill Tree hover/focus tooltips
+    // Skill Tree hover/focus tooltips & live cross-machine methodology constellation arcs
     skillTreeHostEl.addEventListener("pointerover", (e) => {
       if (e.pointerType === "touch") return;
       const btn = e.target.closest("[data-tree-node]");
       if (btn) showTreeTooltip(btn);
+      const orb = e.target.closest("[data-machine-orb]");
+      if (orb) applyMethodHoverHighlight(orb.dataset.machineOrb);
     });
     skillTreeHostEl.addEventListener("pointerout", (e) => {
       const fromBtn = e.target.closest("[data-tree-node]");
-      if (!fromBtn) return;
-      if (e.relatedTarget && fromBtn.contains(e.relatedTarget)) return;
-      hideTreeTooltip();
+      if (fromBtn && !(e.relatedTarget && fromBtn.contains(e.relatedTarget))) {
+        hideTreeTooltip();
+      }
+      const fromOrb = e.target.closest("[data-machine-orb]");
+      if (fromOrb && !(e.relatedTarget && fromOrb.contains(e.relatedTarget))) {
+        applyMethodHoverHighlight(null);
+      }
     });
     skillTreeHostEl.addEventListener("focusin", (e) => {
       const btn = e.target.closest("[data-tree-node]");
       if (btn) showTreeTooltip(btn);
+      const orb = e.target.closest("[data-machine-orb]");
+      if (orb) applyMethodHoverHighlight(orb.dataset.machineOrb);
     });
     skillTreeHostEl.addEventListener("focusout", (e) => {
       if (e.target.closest("[data-tree-node]")) hideTreeTooltip();
+      if (e.target.closest("[data-machine-orb]")) applyMethodHoverHighlight(null);
     });
 
-    // Skill Tree clicks -> jump frontier OR open floating Skill Window / Boss Codex
+    // === 1.5s HOVER MACHINE INFO POPOVER ===
+    const machineHoverCardEl = document.getElementById("machine-hover-card");
+    let hoverDelayTimer = null;
+    let hoverCloseTimer = null;
+    let hoverActiveId = null;
+
+    function hideMachineHoverCard() {
+      clearTimeout(hoverDelayTimer);
+      clearTimeout(hoverCloseTimer);
+      hoverDelayTimer = null;
+      hoverCloseTimer = null;
+      hoverActiveId = null;
+      machineHoverCardEl.hidden = true;
+      machineHoverCardEl.replaceChildren();
+    }
+
+    function showMachineHoverCard(machineId, anchorEl) {
+      const m = machinesById.get(machineId);
+      if (!m || !anchorEl || !document.contains(anchorEl)) return;
+      hoverActiveId = machineId;
+      const isDone = state.done.has(m.id);
+      const meta = catMeta(m.cat);
+      const comp = getComplexity(m);
+      const desc = getMachineDesc(m);
+      const concepts = getStudyConcepts(m);
+      const report = getMachineReport(m);
+      const htbUrl = getMachineUrl(m);
+      const hideGuide = state.examSim && !isDone;
+      const ownerNode = machineToNode.get(m.id);
+      const ev = ownerNode ? evaluateTree().get(ownerNode.id) : null;
+      const isSealedBoss = Boolean(ownerNode && ownerNode.boss === m.id && ev && !ev.isBossUnlocked);
+      const stepSet = new Set(state.steps[m.id] || []);
+
+      machineHoverCardEl.innerHTML = `
+        <div class="hover-card-head">
+          <div class="hover-card-meta">
+            <span class="os-meta">${meta.icon}<span>${escapeHtml(m.os || meta.full)}</span></span>
+            <span class="detail-sep">·</span>
+            <span class="diff-${m.difficulty.toLowerCase()}">${m.difficulty} · ${comp}/10</span>
+          </div>
+          ${isSealedBoss ? `<span class="hover-card-sealed">Bloqueado</span>` : `
+            <button type="button" class="hover-card-check${isDone ? " is-done" : ""}" data-hover-done="${m.id}" aria-pressed="${isDone}">
+              ${ICONS.check}<span>${isDone ? "Completada" : "Completar"}</span>
+            </button>
+          `}
+        </div>
+        <h3 class="hover-card-title">${escapeHtml(m.name)}</h3>
+        <p class="hover-card-desc">${escapeHtml(desc)}</p>
+        ${isSealedBoss ? `<p class="sim-banner">Completa primero los requisitos obligatorios para desbloquear al jefe ${escapeHtml(m.name)}.</p>` : `
+          <div class="hover-method-row" aria-label="Fases de metodología">
+            ${METHOD_STEPS.map((st) => `
+              <button type="button" class="hover-step-chip${stepSet.has(st.key) ? " is-done" : ""}" data-hover-step="${st.key}" data-id="${m.id}" aria-pressed="${stepSet.has(st.key)}">${st.label}</button>
+            `).join("")}
+          </div>
+        `}
+        ${m.skills.length ? `<ul class="hover-card-skills">${m.skills.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul>` : ""}
+        ${hideGuide ? `<p class="sim-banner">Modo simulacro activo — guía oculta hasta completar.</p>` : `
+          ${concepts.length ? `<div class="hover-card-block"><strong>Qué estudiar</strong><p>${formatInlineCode(concepts[0])}</p></div>` : ""}
+          <div class="hover-card-block"><strong>Qué documentar</strong><p>${escapeHtml(report)}</p></div>
+        `}
+        <div class="hover-card-foot">
+          ${isSealedBoss ? "" : `
+            <a class="btn-htb-primary btn-compact" href="${escapeHtml(htbUrl)}" target="_blank" rel="noopener noreferrer">
+              <span>Abrir en HTB</span>${ICONS.external}
+            </a>
+          `}
+          ${!hideGuide && m.writeup ? `<a class="btn-secondary btn-compact" href="${escapeHtml(m.writeup)}" target="_blank" rel="noopener noreferrer">${ICONS.play}<span>Guía</span></a>` : ""}
+          <button type="button" class="btn-secondary btn-compact" data-hover-notes="${m.id}" title="Abrir notas y plantilla Markdown">
+            ${ICONS.note}<span>Notas</span>
+          </button>
+        </div>
+      `;
+
+      machineHoverCardEl.hidden = false;
+      const rect = anchorEl.getBoundingClientRect();
+      const cardRect = machineHoverCardEl.getBoundingClientRect();
+      const pad = 12;
+      let left = rect.right + 10;
+      if (left + cardRect.width > window.innerWidth - pad) {
+        left = Math.max(pad, rect.left - cardRect.width - 10);
+      }
+      let top = rect.top - 8;
+      if (top + cardRect.height > window.innerHeight - pad) {
+        top = Math.max(pad, window.innerHeight - cardRect.height - pad);
+      }
+      machineHoverCardEl.style.left = `${left.toFixed(0)}px`;
+      machineHoverCardEl.style.top = `${Math.max(pad, top).toFixed(0)}px`;
+    }
+
+    document.addEventListener("pointerover", (e) => {
+      if (e.pointerType === "touch") return;
+      if (e.target.closest("#machine-hover-card")) {
+        clearTimeout(hoverCloseTimer);
+        return;
+      }
+      const target = e.target.closest("[data-machine-hover]");
+      if (!target) return;
+      clearTimeout(hoverCloseTimer);
+      const id = target.dataset.machineHover;
+      if (hoverActiveId === id && !machineHoverCardEl.hidden) return;
+      clearTimeout(hoverDelayTimer);
+      hoverDelayTimer = setTimeout(() => {
+        showMachineHoverCard(id, target);
+      }, 1500);
+    });
+
+    document.addEventListener("pointerout", (e) => {
+      if (e.pointerType === "touch") return;
+      const fromHover = e.target.closest("[data-machine-hover]");
+      const fromCard = e.target.closest("#machine-hover-card");
+      if (!fromHover && !fromCard) return;
+      const toEl = e.relatedTarget;
+      if (toEl && (toEl.closest?.("#machine-hover-card") || toEl.closest?.("[data-machine-hover]"))) return;
+      clearTimeout(hoverDelayTimer);
+      hoverDelayTimer = null;
+      if (!machineHoverCardEl.hidden) {
+        clearTimeout(hoverCloseTimer);
+        hoverCloseTimer = setTimeout(hideMachineHoverCard, 220);
+      }
+    });
+
+    machineHoverCardEl.addEventListener("click", (e) => {
+      const stepBtn = e.target.closest("[data-hover-step]");
+      if (stepBtn) {
+        const id = stepBtn.dataset.id;
+        toggleMethodStep(id, stepBtn.dataset.hoverStep);
+        const anchor = document.querySelector(`[data-machine-hover="${id}"]`);
+        if (anchor) showMachineHoverCard(id, anchor);
+        return;
+      }
+      const notesBtn = e.target.closest("[data-hover-notes]");
+      if (notesBtn && machinesById.has(notesBtn.dataset.hoverNotes)) {
+        const id = notesBtn.dataset.hoverNotes;
+        hideMachineHoverCard();
+        state.activeNodeId = null;
+        state.detailMachineId = id;
+        state.codexTab = "summary";
+        renderInspector(true);
+        inspectorModalEl.querySelector("[data-close-modal]")?.focus({ preventScroll: true });
+        return;
+      }
+      const doneBtn = e.target.closest("[data-hover-done]");
+      if (!doneBtn) return;
+      const id = doneBtn.dataset.hoverDone;
+      if (state.done.has(id)) {
+        setMachineDone(id, false);
+        const anchor = document.querySelector(`[data-machine-hover="${id}"]`);
+        if (anchor) showMachineHoverCard(id, anchor);
+      } else {
+        requestCompleteMachine(id);
+      }
+    });
+
+    function positionVeinPopover(pop) {
+      if (!pop || pop.hidden) return;
+      pop.classList.remove("align-right");
+      pop.style.transform = "";
+      const pad = 12;
+      let rect = pop.getBoundingClientRect();
+      if (rect.right > window.innerWidth - pad) {
+        pop.classList.add("align-right");
+        rect = pop.getBoundingClientRect();
+      }
+      if (rect.left < pad) {
+        pop.classList.remove("align-right");
+        rect = pop.getBoundingClientRect();
+        const overflowR = rect.right - (window.innerWidth - pad);
+        if (overflowR > 0) {
+          const shift = Math.min(overflowR, Math.max(0, rect.left - pad));
+          if (shift > 0) pop.style.transform = `translateX(${-Math.ceil(shift)}px)`;
+        }
+      }
+    }
+
+    function closeVeinPopover(restoreFocus = false) {
+      const pop = skillTreeHostEl.querySelector(".vein-popover");
+      const trig = skillTreeHostEl.querySelector("[data-vein-menu-toggle]");
+      if (pop && !pop.hidden) {
+        pop.hidden = true;
+        trig?.setAttribute("aria-expanded", "false");
+        if (restoreFocus) trig?.focus({ preventScroll: true });
+        return true;
+      }
+      return false;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!machineHoverCardEl.hidden || hoverDelayTimer) hideMachineHoverCard();
+    }, { passive: true });
+
+    window.addEventListener("resize", () => {
+      const openPop = skillTreeHostEl.querySelector(".vein-popover:not([hidden])");
+      if (openPop) positionVeinPopover(openPop);
+    }, { passive: true });
+
+    // Skill Tree clicks -> radar profile, zoom controls, methodology filter pills, toggle check pip, jump frontier, OR explain locked/sealed Boss requirements
     skillTreeHostEl.addEventListener("click", (e) => {
+      if (e.target.closest("[data-open-radar]")) {
+        hideMachineHoverCard();
+        closeVeinPopover();
+        lastModalTrigger = e.target.closest("[data-open-radar]");
+        state.activeNodeId = null;
+        state.detailMachineId = null;
+        state.showReadiness = true;
+        renderInspector(true);
+        inspectorModalEl.querySelector("[data-close-modal]")?.focus({ preventScroll: true });
+        return;
+      }
+
+      const zoomStepBtn = e.target.closest("[data-zoom-step]");
+      if (zoomStepBtn) {
+        const dir = Number(zoomStepBtn.dataset.zoomStep) || 0;
+        const cur = getTreeZoom();
+        let next = cur;
+        if (dir > 0) {
+          next = ZOOM_STEPS.find((s) => s > cur + 0.01) ?? ZOOM_STEPS[ZOOM_STEPS.length - 1];
+        } else if (dir < 0) {
+          next = [...ZOOM_STEPS].reverse().find((s) => s < cur - 0.01) ?? ZOOM_STEPS[0];
+        }
+        applyTreeZoom(next);
+        return;
+      }
+      if (e.target.closest("[data-zoom-reset]")) {
+        applyTreeZoom(1);
+        return;
+      }
+      if (e.target.closest("[data-zoom-fit]")) {
+        fitTreeToViewport();
+        return;
+      }
+
+      const veinToggle = e.target.closest("[data-vein-menu-toggle]");
+      if (veinToggle) {
+        hideMachineHoverCard();
+        const pop = veinToggle.closest(".vein-menu-wrap")?.querySelector(".vein-popover");
+        if (pop) {
+          const willOpen = pop.hidden;
+          pop.hidden = !willOpen;
+          veinToggle.setAttribute("aria-expanded", String(willOpen));
+          if (willOpen) positionVeinPopover(pop);
+        }
+        return;
+      }
+
+      const methodBtn = e.target.closest("[data-method-filter]");
+      if (methodBtn) {
+        const next = methodBtn.dataset.methodFilter;
+        state.methodFilter = state.methodFilter === next && next !== "all" && next !== "off" ? "all" : next;
+        applyMethodHoverHighlight(null);
+        renderSkillTree();
+        return;
+      }
+
+      const wingToggle = e.target.closest("[data-canvas-toggle]");
+      if (wingToggle) {
+        const id = wingToggle.dataset.canvasToggle;
+        if (state.done.has(id)) setMachineDone(id, false);
+        else requestCompleteMachine(id);
+        return;
+      }
+
       const jumpBtn = e.target.closest("[data-jump-frontier]");
       if (jumpBtn) {
         const target = skillTreeHostEl.querySelector(`[data-tree-node="${jumpBtn.dataset.jumpFrontier}"]`);
@@ -1882,44 +3422,105 @@
 
       const btn = e.target.closest("[data-tree-node]");
       if (!btn) return;
+      // Unlocked Boss medallions are direct <a> links to HTB
+      if (btn.tagName === "A") return;
       hideTreeTooltip();
       const nodeId = btn.dataset.treeNode;
       const evalById = evaluateTree();
       const ev = evalById.get(nodeId);
       if (!ev) return;
 
-      if (!ev.isUnlocked && !ev.isCompleted) {
+      if (!ev.isUnlocked) {
         const missingParents = ev.node.parents
           .filter((pid) => !evalById.get(pid)?.isCompleted)
           .map((pid) => treeNodeById.get(pid)?.label)
           .filter(Boolean);
-        showToast(`Completa ${formatListEs(missingParents)} para desbloquear ${ev.node.label}.`);
+        showToast(`Derrota primero a ${formatListEs(missingParents)} para desbloquear ${ev.node.label}.`);
         return;
       }
 
-      lastModalTrigger = btn;
-      state.nodeSearch = "";
-      if (ev.node.kind === "boss" && ev.node.machines.length === 1) {
-        state.activeNodeId = null;
-        state.detailMachineId = ev.node.machines[0];
-        state.detailSource = "tree";
-      } else {
-        state.activeNodeId = nodeId;
-        state.detailMachineId = null;
-        state.detailSource = "tree";
+      if (!ev.isBossUnlocked) {
+        const missingReqs = ev.node.reqs
+          .filter((id) => !state.done.has(id))
+          .map((id) => machinesById.get(id)?.name)
+          .filter(Boolean);
+        showToast(`Completa ${formatListEs(missingReqs)} para desbloquear al jefe ${ev.node.label}.`);
+        return;
       }
-      renderInspector(true);
-      inspectorModalEl.querySelector("[data-close-modal]")?.focus({ preventScroll: true });
+    });
+
+    // Ctrl/Cmd + Wheel zoom inside tree viewport
+    skillTreeHostEl.addEventListener("wheel", (e) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      if (!e.target.closest(".tree-viewport")) return;
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.1 : -0.1;
+      applyTreeZoom(getTreeZoom() + delta);
+    }, { passive: false });
+
+    // Background drag-to-pan when tree viewport overflows horizontally
+    let panState = null;
+    skillTreeHostEl.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 || e.pointerType === "touch") return;
+      const viewport = e.target.closest(".tree-viewport");
+      if (!viewport) return;
+      if (e.target.closest("a, button, input, select, textarea")) return;
+      if (viewport.scrollWidth <= viewport.clientWidth + 4) return;
+      panState = {
+        viewport,
+        startX: e.clientX,
+        startY: e.clientY,
+        scrollLeft: viewport.scrollLeft,
+        scrollY: window.scrollY
+      };
+      viewport.classList.add("is-panning");
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!panState) return;
+      panState.viewport.scrollLeft = panState.scrollLeft - (e.clientX - panState.startX);
+      window.scrollTo(window.scrollX, panState.scrollY - (e.clientY - panState.startY));
+    });
+    window.addEventListener("pointerup", () => {
+      if (!panState) return;
+      panState.viewport.classList.remove("is-panning");
+      panState = null;
     });
 
     // Floating Inspector Modal interactions
     inspectorBackdropEl.addEventListener("click", (e) => {
       if (e.target === inspectorBackdropEl) {
-        closeInspector();
+        if (state.flagMachineId && (state.activeNodeId || state.detailMachineId)) {
+          state.flagMachineId = null;
+          renderInspector(false);
+        } else {
+          closeInspector();
+        }
       }
     });
 
     inspectorContentEl.addEventListener("click", (e) => {
+      const radarFamEl = e.target.closest("[data-radar-fam]");
+      if (radarFamEl && methodFamilyById.has(radarFamEl.dataset.radarFam)) {
+        const famId = radarFamEl.dataset.radarFam;
+        state.view = "tree";
+        state.methodFilter = famId;
+        closeInspector(false);
+        render(false);
+        showToast(`Iluminando venas de ${methodFamilyById.get(famId).label} en el árbol.`);
+        return;
+      }
+      if (e.target.closest("[data-close-flag]")) {
+        state.flagMachineId = null;
+        renderInspector(false);
+        return;
+      }
+      const skipFlagBtn = e.target.closest("[data-skip-flag]");
+      if (skipFlagBtn) {
+        const id = skipFlagBtn.dataset.skipFlag;
+        state.flagMachineId = null;
+        setMachineDone(id, true);
+        return;
+      }
       if (e.target.closest("[data-close-modal]")) {
         closeInspector();
         return;
@@ -1932,6 +3533,14 @@
       }
       if (e.target.closest("[data-stop-select]")) return;
 
+      const codexTabBtn = e.target.closest("[data-codex-tab]");
+      if (codexTabBtn) {
+        state.codexTab = codexTabBtn.dataset.codexTab;
+        renderInspector(false);
+        inspectorContentEl.querySelector(`[data-codex-tab="${state.codexTab}"]`)?.focus({ preventScroll: true });
+        return;
+      }
+
       const copyBtn = e.target.closest("[data-copy-md]");
       if (copyBtn) {
         const m = machinesById.get(copyBtn.dataset.copyMd);
@@ -1943,46 +3552,77 @@
         return;
       }
       const timerBtn = e.target.closest("[data-toggle-timer]");
-      if (timerBtn) {
-        toggleSessionTimer(timerBtn.dataset.toggleTimer);
-        return;
-      }
-      const resetTimerBtn = e.target.closest("[data-reset-timer]");
-      if (resetTimerBtn) {
-        resetSessionTimer(resetTimerBtn.dataset.resetTimer);
-        showToast("Cronómetro de sesión reiniciado.");
-        return;
-      }
+      if (timerBtn) return;
 
       const openBtn = e.target.closest("[data-open-machine]");
       if (openBtn && machinesById.has(openBtn.dataset.openMachine)) {
+        state.codexTab = "summary";
         state.detailMachineId = openBtn.dataset.openMachine;
         renderInspector(true);
         inspectorModalEl.querySelector("[data-back-to-node], [data-close-modal]")?.focus({ preventScroll: true });
         return;
       }
-      const altBtn = e.target.closest("[data-open-alt]");
-      if (altBtn && machinesById.has(altBtn.dataset.openAlt)) {
-        state.detailMachineId = altBtn.dataset.openAlt;
-        renderInspector(true);
-        inspectorModalEl.querySelector("[data-back-to-node], [data-close-modal]")?.focus({ preventScroll: true });
-        return;
-      }
-      const solveBtn = e.target.closest("[data-solve-mode]");
-      if (solveBtn) {
-        setSolveMode(solveBtn.dataset.id, solveBtn.dataset.solveMode);
+      const stepBtn = e.target.closest("[data-toggle-step]");
+      if (stepBtn) {
+        toggleMethodStep(stepBtn.dataset.id, stepBtn.dataset.toggleStep);
         return;
       }
       const toggleBtn = e.target.closest("[data-toggle-done]");
       if (toggleBtn) {
         const id = toggleBtn.dataset.id;
-        setMachineDone(id, !state.done.has(id));
+        if (state.done.has(id)) setMachineDone(id, false);
+        else requestCompleteMachine(id);
       }
+    });
+
+    inspectorContentEl.addEventListener("submit", (e) => {
+      const form = e.target.closest("[data-flag-form]");
+      if (!form) return;
+      e.preventDefault();
+      const id = form.dataset.flagForm;
+      const check = (typeof MACHINE_CHECKS !== "undefined" && MACHINE_CHECKS[id]) || null;
+      const machineName = machinesById.get(id)?.name || id;
+      if (!check) {
+        state.flagMachineId = null;
+        setMachineDone(id, true);
+        return;
+      }
+      const input = form.querySelector("#flag-input");
+      const errEl = form.querySelector("#flag-error");
+      const raw = (input?.value || "").trim().toLowerCase();
+      if (!raw) {
+        if (errEl) {
+          errEl.textContent = "Ingresa tu respuesta antes de verificar.";
+          errEl.hidden = false;
+        }
+        input?.focus();
+        return;
+      }
+      const digest = sha256Hex(`${id}:${raw}`);
+      if (!Array.isArray(check.hashes) || !check.hashes.includes(digest)) {
+        if (errEl) {
+          errEl.textContent = `Respuesta incorrecta para ${machineName}. Verifica el dato directamente en la máquina.`;
+          errEl.hidden = false;
+        }
+        input?.focus();
+        input?.select();
+        return;
+      }
+      state.flags[id] = `verified:${digest.slice(0, 12)}`;
+      state.flagMachineId = null;
+      setMachineDone(id, true);
+      showToast(`Evidencia verificada para ${machineName}.`);
     });
 
     inspectorContentEl.addEventListener("change", (e) => {
       if (!e.target.matches(".node-machine-check")) return;
-      setMachineDone(e.target.dataset.id, e.target.checked);
+      const id = e.target.dataset.id;
+      if (e.target.checked) {
+        e.target.checked = false;
+        requestCompleteMachine(id);
+      } else {
+        setMachineDone(id, false);
+      }
     });
 
     inspectorContentEl.addEventListener("input", handleNoteInput);
@@ -1990,7 +3630,13 @@
     // Catalog interactions
     roadmapEl.addEventListener("change", (e) => {
       if (!e.target.matches(".machine-check")) return;
-      setMachineDone(e.target.dataset.id, e.target.checked);
+      const id = e.target.dataset.id;
+      if (e.target.checked) {
+        e.target.checked = false;
+        requestCompleteMachine(id);
+      } else {
+        setMachineDone(id, false);
+      }
     });
 
     roadmapEl.addEventListener("click", (e) => {
@@ -2026,13 +3672,6 @@
     pendingBtn.addEventListener("click", () => {
       state.page = 0;
       state.pendingOnly = !state.pendingOnly;
-      if (state.pendingOnly) state.hintOnly = false;
-      render();
-    });
-    hintOnlyBtn.addEventListener("click", () => {
-      state.page = 0;
-      state.hintOnly = !state.hintOnly;
-      if (state.hintOnly) state.pendingOnly = false;
       render();
     });
     notedOnlyBtn.addEventListener("click", () => {
@@ -2042,26 +3681,81 @@
     });
     clearAllFiltersBtn.addEventListener("click", resetAllFilters);
 
-    // Export / Import JSON (v4) + Export Markdown Summary (.md)
-    exportBtn.addEventListener("click", () => {
-      flushActiveSession(false);
+    // Export / Import JSON (v6 — portátil y listo para NewCRM) + Export Markdown Summary (.md)
+    function buildPortableExportPayload() {
       const cleanNotes = {};
       Object.entries(state.notes).forEach(([id, txt]) => {
         if (typeof txt === "string" && txt.trim()) cleanNotes[id] = txt;
       });
-      const cleanTimes = {};
-      Object.entries(state.times).forEach(([id, sec]) => {
-        const n = Math.floor(Number(sec));
-        if (Number.isFinite(n) && n > 0) cleanTimes[id] = n;
+      const cleanSteps = {};
+      Object.entries(state.steps).forEach(([id, arr]) => {
+        if (machinesById.has(id) && Array.isArray(arr) && arr.length) {
+          cleanSteps[id] = arr.filter((k) => VALID_STEP_KEYS.has(k));
+        }
       });
-      const payload = {
-        version: 4,
+      const cleanFlags = {};
+      Object.entries(state.flags).forEach(([id, val]) => {
+        if (machinesById.has(id) && isValidProofToken(val)) {
+          cleanFlags[id] = val.trim().toLowerCase();
+        }
+      });
+      const evalAll = [...evaluateTree().values()];
+      const doneArr = [...state.done];
+      const byDomain = { linux: 0, windows: 0, ad: 0 };
+      MACHINES.forEach((m) => { if (state.done.has(m.id) && byDomain[m.cat] !== undefined) byDomain[m.cat]++; });
+      const byMethodology = {};
+      METHOD_FAMILIES.forEach((f) => {
+        const allFam = MACHINES.filter((m) => (machineMethodsMap.get(m.id) || []).includes(f.id));
+        const doneFam = allFam.filter((m) => state.done.has(m.id));
+        byMethodology[f.id] = { label: f.label, done: doneFam.length, total: allFam.length };
+      });
+      return {
+        schema: "lessso-skilltree/v6",
+        version: 6,
         exportedAt: new Date().toISOString(),
-        done: [...state.done],
-        hints: [...state.hints].filter((id) => state.done.has(id)),
+        // Compatibilidad directa v1-v5
+        done: doneArr,
         notes: cleanNotes,
-        times: cleanTimes
+        steps: cleanSteps,
+        flags: cleanFlags,
+        // Estructura normalizada agnóstica de estilos para integrar en NewCRM
+        progress: {
+          done: doneArr,
+          notes: cleanNotes,
+          steps: cleanSteps,
+          flags: cleanFlags,
+          examSim: Boolean(state.examSim)
+        },
+        stats: {
+          totalMachines: MACHINES.length,
+          completedMachines: doneArr.length,
+          cptsDone: scheduledMachines.filter((m) => state.done.has(m.id)).length,
+          cptsTotal: scheduledMachines.length,
+          oscpDone: oscpOnlyMachines.filter((m) => state.done.has(m.id)).length,
+          oscpTotal: oscpOnlyMachines.length,
+          bossesDone: evalAll.filter((e) => e.isCompleted).length,
+          bossesTotal: SKILL_TREE.length,
+          byDomain,
+          byMethodology
+        },
+        graph: {
+          tiers: Object.entries(TIER_META).map(([id, meta]) => ({ id, ...meta })),
+          methodFamilies: METHOD_FAMILIES.map(({ id, label }) => ({ id, label })),
+          nodes: SKILL_TREE.map((n) => ({
+            id: n.id,
+            row: n.row,
+            tier: n.tier,
+            isCapstone: n.isCapstone,
+            parents: [...n.parents],
+            boss: n.boss,
+            reqGroups: n.reqGroups.map((g) => ({ req: g.req, refs: [...g.refs] }))
+          }))
+        }
       };
+    }
+
+    exportBtn.addEventListener("click", () => {
+      const payload = buildPortableExportPayload();
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -2070,11 +3764,10 @@
       a.click();
       URL.revokeObjectURL(url);
       setMenuOpen(false);
-      showToast("Respaldo JSON exportado con notas y tiempos.");
+      showToast("Respaldo JSON v6 exportado (compatible con NewCRM).");
     });
 
     exportMdBtn.addEventListener("click", () => {
-      flushActiveSession(false);
       const md = buildProgressSummaryMarkdown();
       const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
       const url = URL.createObjectURL(blob);
@@ -2092,26 +3785,46 @@
       const file = e.target.files?.[0];
       if (!file) return;
       try {
-        const data = JSON.parse(await file.text());
-        if (!data || !Array.isArray(data.done)) throw new Error("Formato inválido");
-        flushActiveSession(true);
-        state.done = new Set(data.done.filter((id) => machinesById.has(id)));
-        state.hints = new Set(Array.isArray(data.hints) ? data.hints.filter((id) => machinesById.has(id) && state.done.has(id)) : []);
+        const rawData = JSON.parse(await file.text());
+        const src = (rawData?.progress && Array.isArray(rawData.progress.done)) ? rawData.progress : rawData;
+        if (!src || !Array.isArray(src.done)) throw new Error("Formato inválido");
+        state.done = new Set(src.done.filter((id) => machinesById.has(id)));
+        state.hints = new Set(Array.isArray(src.hints) ? src.hints.filter((id) => machinesById.has(id) && state.done.has(id)) : []);
         const restoredNotes = {};
-        if (data.notes && typeof data.notes === "object") {
-          Object.entries(data.notes).forEach(([id, txt]) => {
+        if (src.notes && typeof src.notes === "object") {
+          Object.entries(src.notes).forEach(([id, txt]) => {
             if (machinesById.has(id) && typeof txt === "string" && txt.trim()) restoredNotes[id] = txt;
           });
         }
         const restoredTimes = {};
-        if (data.times && typeof data.times === "object") {
-          Object.entries(data.times).forEach(([id, sec]) => {
+        if (src.times && typeof src.times === "object") {
+          Object.entries(src.times).forEach(([id, sec]) => {
             const n = Math.floor(Number(sec));
             if (machinesById.has(id) && Number.isFinite(n) && n > 0) restoredTimes[id] = n;
           });
         }
+        const restoredSteps = {};
+        if (src.steps && typeof src.steps === "object") {
+          Object.entries(src.steps).forEach(([id, arr]) => {
+            if (machinesById.has(id) && Array.isArray(arr)) {
+              const valid = arr.filter((k) => VALID_STEP_KEYS.has(k));
+              if (valid.length) restoredSteps[id] = valid;
+            }
+          });
+        }
+        const restoredFlags = {};
+        if (src.flags && typeof src.flags === "object") {
+          Object.entries(src.flags).forEach(([id, val]) => {
+            if (machinesById.has(id) && isValidProofToken(val)) {
+              restoredFlags[id] = val.trim().toLowerCase();
+            }
+          });
+        }
+        if (typeof src.examSim === "boolean") state.examSim = src.examSim;
         state.notes = restoredNotes;
         state.times = restoredTimes;
+        state.steps = restoredSteps;
+        state.flags = restoredFlags;
         closeInspector(false);
         saveProgress();
         render();
@@ -2126,23 +3839,27 @@
     // Safe two-step reset with Undo
     resetBtn.addEventListener("click", () => {
       const hasNotes = Object.values(state.notes).some((v) => v && v.trim());
-      const hasTimes = Object.values(state.times).some((v) => v > 0);
-      if (state.done.size === 0 && state.hints.size === 0 && !hasNotes && !hasTimes) return;
+      const hasSteps = Object.values(state.steps).some((arr) => Array.isArray(arr) && arr.length > 0);
+      const hasFlags = Object.keys(state.flags).length > 0;
+      if (state.done.size === 0 && !hasNotes && !hasSteps && !hasFlags) return;
       if (!state.confirmReset) {
         state.confirmReset = true;
         resetLabel.textContent = "Confirmar reinicio";
         resetTimer = setTimeout(clearResetConfirm, 4000);
         return;
       }
-      flushActiveSession(true);
       const prevDone = [...state.done];
       const prevHints = [...state.hints];
       const prevNotes = { ...state.notes };
       const prevTimes = { ...state.times };
+      const prevSteps = { ...state.steps };
+      const prevFlags = { ...state.flags };
       state.done.clear();
       state.hints.clear();
       state.notes = {};
       state.times = {};
+      state.steps = {};
+      state.flags = {};
       closeInspector(false);
       saveProgress();
       setMenuOpen(false);
@@ -2152,6 +3869,8 @@
         state.hints = new Set(prevHints);
         state.notes = prevNotes;
         state.times = prevTimes;
+        state.steps = prevSteps;
+        state.flags = prevFlags;
         saveProgress();
         render();
       });
@@ -2210,12 +3929,22 @@
           menuToggleBtn.focus();
           return;
         }
+        if (closeVeinPopover(true)) return;
+        if (!machineHoverCardEl.hidden) {
+          hideMachineHoverCard();
+          return;
+        }
+        if (state.flagMachineId) {
+          state.flagMachineId = null;
+          renderInspector(false);
+          return;
+        }
         if (state.detailMachineId && state.activeNodeId) {
           state.detailMachineId = null;
           renderInspector(true);
           return;
         }
-        if (state.detailMachineId || state.activeNodeId) {
+        if (state.showReadiness || state.detailMachineId || state.activeNodeId) {
           closeInspector();
           return;
         }

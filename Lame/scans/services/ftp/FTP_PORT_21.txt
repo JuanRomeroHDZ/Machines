@@ -1,2 +1,0 @@
-Starting Nmap 7.98 ( https://nmap.org ) at 2026-11-27 22:13 -0800
-NSE: [ftp-bounce] PORT response: 500 Illegal PORT command.

@@ -1,0 +1,28 @@
+[2K[Status: 403, Size: 302, Words: 22, Lines: 12, Duration: 84ms][0m
+[2K| URL | http://10.129.111.217/cgi-bin/.html
+[2K    * FUZZ: .html
+
+[2K[Status: 403, Size: 301, Words: 22, Lines: 12, Duration: 84ms][0m
+[2K| URL | http://10.129.111.217/cgi-bin/.htb
+[2K    * FUZZ: .htb
+
+[2K[Status: 403, Size: 297, Words: 22, Lines: 12, Duration: 86ms][0m
+[2K| URL | http://10.129.111.217/cgi-bin/
+[2K    * FUZZ: 
+
+[2K[Status: 200, Size: 119, Words: 19, Lines: 8, Duration: 95ms][0m
+[2K| URL | http://10.129.111.217/cgi-bin/user.sh
+[2K    * FUZZ: user.sh
+
+[2K[Status: 403, Size: 297, Words: 22, Lines: 12, Duration: 90ms][0m
+[2K| URL | http://10.129.111.217/cgi-bin/
+[2K    * FUZZ: 
+
+[2K[Status: 403, Size: 302, Words: 22, Lines: 12, Duration: 90ms][0m
+[2K| URL | http://10.129.111.217/cgi-bin/.html
+[2K    * FUZZ: .html
+
+[2K[Status: 403, Size: 301, Words: 22, Lines: 12, Duration: 90ms][0m
+[2K| URL | http://10.129.111.217/cgi-bin/.htb
+[2K    * FUZZ: .htb
+

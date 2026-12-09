@@ -1,10 +1,9 @@
-# Nmap 7.98 scan initiated Fri Nov 27 21:58:33 2026 as: nmap -p21,22,139,3632,445 -sCV -Pn -n --min-rate=5000 -sS -oN InformationGathering/AllPorts 10.129.108.232
-Nmap scan report for 10.129.108.232
-Host is up (0.083s latency).
+# Nmap 7.95 scan initiated Tue Dec  8 13:32:44 2026 as: nmap -p21,22,139,445,3632 -Pn -sS -n -sCV --min-rate=10000 -oN Reconnaissance/Overview.txt 10.129.111.211
+Nmap scan report for 10.129.111.211
+Host is up (0.078s latency).
 
 PORT     STATE SERVICE     VERSION
 21/tcp   open  ftp         vsftpd 2.3.4
-|_ftp-anon: Anonymous FTP login allowed (FTP code 230)
 | ftp-syst: 
 |   STAT: 
 | FTP server status:
@@ -17,6 +16,7 @@ PORT     STATE SERVICE     VERSION
 |      Data connections will be plain text
 |      vsFTPd 2.3.4 - secure, fast, stable
 |_End of status
+|_ftp-anon: Anonymous FTP login allowed (FTP code 230)
 22/tcp   open  ssh         OpenSSH 4.7p1 Debian 8ubuntu1 (protocol 2.0)
 | ssh-hostkey: 
 |   1024 60:0f:cf:e1:c0:5f:6a:74:d6:90:24:fa:c4:d5:6c:cd (DSA)
@@ -33,14 +33,14 @@ Host script results:
 |   NetBIOS computer name: 
 |   Domain name: hackthebox.gr
 |   FQDN: lame.hackthebox.gr
-|_  System time: 2026-11-28T00:59:24-05:00
-|_smb2-time: Protocol negotiation failed (SMB2)
-|_clock-skew: mean: 2h30m37s, deviation: 3h32m11s, median: 34s
+|_  System time: 2026-12-08T16:33:34-05:00
+|_clock-skew: mean: 2h30m36s, deviation: 3h32m09s, median: 35s
 | smb-security-mode: 
 |   account_used: guest
 |   authentication_level: user
 |   challenge_response: supported
 |_  message_signing: disabled (dangerous, but default)
+|_smb2-time: Protocol negotiation failed (SMB2)
 
 Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-# Nmap done at Fri Nov 27 21:59:25 2026 -- 1 IP address (1 host up) scanned in 52.85 seconds
+# Nmap done at Tue Dec  8 13:33:36 2026 -- 1 IP address (1 host up) scanned in 52.38 seconds

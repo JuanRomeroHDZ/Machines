@@ -1,0 +1,95 @@
+[2K[Status: 403, Size: 294, Words: 22, Lines: 12, Duration: 100ms][0m
+[2K| URL | http://10.129.111.205/.html
+[2K    * FUZZ: .html
+
+[2K[Status: 403, Size: 293, Words: 22, Lines: 12, Duration: 100ms][0m
+[2K| URL | http://10.129.111.205/.php
+[2K    * FUZZ: .php
+
+[2K[Status: 403, Size: 293, Words: 22, Lines: 12, Duration: 100ms][0m
+[2K| URL | http://10.129.111.205/.htb
+[2K    * FUZZ: .htb
+
+[2K[Status: 200, Size: 7743, Words: 2956, Lines: 162, Duration: 100ms][0m
+[2K| URL | http://10.129.111.205/
+[2K    * FUZZ: 
+
+[2K[Status: 200, Size: 7805, Words: 2630, Lines: 157, Duration: 102ms][0m
+[2K| URL | http://10.129.111.205/contact.html
+[2K    * FUZZ: contact.html
+
+[2K[Status: 200, Size: 8193, Words: 2878, Lines: 155, Duration: 107ms][0m
+[2K| URL | http://10.129.111.205/about.html
+[2K    * FUZZ: about.html
+
+[2K[Status: 200, Size: 7743, Words: 2956, Lines: 162, Duration: 2200ms][0m
+[2K| URL | http://10.129.111.205/index.html
+[2K    * FUZZ: index.html
+
+[2K[Status: 301, Size: 317, Words: 20, Lines: 10, Duration: 4211ms][0m
+[2K| URL | http://10.129.111.205/images
+[2K| --> | http://10.129.111.205/images/
+[2K    * FUZZ: images
+
+[2K[Status: 301, Size: 318, Words: 20, Lines: 10, Duration: 78ms][0m
+[2K| URL | http://10.129.111.205/uploads
+[2K| --> | http://10.129.111.205/uploads/
+[2K    * FUZZ: uploads
+
+[2K[Status: 301, Size: 314, Words: 20, Lines: 10, Duration: 76ms][0m
+[2K| URL | http://10.129.111.205/php
+[2K| --> | http://10.129.111.205/php/
+[2K    * FUZZ: php
+
+[2K[Status: 301, Size: 314, Words: 20, Lines: 10, Duration: 78ms][0m
+[2K| URL | http://10.129.111.205/css
+[2K| --> | http://10.129.111.205/css/
+[2K    * FUZZ: css
+
+[2K[Status: 301, Size: 314, Words: 20, Lines: 10, Duration: 78ms][0m
+[2K| URL | http://10.129.111.205/dev
+[2K| --> | http://10.129.111.205/dev/
+[2K    * FUZZ: dev
+
+[2K[Status: 301, Size: 313, Words: 20, Lines: 10, Duration: 79ms][0m
+[2K| URL | http://10.129.111.205/js
+[2K| --> | http://10.129.111.205/js/
+[2K    * FUZZ: js
+
+[2K[Status: 200, Size: 0, Words: 1, Lines: 1, Duration: 78ms][0m
+[2K| URL | http://10.129.111.205/config.php
+[2K    * FUZZ: config.php
+
+[2K[Status: 301, Size: 316, Words: 20, Lines: 10, Duration: 79ms][0m
+[2K| URL | http://10.129.111.205/fonts
+[2K| --> | http://10.129.111.205/fonts/
+[2K    * FUZZ: fonts
+
+[2K[Status: 200, Size: 7477, Words: 2740, Lines: 155, Duration: 90ms][0m
+[2K| URL | http://10.129.111.205/single.html
+[2K    * FUZZ: single.html
+
+[2K[Status: 200, Size: 10863, Words: 4284, Lines: 196, Duration: 81ms][0m
+[2K| URL | http://10.129.111.205/scroll.html
+[2K    * FUZZ: scroll.html
+
+[2K[Status: 403, Size: 293, Words: 22, Lines: 12, Duration: 80ms][0m
+[2K| URL | http://10.129.111.205/.php
+[2K    * FUZZ: .php
+
+[2K[Status: 403, Size: 294, Words: 22, Lines: 12, Duration: 77ms][0m
+[2K| URL | http://10.129.111.205/.html
+[2K    * FUZZ: .html
+
+[2K[Status: 403, Size: 293, Words: 22, Lines: 12, Duration: 78ms][0m
+[2K| URL | http://10.129.111.205/.htb
+[2K    * FUZZ: .htb
+
+[2K[Status: 200, Size: 7743, Words: 2956, Lines: 162, Duration: 80ms][0m
+[2K| URL | http://10.129.111.205/
+[2K    * FUZZ: 
+
+[2K[Status: 403, Size: 302, Words: 22, Lines: 12, Duration: 79ms][0m
+[2K| URL | http://10.129.111.205/server-status
+[2K    * FUZZ: server-status
+
