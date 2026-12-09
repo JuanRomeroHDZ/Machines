@@ -1,51 +1,0 @@
-===============================================================
-Gobuster v3.6
-by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
-===============================================================
-[+] Url:                     http://popcorn.htb/torrent/
-[+] Method:                  GET
-[+] Threads:                 50
-[+] Wordlist:                /snap/seclists/current/Discovery/Web-Content/combined_words.txt
-[+] Negative Status codes:   404,403
-[+] User Agent:              gobuster/3.6
-[+] Expanded:                true
-[+] Timeout:                 10s
-===============================================================
-Starting gobuster in directory enumeration mode
-===============================================================
-[2Khttp://popcorn.htb/torrent/admin                (Status: 301) [Size: 318] [--> http://popcorn.htb/torrent/admin/]
-[2Khttp://popcorn.htb/torrent/browse               (Status: 200) [Size: 9320]
-[2Khttp://popcorn.htb/torrent/comment              (Status: 200) [Size: 936]
-[2Khttp://popcorn.htb/torrent/config               (Status: 200) [Size: 0]
-[2Khttp://popcorn.htb/torrent/css                  (Status: 301) [Size: 316] [--> http://popcorn.htb/torrent/css/]
-[2Khttp://popcorn.htb/torrent/database             (Status: 301) [Size: 321] [--> http://popcorn.htb/torrent/database/]
-[2Khttp://popcorn.htb/torrent/download             (Status: 200) [Size: 0]
-[2Khttp://popcorn.htb/torrent/edit                 (Status: 200) [Size: 0]
-[2Khttp://popcorn.htb/torrent/health               (Status: 301) [Size: 319] [--> http://popcorn.htb/torrent/health/]
-[2Khttp://popcorn.htb/torrent/hide                 (Status: 200) [Size: 3765]
-[2Khttp://popcorn.htb/torrent/images               (Status: 301) [Size: 319] [--> http://popcorn.htb/torrent/images/]
-[2Khttp://popcorn.htb/torrent/index.php            (Status: 200) [Size: 11406]
-[2Khttp://popcorn.htb/torrent/index                (Status: 200) [Size: 11406]
-[2Khttp://popcorn.htb/torrent/js                   (Status: 301) [Size: 315] [--> http://popcorn.htb/torrent/js/]
-[2Khttp://popcorn.htb/torrent/lib                  (Status: 301) [Size: 316] [--> http://popcorn.htb/torrent/lib/]
-[2Khttp://popcorn.htb/torrent/login                (Status: 200) [Size: 8416]
-[2Khttp://popcorn.htb/torrent/logout               (Status: 200) [Size: 183]
-[2Khttp://popcorn.htb/torrent/preview              (Status: 200) [Size: 28104]
-[2Khttp://popcorn.htb/torrent/readme               (Status: 301) [Size: 319] [--> http://popcorn.htb/torrent/readme/]
-[2Khttp://popcorn.htb/torrent/rss                  (Status: 200) [Size: 968]
-[2Khttp://popcorn.htb/torrent/secure               (Status: 200) [Size: 4]
-[2Khttp://popcorn.htb/torrent/stylesheet           (Status: 200) [Size: 321]
-[2Khttp://popcorn.htb/torrent/templates            (Status: 301) [Size: 322] [--> http://popcorn.htb/torrent/templates/]
-[2Khttp://popcorn.htb/torrent/thumbnail            (Status: 200) [Size: 1789]
-[2Khttp://popcorn.htb/torrent/torrents             (Status: 301) [Size: 321] [--> http://popcorn.htb/torrent/torrents/]
-[2Khttp://popcorn.htb/torrent/upload               (Status: 301) [Size: 319] [--> http://popcorn.htb/torrent/upload/]
-[2Khttp://popcorn.htb/torrent/upload_file          (Status: 200) [Size: 0]
-[2Khttp://popcorn.htb/torrent/users                (Status: 301) [Size: 318] [--> http://popcorn.htb/torrent/users/]
-[2Khttp://popcorn.htb/torrent/.                    (Status: 200) [Size: 11406]
-[2Khttp://popcorn.htb/torrent/validator            (Status: 200) [Size: 0]
-[2Khttp://popcorn.htb/torrent/PNG                  (Status: 301) [Size: 316] [--> http://popcorn.htb/torrent/PNG/]
-[2Khttp://popcorn.htb/torrent/sorttable            (Status: 200) [Size: 6257]
-
-===============================================================
-Finished
-===============================================================

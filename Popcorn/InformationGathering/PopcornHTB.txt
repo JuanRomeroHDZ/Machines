@@ -4,20 +4,18 @@ by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
 ===============================================================
 [+] Url:                     http://popcorn.htb/
 [+] Method:                  GET
-[+] Threads:                 40
-[+] Wordlist:                /snap/seclists/current/Discovery/Web-Content/combined_words.txt
-[+] Negative Status codes:   404,403
+[+] Threads:                 50
+[+] Wordlist:                /snap/seclists/current/Discovery/Web-Content/DirBuster-2007_directory-list-2.3-medium.txt
+[+] Negative Status codes:   404
 [+] User Agent:              gobuster/3.6
 [+] Expanded:                true
 [+] Timeout:                 10s
 ===============================================================
 Starting gobuster in directory enumeration mode
 ===============================================================
+[2Khttp://popcorn.htb/test                 (Status: 200) [Size: 47357]
 [2Khttp://popcorn.htb/index                (Status: 200) [Size: 177]
-[2Khttp://popcorn.htb/index.html           (Status: 200) [Size: 177]
-[2Khttp://popcorn.htb/test                 (Status: 200) [Size: 47371]
 [2Khttp://popcorn.htb/torrent              (Status: 301) [Size: 312] [--> http://popcorn.htb/torrent/]
-[2Khttp://popcorn.htb/.                    (Status: 200) [Size: 177]
 [2Khttp://popcorn.htb/rename               (Status: 301) [Size: 311] [--> http://popcorn.htb/rename/]
 
 ===============================================================
