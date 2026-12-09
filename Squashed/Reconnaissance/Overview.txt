@@ -1,6 +1,6 @@
-# Nmap 7.98 scan initiated Mon Dec  7 23:57:07 2026 as: nmap -p22,80,2049,40561,41413,53773,37553 -Pn -sS -sCV --min-rate=10000 -oN Reconnaissance/Overview.txt 10.129.228.109
+# Nmap 7.98 scan initiated Tue Dec  8 18:03:01 2026 as: nmap -p22,80,111,2049,33661,46871,47823,49889 -Pn -n -sS -sCV --min-rate=10000 -oN Reconnaissance/Overview.txt 10.129.228.109
 Nmap scan report for 10.129.228.109
-Host is up (0.076s latency).
+Host is up (0.075s latency).
 
 PORT      STATE SERVICE  VERSION
 22/tcp    open  ssh      OpenSSH 8.2p1 Ubuntu 4ubuntu0.5 (Ubuntu Linux; protocol 2.0)
@@ -11,12 +11,35 @@ PORT      STATE SERVICE  VERSION
 80/tcp    open  http     Apache httpd 2.4.41 ((Ubuntu))
 |_http-title: Built Better
 |_http-server-header: Apache/2.4.41 (Ubuntu)
+111/tcp   open  rpcbind  2-4 (RPC #100000)
+| rpcinfo: 
+|   program version    port/proto  service
+|   100000  2,3,4        111/tcp   rpcbind
+|   100000  2,3,4        111/udp   rpcbind
+|   100000  3,4          111/tcp6  rpcbind
+|   100000  3,4          111/udp6  rpcbind
+|   100003  3           2049/udp   nfs
+|   100003  3           2049/udp6  nfs
+|   100003  3,4         2049/tcp   nfs
+|   100003  3,4         2049/tcp6  nfs
+|   100005  1,2,3      39231/udp6  mountd
+|   100005  1,2,3      39496/udp   mountd
+|   100005  1,2,3      49889/tcp   mountd
+|   100005  1,2,3      58057/tcp6  mountd
+|   100021  1,3,4      39315/tcp6  nlockmgr
+|   100021  1,3,4      46871/tcp   nlockmgr
+|   100021  1,3,4      50504/udp6  nlockmgr
+|   100021  1,3,4      51432/udp   nlockmgr
+|   100227  3           2049/tcp   nfs_acl
+|   100227  3           2049/tcp6  nfs_acl
+|   100227  3           2049/udp   nfs_acl
+|_  100227  3           2049/udp6  nfs_acl
 2049/tcp  open  nfs      3-4 (RPC #100003)
-37553/tcp open  nlockmgr 1-4 (RPC #100021)
-40561/tcp open  mountd   1-3 (RPC #100005)
-41413/tcp open  mountd   1-3 (RPC #100005)
-53773/tcp open  mountd   1-3 (RPC #100005)
+33661/tcp open  mountd   1-3 (RPC #100005)
+46871/tcp open  nlockmgr 1-4 (RPC #100021)
+47823/tcp open  mountd   1-3 (RPC #100005)
+49889/tcp open  mountd   1-3 (RPC #100005)
 Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 
 Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-# Nmap done at Mon Dec  7 23:57:17 2026 -- 1 IP address (1 host up) scanned in 10.71 seconds
+# Nmap done at Tue Dec  8 18:03:11 2026 -- 1 IP address (1 host up) scanned in 9.89 seconds

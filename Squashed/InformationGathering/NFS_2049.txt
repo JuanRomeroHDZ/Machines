@@ -1,8 +1,0 @@
-# Nmap 7.98 scan initiated Mon Dec  7 23:59:00 2026 as: nmap -p2049 "--script=nfs* or vuln" --min-rate=10000 -Pn -n -sS -oN InformationGathering/NFS_2049.txt 10.129.228.109
-Nmap scan report for 10.129.228.109
-Host is up (0.075s latency).
-
-PORT     STATE SERVICE
-2049/tcp open  nfs
-
-# Nmap done at Mon Dec  7 23:59:07 2026 -- 1 IP address (1 host up) scanned in 7.84 seconds
