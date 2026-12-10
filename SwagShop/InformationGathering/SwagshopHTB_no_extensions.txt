@@ -1,0 +1,25 @@
+===============================================================
+Gobuster v3.8.2
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://swagshop.htb/
+[+] Method:                  GET
+[+] Threads:                 50
+[+] Wordlist:                /usr/share/seclists/Discovery/Web-Content/DirBuster-2007_directory-list-2.3-medium.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.8.2
+[+] Expanded:                true
+[+] Timeout:                 10s
+===============================================================
+Starting gobuster in directory enumeration mode
+===============================================================
+http://swagshop.htb/media (Status: 301) [Size: 312] [--> http://swagshop.htb/media/]
+http://swagshop.htb/includes (Status: 301) [Size: 315] [--> http://swagshop.htb/includes/]
+http://swagshop.htb/lib (Status: 301) [Size: 310] [--> http://swagshop.htb/lib/]
+http://swagshop.htb/app (Status: 301) [Size: 310] [--> http://swagshop.htb/app/]
+http://swagshop.htb/js (Status: 301) [Size: 309] [--> http://swagshop.htb/js/]
+http://swagshop.htb/shell (Status: 301) [Size: 312] [--> http://swagshop.htb/shell/]
+http://swagshop.htb/skin (Status: 301) [Size: 311] [--> http://swagshop.htb/skin/]
+http://swagshop.htb/var (Status: 301) [Size: 310] [--> http://swagshop.htb/var/]
+http://swagshop.htb/errors (Status: 301) [Size: 313] [--> http://swagshop.htb/errors/]
+http://swagshop.htb/mage (Status: 200) [Size: 1319]

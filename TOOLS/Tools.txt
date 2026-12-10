@@ -1,5 +1,5 @@
 HERRAMIENTAS DE PENTESTING — PARROT SECURITY 7.5
-Inventario verificado: 6 de diciembre de 2026
+Inventario cotejado: 9 de diciembre de 2026
 Preparación: HTB CPTS y OffSec OSCP+
 
 Versiones: la tabla indica la versión activa; en las herramientas de APT se
@@ -27,13 +27,14 @@ ACTIVE DIRECTORY
 Herramienta          Versión          Uso esencial
 nxc (NetExec)        1.5.1            Enumeración de servicios y credenciales
 Impacket             0.13.1           Herramientas de protocolos de red y AD
-certipy-ad           5.1.0            Auditoría de certificados AD CS
+certipy-ad           paquete 5.1.0            Auditoría de certificados AD CS
 evil-winrm           3.5              Acceso WinRM
 bloodhound           paquete 9.0.0    Análisis de relaciones y rutas de AD
-enum4linux-ng        APT              Enumeración SMB y dominio
+enum4linux-ng        paquete 1.3.10              Enumeración SMB y dominio
 
 CONTRASEÑAS Y EXPLOTACIÓN
 Herramienta          Versión          Uso esencial
+name-that-hash       paquete 1.11.0   Identificación de posibles formatos de hash
 hashcat              8.1.0            Auditoría de hashes
 john                 1.9.0 Jumbo      Auditoría de hashes y archivos
 hydra                APT              Pruebas de autenticación
@@ -47,6 +48,9 @@ chisel               1.11.3           Túneles
 proxychains4         4.17             Encaminamiento por proxy
 ssh / socat          APT              Conexiones, túneles y transferencia
 tmux                 APT              Varias sesiones de terminal
+timg                 paquete 1.6.0    Visor de imágenes y medios en terminal
+KeePassXC            paquete 2.7.10   Gestor de contraseñas
+Firefox ESR          paquete 153.8.0  Navegador web
 python3 / go / git   APT              Scripts, compilación y repositorios
 pipx / docker        APT              Entornos Python aislados / contenedores
 
@@ -54,6 +58,7 @@ RUTAS ÚTILES
 SecLists             /usr/share/seclists/
 RockYou              /usr/share/wordlists/rockyou.txt
 Herramientas propias ~/Documents/HTB/Machines/TOOLS/
+Consulta en LESSSO   Red y Lab → Ruta CPTS y OSCP+ → Herramientas
 Estructura de labs   ~/Documents/HTB/Machines/TOOLS/Structure.py
 Configuración Konsole ~/Documents/HTB/Machines/TOOLS/Konsole/
 
@@ -62,6 +67,7 @@ Sistema y paquetes Parrot:
   sudo apt update
   sudo parrot-upgrade
 
+El ejecutable de Certipy disponible es certipy-ad en /usr/bin.
 Hashcat, ffuf, Feroxbuster e Impacket activos están en ~/.local y no se
 actualizan con APT. Los paquetes de Parrot siguen instalados por separado.
 Comprobar versión y ruta realmente utilizadas:
@@ -71,9 +77,10 @@ Comprobar versión y ruta realmente utilizadas:
   feroxbuster --version
   impacket-secretsdump -h
 
-PENDIENTE DE VALIDAR
+ESTADO PENDIENTE DE VALIDAR
 - BloodHound está instalado; falta comprobar servicios y una importación con
   un recolector compatible. No se confirmó un recolector en el PATH.
+- Chafa fue retirado del sistema tras instalar timg.
 - Ligolo-ng no se encontró en el PATH; es opcional para practicar pivoting.
 - ffuf de Parrot informa 2.1.0-dev aunque el paquete se identifica como 2.3.0;
   el ffuf activo de ~/.local informa 2.3.0.
@@ -82,3 +89,50 @@ EXAMEN OSCP+
 SQLMap está prohibido durante el examen; Metasploit tiene restricciones de uso.
 Consulta la guía vigente antes de presentarte:
 https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide
+
+--- CATÁLOGO LESSSO (GENERADO) ---
+Fuente: frontend/public/route-cpts/study-tools.js
+Sincronización automática; manual: node frontend/scripts/sync-study-tools.mjs [ruta/Tools.txt]
+
+Reconocimiento y servicios | Nmap | Inventario de puertos y servicios | https://nmap.org/docs.html
+Reconocimiento y servicios | RustScan | Descubrimiento de puertos | https://github.com/bee-san/RustScan
+Reconocimiento y servicios | smbclient / rpcclient | Clientes para recursos SMB y RPC | https://www.samba.org/samba/docs/
+Reconocimiento y servicios | ldapsearch | Consultas a directorios LDAP | https://www.openldap.org/doc/
+Reconocimiento y servicios | snmpwalk | Consulta de información SNMP | https://github.com/net-snmp/net-snmp
+Reconocimiento y servicios | FreeRDP | Cliente de escritorio remoto | https://www.freerdp.com/
+Web | Burp Suite | Inspección de tráfico HTTP | https://portswigger.net/burp/documentation
+Web | ffuf | Descubrimiento de contenido web | https://github.com/ffuf/ffuf
+Web | Gobuster | Descubrimiento de contenido y nombres | https://github.com/OJ/gobuster
+Web | Feroxbuster | Descubrimiento de contenido web | https://github.com/epi052/feroxbuster
+Web | SQLMap | Evaluación de seguridad de bases de datos | https://sqlmap.org/
+Web | curl | Peticiones y transferencia HTTP | https://curl.se/docs/
+Web | wget | Descarga de archivos | https://manpages.debian.org/stable/wget/wget.1.en.html
+Active Directory | NetExec | Evaluación de servicios de red | https://www.netexec.wiki/
+Active Directory | Impacket | Biblioteca y herramientas para protocolos de red | https://github.com/fortra/impacket
+Active Directory | Certipy | Auditoría de certificados de Active Directory | https://github.com/ly4k/Certipy
+Active Directory | Evil-WinRM | Cliente de administración WinRM | https://github.com/Hackplayers/evil-winrm
+Active Directory | BloodHound | Análisis de relaciones en Active Directory | https://bloodhound.specterops.io/
+Active Directory | enum4linux-ng | Inventario de recursos de red Windows | https://github.com/cddmp/enum4linux-ng
+Contraseñas y auditoría | name-that-hash | Identificación de formatos de hash | https://github.com/HashPals/Name-That-Hash
+Contraseñas y auditoría | Hashcat | Auditoría de hashes | https://hashcat.net/wiki/
+Contraseñas y auditoría | John the Ripper | Auditoría de contraseñas | https://www.openwall.com/john/doc/
+Contraseñas y auditoría | Hydra | Evaluación de autenticación | https://github.com/vanhauser-thc/thc-hydra
+Contraseñas y auditoría | Metasploit | Entorno de pruebas de seguridad | https://docs.metasploit.com/
+Contraseñas y auditoría | SearchSploit | Consulta local de referencias de seguridad | https://www.exploit-db.com/searchsploit
+Contraseñas y auditoría | PEASS-ng | Revisión de configuración local | https://github.com/peass-ng/PEASS-ng
+Entorno | Chisel | Comunicación mediante túneles | https://github.com/jpillora/chisel
+Entorno | ProxyChains-NG | Conexiones a través de un proxy | https://github.com/rofl0r/proxychains-ng
+Entorno | SSH | Conexiones remotas | https://www.openssh.org/manual.html
+Entorno | socat | Transferencia de datos | https://manpages.debian.org/stable/socat/socat.1.en.html
+Entorno | tmux | Organización de sesiones de terminal | https://github.com/tmux/tmux/wiki
+Entorno | Python | Automatización y programación | https://docs.python.org/3/
+Entorno | Go | Programación y compilación | https://go.dev/doc/
+Entorno | Git | Control de versiones | https://git-scm.com/doc
+Entorno | pipx | Aplicaciones Python en entornos aislados | https://pipx.pypa.io/stable/
+Entorno | timg | Visor de imágenes y medios en terminal | https://github.com/hzeller/timg
+Entorno | KeePassXC | Gestor de contraseñas | https://keepassxc.org/docs/
+Entorno | Firefox ESR | Navegador para documentación y trabajo web | https://support.mozilla.org/products/firefox
+Entorno | Docker | Contenedores | https://docs.docker.com/
+Recursos | SecLists | Colección de listas para pruebas | https://github.com/danielmiessler/SecLists
+Recursos | OSCP Exam Guide | Condiciones vigentes del examen | https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide
+--- FIN DEL CATÁLOGO LESSSO ---
