@@ -1,0 +1,43 @@
+===============================================================
+Gobuster v3.8.2
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://10.129.94.194:80/
+[+] Method:                  GET
+[+] Threads:                 50
+[+] Wordlist:                /usr/share/seclists/Discovery/Web-Content/common.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.8.2
+[+] Extensions:              htb,sh,cgi-bin,php,json,js,html
+[+] Expanded:                true
+[+] Timeout:                 10s
+===============================================================
+Starting gobuster in directory enumeration mode
+===============================================================
+http://10.129.94.194:80/.hta (Status: 403) [Size: 278]
+http://10.129.94.194:80/.hta.json (Status: 403) [Size: 278]
+http://10.129.94.194:80/.hta.js (Status: 403) [Size: 278]
+http://10.129.94.194:80/.hta.html (Status: 403) [Size: 278]
+http://10.129.94.194:80/.hta.sh (Status: 403) [Size: 278]
+http://10.129.94.194:80/.hta.cgi-bin (Status: 403) [Size: 278]
+http://10.129.94.194:80/.htaccess (Status: 403) [Size: 278]
+http://10.129.94.194:80/.htaccess.json (Status: 403) [Size: 278]
+http://10.129.94.194:80/.htaccess.js (Status: 403) [Size: 278]
+http://10.129.94.194:80/.htaccess.html (Status: 403) [Size: 278]
+http://10.129.94.194:80/.htaccess.htb (Status: 403) [Size: 278]
+http://10.129.94.194:80/.htaccess.sh (Status: 403) [Size: 278]
+http://10.129.94.194:80/.htaccess.cgi-bin (Status: 403) [Size: 278]
+http://10.129.94.194:80/.htpasswd (Status: 403) [Size: 278]
+http://10.129.94.194:80/.hta.htb (Status: 403) [Size: 278]
+http://10.129.94.194:80/.htpasswd.htb (Status: 403) [Size: 278]
+http://10.129.94.194:80/.htpasswd.sh (Status: 403) [Size: 278]
+http://10.129.94.194:80/.htpasswd.cgi-bin (Status: 403) [Size: 278]
+http://10.129.94.194:80/.htpasswd.json (Status: 403) [Size: 278]
+http://10.129.94.194:80/.htpasswd.js (Status: 403) [Size: 278]
+http://10.129.94.194:80/.htpasswd.html (Status: 403) [Size: 278]
+http://10.129.94.194:80/index.php (Status: 200) [Size: 5815]
+http://10.129.94.194:80/index.php (Status: 200) [Size: 5815]
+http://10.129.94.194:80/server-status (Status: 403) [Size: 278]
+===============================================================
+Finished
+===============================================================

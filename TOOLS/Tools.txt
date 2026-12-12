@@ -97,6 +97,7 @@ Sincronización automática; manual: node frontend/scripts/sync-study-tools.mjs 
 Reconocimiento y servicios | Nmap | Inventario de puertos y servicios | https://nmap.org/docs.html
 Reconocimiento y servicios | RustScan | Descubrimiento de puertos | https://github.com/bee-san/RustScan
 Reconocimiento y servicios | smbclient / rpcclient | Clientes para recursos SMB y RPC | https://www.samba.org/samba/docs/
+Reconocimiento y servicios | enum4linux-ng | Inventario de recursos de red Windows | https://github.com/cddmp/enum4linux-ng
 Reconocimiento y servicios | ldapsearch | Consultas a directorios LDAP | https://www.openldap.org/doc/
 Reconocimiento y servicios | snmpwalk | Consulta de información SNMP | https://github.com/net-snmp/net-snmp
 Reconocimiento y servicios | FreeRDP | Cliente de escritorio remoto | https://www.freerdp.com/
@@ -109,27 +110,33 @@ Web | curl | Peticiones y transferencia HTTP | https://curl.se/docs/
 Web | wget | Descarga de archivos | https://manpages.debian.org/stable/wget/wget.1.en.html
 Active Directory | NetExec | Evaluación de servicios de red | https://www.netexec.wiki/
 Active Directory | Impacket | Biblioteca y herramientas para protocolos de red | https://github.com/fortra/impacket
-Active Directory | Certipy | Auditoría de certificados de Active Directory | https://github.com/ly4k/Certipy
-Active Directory | Evil-WinRM | Cliente de administración WinRM | https://github.com/Hackplayers/evil-winrm
 Active Directory | BloodHound | Análisis de relaciones en Active Directory | https://bloodhound.specterops.io/
-Active Directory | enum4linux-ng | Inventario de recursos de red Windows | https://github.com/cddmp/enum4linux-ng
-Contraseñas y auditoría | name-that-hash | Identificación de formatos de hash | https://github.com/HashPals/Name-That-Hash
-Contraseñas y auditoría | Hashcat | Auditoría de hashes | https://hashcat.net/wiki/
-Contraseñas y auditoría | John the Ripper | Auditoría de contraseñas | https://www.openwall.com/john/doc/
-Contraseñas y auditoría | Hydra | Evaluación de autenticación | https://github.com/vanhauser-thc/thc-hydra
-Contraseñas y auditoría | Metasploit | Entorno de pruebas de seguridad | https://docs.metasploit.com/
-Contraseñas y auditoría | SearchSploit | Consulta local de referencias de seguridad | https://www.exploit-db.com/searchsploit
-Contraseñas y auditoría | PEASS-ng | Revisión de configuración local | https://github.com/peass-ng/PEASS-ng
-Entorno | Chisel | Comunicación mediante túneles | https://github.com/jpillora/chisel
-Entorno | ProxyChains-NG | Conexiones a través de un proxy | https://github.com/rofl0r/proxychains-ng
-Entorno | SSH | Conexiones remotas | https://www.openssh.org/manual.html
-Entorno | socat | Transferencia de datos | https://manpages.debian.org/stable/socat/socat.1.en.html
+Active Directory | PowerView | Consulta de objetos y permisos de dominio | https://powersploit.readthedocs.io/en/latest/Recon/
+Active Directory | Kerbrute | Enumeración de cuentas mediante Kerberos | https://github.com/ropnop/kerbrute
+Active Directory | Rubeus | Revisión de tickets Kerberos desde Windows | https://github.com/GhostPack/Rubeus
+Active Directory | Certipy | Auditoría de certificados de Active Directory | https://github.com/ly4k/Certipy
+Active Directory | Responder | Captura y análisis de autenticaciones en red | https://github.com/lgandx/Responder
+Active Directory | Evil-WinRM | Cliente de administración WinRM | https://github.com/Hackplayers/evil-winrm
+Credenciales | name-that-hash | Identificación de formatos de hash | https://github.com/HashPals/Name-That-Hash
+Credenciales | Hashcat | Auditoría de hashes | https://hashcat.net/wiki/
+Credenciales | John the Ripper | Auditoría de contraseñas | https://www.openwall.com/john/doc/
+Credenciales | Hydra | Evaluación de autenticación | https://github.com/vanhauser-thc/thc-hydra
+Credenciales | Mimikatz | Auditoría de credenciales en Windows | https://github.com/gentilkiwi/mimikatz/wiki
+Explotación y escalada | SearchSploit | Consulta local de referencias de seguridad | https://www.exploit-db.com/searchsploit
+Explotación y escalada | Metasploit | Entorno de pruebas de seguridad | https://docs.metasploit.com/
+Explotación y escalada | PEASS-ng | Revisión de configuración local | https://github.com/peass-ng/PEASS-ng
+Pivoting y túneles | Ligolo-ng | Túneles hacia redes internas mediante una interfaz TUN | https://docs.ligolo.ng/
+Pivoting y túneles | Chisel | Comunicación mediante túneles | https://github.com/jpillora/chisel
+Pivoting y túneles | SSH | Conexiones remotas | https://www.openssh.org/manual.html
+Pivoting y túneles | ProxyChains-NG | Conexiones a través de un proxy | https://github.com/rofl0r/proxychains-ng
+Pivoting y túneles | socat | Transferencia de datos | https://manpages.debian.org/stable/socat/socat.1.en.html
+Reportes y evidencias | SysReptor | Redacción de reportes de pentest con plantillas | https://docs.sysreptor.com/
+Reportes y evidencias | timg | Visor de imágenes y medios en terminal | https://github.com/hzeller/timg
 Entorno | tmux | Organización de sesiones de terminal | https://github.com/tmux/tmux/wiki
 Entorno | Python | Automatización y programación | https://docs.python.org/3/
 Entorno | Go | Programación y compilación | https://go.dev/doc/
 Entorno | Git | Control de versiones | https://git-scm.com/doc
 Entorno | pipx | Aplicaciones Python en entornos aislados | https://pipx.pypa.io/stable/
-Entorno | timg | Visor de imágenes y medios en terminal | https://github.com/hzeller/timg
 Entorno | KeePassXC | Gestor de contraseñas | https://keepassxc.org/docs/
 Entorno | Firefox ESR | Navegador para documentación y trabajo web | https://support.mozilla.org/products/firefox
 Entorno | Docker | Contenedores | https://docs.docker.com/
