@@ -1,3 +1,7 @@
 
 # Estado local de Hydra; no publicar en Git.
 /hydra.restore
+
+# Volcados de memoria y archivos grandes: GitHub rechaza archivos de más de 100 MB.
+*.dmp
+Keeper/Evidence/Keepass.zip

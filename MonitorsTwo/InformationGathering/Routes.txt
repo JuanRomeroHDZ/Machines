@@ -1,0 +1,56 @@
+===============================================================
+Gobuster v3.8.2
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://10.129.228.231/
+[+] Method:                  GET
+[+] Threads:                 50
+[+] Wordlist:                /usr/share/seclists/Discovery/Web-Content/DirBuster-2007_directory-list-2.3-medium.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.8.2
+[+] Extensions:              php,sh,txt,htb,db,config,cgi-bin,html,xml,js,json,git
+[+] Expanded:                true
+[+] Timeout:                 10s
+===============================================================
+Starting gobuster in directory enumeration mode
+===============================================================
+http://10.129.228.231/images (Status: 301) [Size: 314] [--> http://10.129.228.231/images/]
+http://10.129.228.231/index.php (Status: 200) [Size: 13844]
+http://10.129.228.231/about.php (Status: 200) [Size: 13844]
+http://10.129.228.231/links.php (Status: 200) [Size: 13844]
+http://10.129.228.231/help.php (Status: 200) [Size: 13843]
+http://10.129.228.231/docs (Status: 301) [Size: 312] [--> http://10.129.228.231/docs/]
+http://10.129.228.231/link.php (Status: 302) [Size: 0] [--> index.php]
+http://10.129.228.231/scripts (Status: 301) [Size: 315] [--> http://10.129.228.231/scripts/]
+http://10.129.228.231/service (Status: 301) [Size: 315] [--> http://10.129.228.231/service/]
+http://10.129.228.231/plugins (Status: 301) [Size: 315] [--> http://10.129.228.231/plugins/]
+http://10.129.228.231/plugins.php (Status: 200) [Size: 13846]
+http://10.129.228.231/sites.php (Status: 200) [Size: 13844]
+http://10.129.228.231/log (Status: 403) [Size: 276]
+http://10.129.228.231/install (Status: 301) [Size: 315] [--> http://10.129.228.231/install/]
+http://10.129.228.231/lib (Status: 301) [Size: 311] [--> http://10.129.228.231/lib/]
+http://10.129.228.231/utilities.php (Status: 200) [Size: 13848]
+http://10.129.228.231/resource (Status: 301) [Size: 316] [--> http://10.129.228.231/resource/]
+http://10.129.228.231/cache (Status: 301) [Size: 313] [--> http://10.129.228.231/cache/]
+http://10.129.228.231/include (Status: 301) [Size: 315] [--> http://10.129.228.231/include/]
+http://10.129.228.231/logout.php (Status: 302) [Size: 0] [--> index.php]
+http://10.129.228.231/settings.php (Status: 200) [Size: 13847]
+http://10.129.228.231/graph.php (Status: 200) [Size: 13828]
+http://10.129.228.231/host.php (Status: 200) [Size: 13843]
+http://10.129.228.231/color.php (Status: 200) [Size: 13844]
+http://10.129.228.231/graphs.php (Status: 200) [Size: 13845]
+http://10.129.228.231/LICENSE (Status: 200) [Size: 15171]
+http://10.129.228.231/tree.php (Status: 200) [Size: 13843]
+http://10.129.228.231/formats (Status: 301) [Size: 315] [--> http://10.129.228.231/formats/]
+http://10.129.228.231/cmd.php (Status: 200) [Size: 93]
+http://10.129.228.231/CHANGELOG (Status: 200) [Size: 254887]
+http://10.129.228.231/managers.php (Status: 200) [Size: 13847]
+http://10.129.228.231/locales (Status: 301) [Size: 315] [--> http://10.129.228.231/locales/]
+http://10.129.228.231/cli (Status: 403) [Size: 276]
+http://10.129.228.231/mibs (Status: 301) [Size: 312] [--> http://10.129.228.231/mibs/]
+http://10.129.228.231/clog.php (Status: 200) [Size: 13843]
+http://10.129.228.231/graph_image.php (Status: 200) [Size: 58]
+http://10.129.228.231/server-status (Status: 403) [Size: 276]
+===============================================================
+Finished
+===============================================================
