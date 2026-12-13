@@ -2,6 +2,5 @@
 # Estado local de Hydra; no publicar en Git.
 /hydra.restore
 
-# Volcados de memoria y archivos grandes: GitHub rechaza archivos de más de 100 MB.
+# Volcados sueltos de más de 100 MB: GitHub los rechaza; el de Keeper va dentro de Keepass.zip.
 *.dmp
-Keeper/Evidence/Keepass.zip
